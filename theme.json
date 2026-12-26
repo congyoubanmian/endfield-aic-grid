@@ -4,7 +4,7 @@
   "author": "Endfield AIC Community",
   "version": "2.2.0",
   "license": "MIT",
-  "description": "An unofficial Endfield-inspired Kettu theme with three sector presets, animated desktop task indicators and matching Android artwork.",
+  "description": "Unofficial Endfield theme with three sector presets.",
   "preview": "assets/preview.png",
   "previews": {
     "light": "assets/preview.png",
@@ -1940,7 +1940,7 @@
   "locales": {
     "zh-CN": {
       "name": "终末地工业 · Endfield AIC Grid",
-      "description": "四号谷地输电、武陵城水网、帝江号轨道，三套区域预设搭配桌面任务动效与安卓风景。非官方主题。"
+      "description": "终末地非官方主题，三套区域预设联动桌面与安卓。"
     }
   }
 }
