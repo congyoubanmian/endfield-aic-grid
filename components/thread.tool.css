@@ -1,0 +1,64 @@
+/* AIC 自动化产线工具步骤轨：纵向高压输电母线串联每个中继节点 */
+:scope { position: relative; min-width: 0; }
+.step { display: flex; align-items: center; min-width: 0; color: var(--thread-muted); font-size: var(--ui-size); }
+.head {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: calc(34px * var(--ui-scale));
+  padding: 0 10px 0 6px;
+  border-radius: var(--radius-sm, 3px);
+}
+.step[data-rail='false'] .head { flex: 0 1 auto; }
+.head[role='button']:hover { background: var(--bg-hover); }
+.stop {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(24px * var(--ui-scale));
+  height: calc(24px * var(--ui-scale));
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+}
+.step[data-rail='true'] .stop::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  bottom: 100%;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: calc(12px * var(--ui-scale));
+  background: var(--border-strong);
+}
+:scope:first-child .stop::before { display: none; }
+.stop img { width: 100%; height: 100%; }
+.name { flex: none; max-width: 60%; overflow: hidden; color: var(--thread-ink); font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.summary { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.time, .said { flex: none; font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+.time { margin-left: auto; color: var(--thread-muted); }
+.said + .time { margin-left: 0; }
+.said { margin-left: auto; padding: 1px 7px; border-radius: var(--radius-xs); background: var(--bg-subtle); font-weight: 700; }
+.chevron { flex: none; color: var(--thread-faint); }
+[data-status='running'] .head {
+  background: color-mix(in srgb, var(--bg-selected) 68%, var(--bg-surface));
+  box-shadow: inset 2px 0 0 var(--primary-from);
+  color: var(--text-primary);
+}
+[data-status='running'] .stop { border-color: var(--primary-from); }
+[data-status='error'] .said { background: var(--danger-tint); color: var(--danger); }
+[data-status='error'] .stop { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+[data-status='cancelled'] .stop { opacity: 0.6; }
+.pictures { flex: none; margin-left: 4px; }
+.body {
+  margin: 3px 6px 8px calc(6px + 33px * var(--ui-scale));
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm, 3px);
+  background: var(--bg-code-block);
+}

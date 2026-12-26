@@ -1,0 +1,129 @@
+/* 发电量 / 算力负荷曲线仪：工业能量柱槽 + 峰值切角铭牌 + 黑底黄边悬浮遥测窗 */
+:scope {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 316px;
+  padding: 15px 17px 14px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-card, 6px);
+  background:
+    linear-gradient(color-mix(in srgb, var(--border-subtle) 50%, transparent) 1px, transparent 1px) 0 56px / 100% 42px,
+    var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: calc(11.5px * var(--ui-scale));
+}
+.head, .legend { display: flex; align-items: center; gap: 6px 12px; }
+.head { justify-content: space-between; margin-bottom: 32px; }
+h3 {
+  flex: none;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: calc(13.5px * var(--ui-scale));
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.legend { flex-wrap: wrap; justify-content: flex-end; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.who i { width: 8px; height: 8px; border-radius: min(2px, var(--radius-xs)); }
+.legend b { color: var(--text-primary); font-weight: 700; font-variant-numeric: tabular-nums; }
+.who[role='button'] {
+  padding: 2px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  background: var(--bg-subtle);
+}
+.who[aria-pressed='false'] { opacity: 0.45; }
+p { margin: auto; }
+.mean i { width: 14px; border-top: 2px dashed var(--attention); }
+.plot { display: flex; flex: 1; gap: 10px; }
+.scale {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.scale span { height: 0; line-height: 0; }
+.field { position: relative; display: flex; flex: 1; min-width: 0; }
+.slot { position: relative; display: flex; flex: 1; justify-content: center; min-width: 0; }
+.tube {
+  display: flex;
+  align-items: flex-end;
+  width: 66%;
+  max-width: 17px;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  background: color-mix(in srgb, var(--bg-subtle) 48%, transparent);
+  transition: background-color 0.14s;
+}
+.field[data-many='true'] .tube { width: 78%; border-radius: min(2px, var(--radius-xs)); }
+.slot[data-weekend='true'] .tube { background: color-mix(in srgb, var(--bg-subtle) 85%, transparent); }
+.slot[data-later='true'] .tube { opacity: 0.4; }
+.slot:hover .tube { background: color-mix(in srgb, var(--bg-selected) 68%, transparent); }
+.stack { display: flex; flex-direction: column-reverse; gap: 1.5px; width: 100%; overflow: hidden; }
+.stack i { flex-basis: 0; min-height: 3px; }
+.usual {
+  position: absolute;
+  left: 50%;
+  width: 80%;
+  max-width: 20px;
+  border-top: 2px dashed var(--attention);
+  transform: translate(-50%, 50%);
+}
+.average {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-top: 2px dashed var(--attention);
+  opacity: 0.78;
+  pointer-events: none;
+}
+.peak, .tip {
+  position: absolute;
+  z-index: 1;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+.peak {
+  left: 50%;
+  padding: 1px 7px;
+  border-radius: var(--radius-xs);
+  background: var(--primary-from);
+  color: var(--primary-foreground);
+  font-weight: 700;
+  transform: translateX(-50%);
+}
+.tip {
+  left: 50%;
+  z-index: 3;
+  display: none;
+  padding: 5px 10px 6px;
+  border: 1px solid var(--primary-from);
+  border-radius: var(--radius-sm);
+  background: var(--tooltip-bg);
+  box-shadow: var(--elevation-popover);
+  color: var(--tooltip-fg);
+  text-align: center;
+  transform: translateX(-50%);
+}
+.tip b { display: block; color: var(--tooltip-fg); font-size: calc(13px * var(--ui-scale)); font-weight: 700; }
+.slot:hover .tip { display: block; }
+.slot:hover .peak { visibility: hidden; }
+.slot[data-side='start'] :is(.tip, .peak) { left: 0; transform: none; }
+.slot[data-side='end'] :is(.tip, .peak) { right: 0; left: auto; transform: none; }
+.axis { position: absolute; top: calc(100% + 7px); white-space: nowrap; }
+.slot[data-now='true'] .axis {
+  padding: 0 6px;
+  border-radius: var(--radius-xs);
+  background: var(--primary-from);
+  color: var(--primary-foreground);
+  font-weight: 700;
+}
+.facts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 32px; font-size: calc(12px * var(--ui-scale)); }
+.weekends { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; }
+.weekends i { width: 9px; height: 9px; border-radius: min(2px, var(--radius-xs)); background: var(--border-default); }

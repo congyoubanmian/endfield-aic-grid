@@ -1,0 +1,36 @@
+/* 终末地工业协议回复卡片 + 45° 切角干员铭牌（响应机箱几何倒角开关） */
+:scope {
+  position: relative;
+  min-width: 0;
+  padding: 15px 20px;
+  border: 1px solid var(--message-agent-border, var(--border-subtle));
+  border-radius: var(--radius-card, 6px);
+  background: var(--message-agent-bg, var(--bg-surface));
+}
+.plate {
+  --who: var(--primary-from, #f5e600);
+  --who-ink: var(--primary-foreground, #121417);
+  position: absolute;
+  top: calc(-13px * var(--ui-scale));
+  left: 14px;
+  display: var(--ef-plate, none);
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 48px);
+  height: calc(23px * var(--ui-scale));
+  padding: 0 14px 0 8px;
+  border-radius: var(--ef-plate-radius, 0);
+  background: var(--who);
+  color: var(--who-ink);
+  font-size: calc(11.5px * var(--ui-scale));
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  clip-path: var(--ef-plate-cut, polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%));
+}
+.plate[data-agent^='claude'] { --who: #ff8c2b; --who-ink: #16120e; }
+.plate[data-agent^='codex'] { --who: #34d399; --who-ink: #0f1a16; }
+.plate[data-agent^='gemini'], .plate[data-agent^='deepseek'] { --who: #38d4e6; --who-ink: #0e1418; }
+.plate[data-agent^='kimi'] { --who: #60a5fa; --who-ink: #0f1620; }
+.plate[data-agent^='copilot'], .plate[data-agent^='qwen'] { --who: #a78bfa; --who-ink: #141020; }
+b { overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.mark { flex: none; }

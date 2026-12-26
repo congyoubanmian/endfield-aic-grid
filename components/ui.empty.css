@@ -1,0 +1,19 @@
+/* 塔卫二工程蓝图空态 */
+:scope { gap: 6px; padding: 24px; color: var(--text-secondary); font-size: var(--text-small); text-align: center; text-wrap: balance; }
+:scope[data-card] {
+  margin-top: 14px;
+  padding: 30px 24px;
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-card, 6px);
+  background: var(--bg-surface);
+}
+.art {
+  width: min(140px, 60%);
+  height: 92px;
+  margin: 0 auto 6px;
+  background: var(--ef-empty, var(--ef-art-grid, none)) center / contain no-repeat;
+}
+.title { color: var(--text-primary); font-size: var(--text-ui); font-weight: 700; letter-spacing: 0.02em; }
+.text { max-width: calc(360px * var(--ui-scale)); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; max-width: 100%; }
+.actions:has(.kp-addr-row) { flex-direction: column; flex-wrap: nowrap; align-items: center; }

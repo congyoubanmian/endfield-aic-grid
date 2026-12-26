@@ -1,0 +1,74 @@
+/* 工业遥测汇总卡片 */
+:scope {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: var(--text-small);
+}
+.figure {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-card, 6px);
+  background: var(--bg-surface);
+  transition: border-color 0.16s, background-color 0.16s;
+}
+.figure[role='button']:hover { border-color: var(--border-strong); background: var(--bg-raised); }
+.figure[aria-pressed='true'] {
+  border-color: var(--primary-from);
+  box-shadow: inset 0 3px 0 var(--primary-from);
+}
+.top { display: flex; align-items: center; gap: 7px; min-width: 0; white-space: nowrap; }
+.top img { flex: none; width: calc(18px * var(--ui-scale)); height: calc(18px * var(--ui-scale)); }
+.name { flex: none; color: var(--text-primary); font-weight: 700; letter-spacing: 0.02em; }
+.against { overflow: hidden; margin-left: auto; font-size: calc(11px * var(--ui-scale)); text-overflow: ellipsis; }
+.change {
+  margin-left: auto;
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+strong {
+  margin-top: 6px;
+  color: var(--text-primary);
+  font-size: calc(24px * var(--ui-scale));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+strong[data-none='true'] { color: var(--text-disabled); }
+.detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(11.5px * var(--ui-scale)); }
+.bars, .made { display: flex; height: 34px; margin: 9px 0 10px; }
+.bars { align-items: stretch; justify-content: space-between; gap: 2px; }
+.bars i { display: flex; flex: 1; align-items: flex-end; max-width: 12px; }
+.bars u {
+  display: block;
+  width: 100%;
+  min-height: 3px;
+  border-radius: min(2px, var(--radius-xs));
+  background: color-mix(in srgb, var(--series-1, #d4b400) 56%, var(--bg-subtle));
+}
+.bars i:last-child u { background: var(--series-1, #d4b400); }
+.made { height: auto; min-height: 34px; flex-direction: column; justify-content: flex-end; gap: 8px; }
+.key { display: flex; flex-wrap: wrap; gap: 3px 10px; font-size: calc(11px * var(--ui-scale)); white-space: nowrap; }
+.key span { display: inline-flex; align-items: center; gap: 4px; }
+.key i { width: 8px; height: 8px; border-radius: min(2px, var(--radius-xs)); background: var(--kind); }
+.mix { display: flex; gap: 2px; height: 9px; }
+.mix i { flex-basis: 0; min-width: 1px; border-radius: min(2px, var(--radius-xs)); background: var(--kind); }
+[data-kind='cacheRead'] { --kind: var(--ef-cache, #9672cf); }
+[data-kind='cacheWrite'] { --kind: var(--success, #34d399); }
+[data-kind='input'] { --kind: var(--primary-from, #f5e600); }
+[data-kind='output'] { --kind: var(--attention, #ff9e2c); }
+
+.key span { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.key i { flex: none; }
+.key [data-kind='cacheRead'] i, .mix [data-kind='cacheRead'] {
+  background-image: repeating-linear-gradient(120deg, transparent 0 3px, #ffffff66 3px 4px);
+}

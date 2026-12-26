@@ -1,0 +1,31 @@
+/* 外派勘探节点 / 子智能体调度行 */
+:scope { min-width: 0; }
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: calc(42px * var(--ui-scale));
+  padding: 5px 12px;
+  border: 1px solid var(--subagent-border, var(--border-default));
+  border-left: 3px solid var(--border-strong);
+  border-radius: var(--radius-card, 6px);
+  background: var(--subagent-bg, var(--bg-surface));
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  transition: border-color 0.16s, background-color 0.16s;
+}
+.row:hover { border-color: var(--border-strong); background: var(--bg-hover); }
+.row[data-state='running'] { border-left-color: var(--primary-from); }
+.row[data-state='done'] { border-left-color: var(--subagent-done, var(--success)); }
+.row[data-state='failed'] { border-left-color: var(--subagent-failed, var(--danger)); background: var(--subagent-failed-bg); }
+.row[data-state='waiting'] { border-left-color: var(--attention); }
+.who { display: grid; flex: none; place-items: center; }
+.words { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; }
+.words b { overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.about { overflow: hidden; color: var(--text-secondary); font-size: var(--text-small); text-overflow: ellipsis; white-space: nowrap; }
+.meta { flex: none; color: var(--text-tertiary); font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+.mark { flex: none; width: calc(18px * var(--ui-scale)); height: calc(18px * var(--ui-scale)); object-fit: contain; }
+.mark.run { background: var(--ef-run, url('assets/run/pylon.webp')) center / contain no-repeat; }
+.chevron { flex: none; color: var(--text-tertiary); }

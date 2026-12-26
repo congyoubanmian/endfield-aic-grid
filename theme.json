@@ -1,0 +1,1946 @@
+{
+  "kettuTheme": 2,
+  "name": "Endfield AIC Grid",
+  "author": "Endfield AIC Community",
+  "version": "2.2.0",
+  "license": "MIT",
+  "description": "An unofficial Endfield-inspired Kettu theme with three sector presets, animated desktop task indicators and matching Android artwork.",
+  "preview": "assets/preview.png",
+  "previews": {
+    "light": "assets/preview.png",
+    "dark": "assets/preview-dark.png"
+  },
+  "fonts": {
+    "ui": "Chakra Petch",
+    "heading": "Chakra Petch",
+    "prose": "inter",
+    "code": "jetbrains-mono",
+    "faces": [
+      {
+        "family": "Chakra Petch",
+        "src": "assets/fonts/ChakraPetch-Regular.ttf",
+        "weight": "400",
+        "style": "normal"
+      },
+      {
+        "family": "Chakra Petch",
+        "src": "assets/fonts/ChakraPetch-Medium.ttf",
+        "weight": "500",
+        "style": "normal"
+      },
+      {
+        "family": "Chakra Petch",
+        "src": "assets/fonts/ChakraPetch-SemiBold.ttf",
+        "weight": "600",
+        "style": "normal"
+      },
+      {
+        "family": "Chakra Petch",
+        "src": "assets/fonts/ChakraPetch-Bold.ttf",
+        "weight": "700",
+        "style": "normal"
+      }
+    ]
+  },
+  "tokens": {
+    "radius": 4,
+    "radius-xs": 2,
+    "radius-sm": 3,
+    "radius-md": 4,
+    "radius-lg": 4,
+    "radius-tile": 4,
+    "radius-xl": 6,
+    "radius-2xl": 6,
+    "radius-card": 6,
+    "radius-modal": 8,
+    "radius-dialog": 8,
+    "radius-segments": 4,
+    "radius-segment": 3,
+    "radius-pill": 4,
+    "hairline": 1,
+    "border-width": 1,
+    "border-width-strong": 2,
+    "border-width-focus": 2,
+    "elevation-card": "0 1px 0 rgb(0 0 0 / 6%)",
+    "elevation-control": "0 1px 0 rgb(0 0 0 / 8%)",
+    "elevation-control-hover": "0 2px 6px rgb(0 0 0 / 12%)",
+    "elevation-raised": "0 2px 8px rgb(0 0 0 / 10%)",
+    "elevation-float": "0 8px 24px -6px rgb(0 0 0 / 18%)",
+    "elevation-popover": "0 10px 28px -8px rgb(0 0 0 / 24%)",
+    "elevation-dialog": "0 20px 48px -12px rgb(0 0 0 / 32%)",
+    "elevation-toast": "0 8px 24px -6px rgb(0 0 0 / 38%)",
+    "elevation-primary": "0 1px 2px rgb(0 0 0 / 18%)",
+    "elevation-thumb": "0 1px 2px rgb(0 0 0 / 28%)",
+    "elevation-sunk": "none",
+    "elevation-sheet": "0 1px 2px rgb(0 0 0 / 8%)",
+    "elevation-tray-pop": "0 -10px 28px -12px rgb(0 0 0 / 24%)",
+    "elevation-attention": "0 4px 14px -4px rgb(212 180 0 / 32%)",
+    "blur-surface": 0,
+    "blur-sidebar": 0,
+    "blur-overlay": 0,
+    "blur-subtle": 4,
+    "blur-medium": 8,
+    "blur-strong": 12,
+    "type-scale-display": 1.02,
+    "type-scale-heading": 1.0,
+    "type-scale-small": 1.0,
+    "type-scale-caption": 1.02,
+    "type-ratio-h1": 1.38,
+    "type-ratio-h2": 1.18,
+    "type-ratio-h3": 1.06,
+    "type-ratio-prose-muted": 0.88,
+    "line-height-ui": 1.4,
+    "line-height-prose": 1.68,
+    "line-height-prose-user": 1.56,
+    "line-height-code": 1.68,
+    "line-height-heading": 1.32,
+    "line-height-title": 1.24,
+    "line-height-tight": 1.3,
+    "letter-spacing-ui": 0.01,
+    "letter-spacing-prose": 0.0,
+    "letter-spacing-heading": 0.015,
+    "letter-spacing-title": 0.01,
+    "letter-spacing-code": 0.0,
+    "weight-normal": 400,
+    "weight-medium": 500,
+    "weight-semibold": 600,
+    "weight-bold": 700,
+    "spacing-scale": 1.0,
+    "row-height": 34,
+    "sidebar-row-height": 32,
+    "control-height-sm": 26,
+    "control-height": 32,
+    "control-height-lg": 38,
+    "button-height": 32,
+    "card-header": 40,
+    "top-bar": 50,
+    "sheet-gap": 8,
+    "composer-min": 56,
+    "motion-scale": 1.0,
+    "motion-easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+  },
+  "sounds": {
+    "turnEnded": "assets/sounds/done.wav",
+    "approval": "assets/sounds/approval.wav",
+    "bot": "assets/sounds/bot.wav",
+    "subtask": "assets/sounds/subtask.wav",
+    "error": "assets/sounds/error.wav"
+  },
+  "icons": {
+    "ui": {
+      "edit": "assets/icons/ui/pencil.svg",
+      "file-edit": "assets/icons/ui/file-edit.svg",
+      "message-multiple": "assets/icons/ui/message-multiple.svg",
+      "bubble-chat": "assets/icons/ui/chat.svg",
+      "comment": "assets/icons/ui/chat.svg",
+      "message": "assets/icons/ui/message.svg",
+      "ai-chat": "assets/icons/ui/ai-chat.svg",
+      "message-add": "assets/icons/ui/message-add.svg",
+      "bubble-chat-question": "assets/icons/ui/message-question.svg",
+      "terminal": "assets/icons/ui/terminal.svg",
+      "computer-terminal": "assets/icons/ui/terminal.svg",
+      "git-branch": "assets/icons/ui/branch.svg",
+      "workflow-square": "assets/icons/ui/workflow.svg",
+      "flow": "assets/icons/ui/flow.svg",
+      "flowchart": "assets/icons/ui/flowchart.svg",
+      "settings": "assets/icons/ui/settings.svg",
+      "theme": "assets/icons/ui/theme.svg",
+      "paint-bucket": "assets/icons/ui/paint-bucket.svg",
+      "store": "assets/icons/ui/store.svg",
+      "activity": "assets/icons/ui/activity.svg",
+      "dashboard-speed": "assets/icons/ui/gauge.svg",
+      "dashboard-square": "assets/icons/ui/dashboard-square.svg",
+      "grid-view": "assets/icons/ui/grid-view.svg",
+      "layout-left": "assets/icons/ui/layout-left.svg",
+      "layout-right": "assets/icons/ui/layout-right.svg",
+      "layout-bottom": "assets/icons/ui/layout-bottom.svg",
+      "layout-2-column": "assets/icons/ui/layout-2-column.svg",
+      "computer": "assets/icons/ui/computer.svg",
+      "laptop": "assets/icons/ui/laptop.svg",
+      "computer-phone-sync": "assets/icons/ui/computer-phone-sync.svg",
+      "smart-phone": "assets/icons/ui/phone.svg",
+      "tablet": "assets/icons/ui/tablet.svg",
+      "notification": "assets/icons/ui/bell.svg",
+      "time-schedule": "assets/icons/ui/alarm.svg",
+      "clock": "assets/icons/ui/clock.svg",
+      "timer": "assets/icons/ui/timer.svg",
+      "calendar": "assets/icons/ui/calendar.svg",
+      "flash": "assets/icons/ui/bolt.svg",
+      "zap": "assets/icons/ui/bolt.svg",
+      "cpu": "assets/icons/ui/chip.svg",
+      "chip": "assets/icons/ui/chip.svg",
+      "ai-brain": "assets/icons/ui/brain.svg",
+      "brain": "assets/icons/ui/brain.svg",
+      "bulb": "assets/icons/ui/bulb.svg",
+      "idea": "assets/icons/ui/bulb.svg",
+      "bug": "assets/icons/ui/bug.svg",
+      "server-stack": "assets/icons/ui/server.svg",
+      "cloud-server": "assets/icons/ui/cloud-server.svg",
+      "hard-drive": "assets/icons/ui/hard-drive.svg",
+      "database": "assets/icons/ui/database.svg",
+      "cloud": "assets/icons/ui/cloud.svg",
+      "cloud-upload": "assets/icons/ui/cloud-upload.svg",
+      "coins": "assets/icons/ui/coins.svg",
+      "credit-card": "assets/icons/ui/credit-card.svg",
+      "package": "assets/icons/ui/package.svg",
+      "archive": "assets/icons/ui/archive.svg",
+      "archive-arrow-down": "assets/icons/ui/archive-arrow-down.svg",
+      "archive-arrow-up": "assets/icons/ui/archive-arrow-up.svg",
+      "security-check": "assets/icons/ui/shield-check.svg",
+      "shield": "assets/icons/ui/shield.svg",
+      "shield-user": "assets/icons/ui/shield-user.svg",
+      "square-lock": "assets/icons/ui/lock.svg",
+      "square-lock-password": "assets/icons/ui/lock.svg",
+      "lock": "assets/icons/ui/lock.svg",
+      "lock-password": "assets/icons/ui/lock-password.svg",
+      "user-lock": "assets/icons/ui/user-lock.svg",
+      "key": "assets/icons/ui/key.svg",
+      "plug": "assets/icons/ui/plug.svg",
+      "plug-socket": "assets/icons/ui/plug.svg",
+      "puzzle": "assets/icons/ui/puzzle.svg",
+      "wifi": "assets/icons/ui/wifi.svg",
+      "wifi-disconnected": "assets/icons/ui/wifi-off.svg",
+      "stack-star": "assets/icons/ui/artifacts.svg",
+      "layers": "assets/icons/ui/layers.svg",
+      "shapes": "assets/icons/ui/shapes.svg",
+      "kanban": "assets/icons/ui/kanban.svg",
+      "pie-chart": "assets/icons/ui/pie-chart.svg",
+      "chart-column": "assets/icons/ui/bars.svg",
+      "presentation-bar-chart": "assets/icons/ui/presentation-bar-chart.svg",
+      "chart-line-data": "assets/icons/ui/line-chart.svg",
+      "analytics": "assets/icons/ui/line-chart.svg",
+      "chart-increase": "assets/icons/ui/chart-increase.svg",
+      "layout-table": "assets/icons/ui/table.svg",
+      "grid-table": "assets/icons/ui/table.svg",
+      "table": "assets/icons/ui/table.svg",
+      "book": "assets/icons/ui/book.svg",
+      "book-open": "assets/icons/ui/book-open.svg",
+      "notebook": "assets/icons/ui/notebook.svg",
+      "news": "assets/icons/ui/news.svg",
+      "note": "assets/icons/ui/note.svg",
+      "sticky-note": "assets/icons/ui/sticky-note.svg",
+      "compass": "assets/icons/ui/compass.svg",
+      "browser": "assets/icons/ui/browser.svg",
+      "global": "assets/icons/ui/globe.svg",
+      "flag": "assets/icons/ui/flag.svg",
+      "home": "assets/icons/ui/home.svg",
+      "inbox": "assets/icons/ui/inbox.svg",
+      "inbox-download": "assets/icons/ui/inbox-download.svg",
+      "mail": "assets/icons/ui/mail.svg",
+      "dark": "assets/icons/ui/moon.svg",
+      "light": "assets/icons/ui/sun.svg",
+      "qr-code": "assets/icons/ui/qr.svg",
+      "robot": "assets/icons/ui/robot.svg",
+      "robotic": "assets/icons/ui/robot.svg",
+      "rocket": "assets/icons/ui/rocket.svg",
+      "star": "assets/icons/ui/star.svg",
+      "user-star": "assets/icons/ui/user-star.svg",
+      "tag": "assets/icons/ui/tag.svg",
+      "bookmark": "assets/icons/ui/bookmark.svg",
+      "bookmark-add": "assets/icons/ui/bookmark-add.svg",
+      "bookmark-check": "assets/icons/ui/bookmark-check.svg",
+      "alert-diamond": "assets/icons/ui/cone.svg",
+      "wrench": "assets/icons/ui/wrench.svg",
+      "sliders-horizontal": "assets/icons/ui/sliders.svg",
+      "ai-magic": "assets/icons/ui/sparkles.svg",
+      "magic-wand": "assets/icons/ui/magic-wand.svg",
+      "sparkles": "assets/icons/ui/sparkles.svg",
+      "user-circle": "assets/icons/ui/user-circle.svg",
+      "user": "assets/icons/ui/user.svg",
+      "user-multiple": "assets/icons/ui/users.svg",
+      "user-group": "assets/icons/ui/users.svg",
+      "user-switch": "assets/icons/ui/user-switch.svg",
+      "user-add": "assets/icons/ui/user-add.svg",
+      "user-check": "assets/icons/ui/user-check.svg"
+    },
+    "files": {
+      "file": "assets/icons/files/default.svg",
+      "default": "assets/icons/files/default.svg",
+      "txt": "assets/icons/files/default.svg",
+      "log": "assets/icons/files/log.svg",
+      "pdf": "assets/icons/files/pdf.svg",
+      "doc": "assets/icons/files/default.svg",
+      "docx": "assets/icons/files/default.svg",
+      "pages": "assets/icons/files/default.svg",
+      "rtf": "assets/icons/files/default.svg",
+      "ppt": "assets/icons/files/ppt.svg",
+      "pptx": "assets/icons/files/ppt.svg",
+      "csv": "assets/icons/files/csv.svg",
+      "tsv": "assets/icons/files/csv.svg",
+      "xls": "assets/icons/files/csv.svg",
+      "xlsx": "assets/icons/files/csv.svg",
+      "numbers": "assets/icons/files/csv.svg",
+      "ts": "assets/icons/files/ts.svg",
+      "mts": "assets/icons/files/ts.svg",
+      "cts": "assets/icons/files/ts.svg",
+      "d.ts": "assets/icons/files/ts.svg",
+      "tsx": "assets/icons/files/tsx.svg",
+      "tsconfig.json": "assets/icons/files/ts.svg",
+      "vite.config.ts": "assets/icons/files/vite.config.ts.svg",
+      "js": "assets/icons/files/js.svg",
+      "jsx": "assets/icons/files/tsx.svg",
+      "mjs": "assets/icons/files/js.svg",
+      "cjs": "assets/icons/files/js.svg",
+      "eslint.config.js": "assets/icons/files/js.svg",
+      "eslint.config.mjs": "assets/icons/files/js.svg",
+      "vue": "assets/icons/files/vue.svg",
+      "svelte": "assets/icons/files/svelte.svg",
+      "astro": "assets/icons/files/astro.svg",
+      "py": "assets/icons/files/py.svg",
+      "pyi": "assets/icons/files/py.svg",
+      "ipynb": "assets/icons/files/py.svg",
+      "pyproject.toml": "assets/icons/files/py.svg",
+      "requirements.txt": "assets/icons/files/py.svg",
+      "kt": "assets/icons/files/kt.svg",
+      "kts": "assets/icons/files/kt.svg",
+      "java": "assets/icons/files/java.svg",
+      "class": "assets/icons/files/java.svg",
+      "swift": "assets/icons/files/swift.svg",
+      "rs": "assets/icons/files/rs.svg",
+      "cargo.toml": "assets/icons/files/rs.svg",
+      "go": "assets/icons/files/go.svg",
+      "go.mod": "assets/icons/files/go.svg",
+      "c": "assets/icons/files/c.svg",
+      "h": "assets/icons/files/c.svg",
+      "cpp": "assets/icons/files/cpp.svg",
+      "cc": "assets/icons/files/cpp.svg",
+      "hpp": "assets/icons/files/cpp.svg",
+      "cs": "assets/icons/files/cs.svg",
+      "m": "assets/icons/files/c.svg",
+      "mm": "assets/icons/files/c.svg",
+      "php": "assets/icons/files/php.svg",
+      "rb": "assets/icons/files/rb.svg",
+      "gemfile": "assets/icons/files/rb.svg",
+      "sql": "assets/icons/files/sql.svg",
+      "db": "assets/icons/files/sql.svg",
+      "sqlite": "assets/icons/files/sql.svg",
+      "prisma": "assets/icons/files/sql.svg",
+      "json": "assets/icons/files/json.svg",
+      "jsonc": "assets/icons/files/json.svg",
+      "json5": "assets/icons/files/json.svg",
+      "package.json": "assets/icons/files/package.json.svg",
+      ".prettierrc": "assets/icons/files/json.svg",
+      ".eslintrc": "assets/icons/files/json.svg",
+      "yml": "assets/icons/files/yml.svg",
+      "yaml": "assets/icons/files/yml.svg",
+      "toml": "assets/icons/files/toml.svg",
+      "ini": "assets/icons/files/toml.svg",
+      "conf": "assets/icons/files/toml.svg",
+      "cfg": "assets/icons/files/toml.svg",
+      "env.example": "assets/icons/files/env.svg",
+      "editorconfig": "assets/icons/files/toml.svg",
+      "dockerfile": "assets/icons/files/dockerfile.svg",
+      "docker-compose.yml": "assets/icons/files/dockerfile.svg",
+      "compose.yaml": "assets/icons/files/dockerfile.svg",
+      ".dockerignore": "assets/icons/files/dockerfile.svg",
+      "gitignore": "assets/icons/files/git.svg",
+      ".gitignore": "assets/icons/files/git.svg",
+      "gitattributes": "assets/icons/files/git.svg",
+      ".gitattributes": "assets/icons/files/git.svg",
+      "gitmodules": "assets/icons/files/git.svg",
+      "md": "assets/icons/files/md.svg",
+      "mdx": "assets/icons/files/md.svg",
+      "markdown": "assets/icons/files/md.svg",
+      "readme.md": "assets/icons/files/readme.md.svg",
+      "readme": "assets/icons/files/readme.md.svg",
+      "license": "assets/icons/files/license.svg",
+      "license.md": "assets/icons/files/license.svg",
+      "changelog.md": "assets/icons/files/md.svg",
+      "agents.md": "assets/icons/files/agents.md.svg",
+      "claude.md": "assets/icons/files/agents.md.svg",
+      "gemini.md": "assets/icons/files/agents.md.svg",
+      "css": "assets/icons/files/css.svg",
+      "less": "assets/icons/files/css.svg",
+      "scss": "assets/icons/files/css.svg",
+      "sass": "assets/icons/files/css.svg",
+      "styl": "assets/icons/files/css.svg",
+      "html": "assets/icons/files/html.svg",
+      "htm": "assets/icons/files/html.svg",
+      "xml": "assets/icons/files/html.svg",
+      "sh": "assets/icons/files/sh.svg",
+      "bash": "assets/icons/files/sh.svg",
+      "zsh": "assets/icons/files/sh.svg",
+      "fish": "assets/icons/files/sh.svg",
+      "ps1": "assets/icons/files/sh.svg",
+      "bat": "assets/icons/files/sh.svg",
+      "cmd": "assets/icons/files/sh.svg",
+      "env": "assets/icons/files/env.svg",
+      "env.local": "assets/icons/files/env.svg",
+      "lock": "assets/icons/files/lock.svg",
+      "pem": "assets/icons/files/lock.svg",
+      "key": "assets/icons/files/lock.svg",
+      "package-lock.json": "assets/icons/files/lock.svg",
+      "pnpm-lock.yaml": "assets/icons/files/lock.svg",
+      "yarn.lock": "assets/icons/files/lock.svg",
+      "bun.lockb": "assets/icons/files/lock.svg",
+      "png": "assets/icons/files/image.svg",
+      "jpg": "assets/icons/files/image.svg",
+      "jpeg": "assets/icons/files/image.svg",
+      "gif": "assets/icons/files/image.svg",
+      "webp": "assets/icons/files/image.svg",
+      "avif": "assets/icons/files/image.svg",
+      "bmp": "assets/icons/files/image.svg",
+      "ico": "assets/icons/files/image.svg",
+      "heic": "assets/icons/files/image.svg",
+      "svg": "assets/icons/files/svg.svg",
+      "mp4": "assets/icons/files/mp4.svg",
+      "mov": "assets/icons/files/mp4.svg",
+      "webm": "assets/icons/files/mp4.svg",
+      "mkv": "assets/icons/files/mp4.svg",
+      "avi": "assets/icons/files/mp4.svg",
+      "mp3": "assets/icons/files/mp3.svg",
+      "wav": "assets/icons/files/mp3.svg",
+      "flac": "assets/icons/files/mp3.svg",
+      "m4a": "assets/icons/files/mp3.svg",
+      "ogg": "assets/icons/files/mp3.svg",
+      "aac": "assets/icons/files/mp3.svg",
+      "ttf": "assets/icons/files/ttf.svg",
+      "otf": "assets/icons/files/ttf.svg",
+      "woff": "assets/icons/files/ttf.svg",
+      "woff2": "assets/icons/files/ttf.svg",
+      "zip": "assets/icons/files/archive.svg",
+      "gz": "assets/icons/files/archive.svg",
+      "tar": "assets/icons/files/archive.svg",
+      "tgz": "assets/icons/files/archive.svg",
+      "rar": "assets/icons/files/archive.svg",
+      "7z": "assets/icons/files/archive.svg",
+      "docker": "assets/icons/files/dockerfile.svg",
+      "git": "assets/icons/files/git.svg",
+      ".gitmodules": "assets/icons/files/git.svg",
+      "vite.config.js": "assets/icons/files/vite.config.ts.svg",
+      "gradle": "assets/icons/files/gradle.svg",
+      "build.gradle": "assets/icons/files/gradle.svg",
+      "build.gradle.kts": "assets/icons/files/gradle.svg",
+      "dart": "assets/icons/files/dart.svg",
+      "lua": "assets/icons/files/lua.svg",
+      "zig": "assets/icons/files/zig.svg"
+    },
+    "folders": {
+      "default": "assets/icons/folders/default.svg",
+      "default-open": "assets/icons/folders/default-open.svg",
+      "src": "assets/icons/folders/src.svg",
+      "src-open": "assets/icons/folders/src-open.svg",
+      "lib": "assets/icons/folders/lib.svg",
+      "lib-open": "assets/icons/folders/lib-open.svg",
+      "app": "assets/icons/folders/app.svg",
+      "app-open": "assets/icons/folders/app-open.svg",
+      "packages": "assets/icons/folders/lib.svg",
+      "packages-open": "assets/icons/folders/lib-open.svg",
+      "components": "assets/icons/folders/components.svg",
+      "components-open": "assets/icons/folders/components-open.svg",
+      "pages": "assets/icons/folders/pages.svg",
+      "pages-open": "assets/icons/folders/pages-open.svg",
+      "views": "assets/icons/folders/pages.svg",
+      "views-open": "assets/icons/folders/pages-open.svg",
+      "features": "assets/icons/folders/components.svg",
+      "features-open": "assets/icons/folders/components-open.svg",
+      "hooks": "assets/icons/folders/hooks.svg",
+      "hooks-open": "assets/icons/folders/hooks-open.svg",
+      "docs": "assets/icons/folders/docs.svg",
+      "docs-open": "assets/icons/folders/docs-open.svg",
+      "doc": "assets/icons/folders/docs.svg",
+      "doc-open": "assets/icons/folders/docs-open.svg",
+      "notes": "assets/icons/folders/docs.svg",
+      "notes-open": "assets/icons/folders/docs-open.svg",
+      "test": "assets/icons/folders/test.svg",
+      "test-open": "assets/icons/folders/test-open.svg",
+      "tests": "assets/icons/folders/test.svg",
+      "tests-open": "assets/icons/folders/test-open.svg",
+      "__tests__": "assets/icons/folders/test.svg",
+      "__tests__-open": "assets/icons/folders/test-open.svg",
+      "spec": "assets/icons/folders/test.svg",
+      "spec-open": "assets/icons/folders/test-open.svg",
+      "e2e": "assets/icons/folders/test.svg",
+      "e2e-open": "assets/icons/folders/test-open.svg",
+      "assets": "assets/icons/folders/assets.svg",
+      "assets-open": "assets/icons/folders/assets-open.svg",
+      "public": "assets/icons/folders/public.svg",
+      "public-open": "assets/icons/folders/public-open.svg",
+      "static": "assets/icons/folders/public.svg",
+      "static-open": "assets/icons/folders/public-open.svg",
+      "images": "assets/icons/folders/img.svg",
+      "images-open": "assets/icons/folders/img-open.svg",
+      "img": "assets/icons/folders/img.svg",
+      "img-open": "assets/icons/folders/img-open.svg",
+      "media": "assets/icons/folders/img.svg",
+      "media-open": "assets/icons/folders/img-open.svg",
+      "icons": "assets/icons/folders/icons.svg",
+      "icons-open": "assets/icons/folders/icons-open.svg",
+      "node_modules": "assets/icons/folders/node_modules.svg",
+      "node_modules-open": "assets/icons/folders/node_modules-open.svg",
+      "vendor": "assets/icons/folders/node_modules.svg",
+      "vendor-open": "assets/icons/folders/node_modules-open.svg",
+      "dist": "assets/icons/folders/dist.svg",
+      "dist-open": "assets/icons/folders/dist-open.svg",
+      "build": "assets/icons/folders/build.svg",
+      "build-open": "assets/icons/folders/build-open.svg",
+      "out": "assets/icons/folders/dist.svg",
+      "out-open": "assets/icons/folders/dist-open.svg",
+      "target": "assets/icons/folders/build.svg",
+      "target-open": "assets/icons/folders/build-open.svg",
+      ".next": "assets/icons/folders/dist.svg",
+      ".next-open": "assets/icons/folders/dist-open.svg",
+      ".git": "assets/icons/folders/git.svg",
+      ".git-open": "assets/icons/folders/git-open.svg",
+      ".github": "assets/icons/folders/claude.svg",
+      ".github-open": "assets/icons/folders/claude-open.svg",
+      ".vscode": "assets/icons/folders/vscode.svg",
+      ".vscode-open": "assets/icons/folders/vscode-open.svg",
+      ".idea": "assets/icons/folders/vscode.svg",
+      ".idea-open": "assets/icons/folders/vscode-open.svg",
+      ".claude": "assets/icons/folders/claude.svg",
+      ".claude-open": "assets/icons/folders/claude-open.svg"
+    }
+  },
+  "options": [
+    {
+      "id": "accent",
+      "type": "choice",
+      "label": {
+        "zh-CN": "协议信号色",
+        "en": "Signal Accent"
+      },
+      "description": {
+        "zh-CN": "调整按钮与选中状态。区域景观保留原色。",
+        "en": "Control and selection colors. Landscapes keep their regional colors."
+      },
+      "default": "yellow",
+      "choices": [
+        {
+          "value": "yellow",
+          "label": {
+            "zh-CN": "终末地工程黄",
+            "en": "Endfield Yellow"
+          },
+          "swatch": {
+            "light": "#D4B400",
+            "dark": "#F5E600"
+          }
+        },
+        {
+          "value": "xiranite",
+          "label": {
+            "zh-CN": "武陵息壤青",
+            "en": "Xiranite Cyan"
+          },
+          "swatch": {
+            "light": "#006B76",
+            "dark": "#38DAE0"
+          },
+          "patch": {
+            "light": {
+              "colors": {
+                "primary-from": "#006B76",
+                "primary-to": "#007783",
+                "primary-hover-from": "#005762",
+                "primary-hover-to": "#006B76",
+                "primary-foreground": "#FCFCF9",
+                "primary-ring": "#006B76",
+                "control-on": "#00636D",
+                "bg-selected": "#D2F2F5",
+                "composer-send-bg": "#00636D",
+                "composer-send-fg": "#FCFCF9",
+                "switch-on": "#006B76",
+                "switch-thumb": "#FCFCF9",
+                "focus": "#0E8C99",
+                "selection": "rgba(14, 140, 153, 0.22)",
+                "tab-indicator": "#006B76",
+                "send": "#00636D",
+                "sidebar-item-active-bg": "#D2F2F5"
+              }
+            },
+            "dark": {
+              "colors": {
+                "primary-from": "#38DAE0",
+                "primary-to": "#5CEBF0",
+                "primary-hover-from": "#5CEBF0",
+                "primary-hover-to": "#8AF5F8",
+                "primary-foreground": "#0E1418",
+                "primary-ring": "#38DAE0",
+                "control-on": "#38DAE0",
+                "bg-selected": "#15363C",
+                "composer-send-bg": "#38DAE0",
+                "composer-send-fg": "#0E1418",
+                "switch-on": "#38DAE0",
+                "switch-thumb": "#0E1418",
+                "focus": "#38DAE0",
+                "selection": "rgba(56, 218, 224, 0.24)",
+                "tab-indicator": "#38DAE0",
+                "send": "#38DAE0",
+                "sidebar-item-active-bg": "#15363C"
+              }
+            }
+          }
+        },
+        {
+          "value": "thermal",
+          "label": {
+            "zh-CN": "热能熔炉橙",
+            "en": "Thermal Orange"
+          },
+          "swatch": {
+            "light": "#A44508",
+            "dark": "#FF8C2B"
+          },
+          "patch": {
+            "light": {
+              "colors": {
+                "primary-from": "#A44508",
+                "primary-to": "#AD5009",
+                "primary-hover-from": "#843702",
+                "primary-hover-to": "#A44508",
+                "primary-foreground": "#FCFCF9",
+                "primary-ring": "#A44508",
+                "control-on": "#994400",
+                "bg-selected": "#FCE5CE",
+                "composer-send-bg": "#994400",
+                "composer-send-fg": "#FCFCF9",
+                "switch-on": "#A44508",
+                "switch-thumb": "#FCFCF9",
+                "focus": "#D96614",
+                "selection": "rgba(217, 102, 20, 0.22)",
+                "tab-indicator": "#A44508",
+                "send": "#994400",
+                "sidebar-item-active-bg": "#FCE5CE"
+              }
+            },
+            "dark": {
+              "colors": {
+                "primary-from": "#FF8C2B",
+                "primary-to": "#FFA652",
+                "primary-hover-from": "#FFA652",
+                "primary-hover-to": "#FFC07A",
+                "primary-foreground": "#16120E",
+                "primary-ring": "#FF8C2B",
+                "control-on": "#FF8C2B",
+                "bg-selected": "#3D2614",
+                "composer-send-bg": "#FF8C2B",
+                "composer-send-fg": "#16120E",
+                "switch-on": "#FF8C2B",
+                "switch-thumb": "#16120E",
+                "focus": "#FF8C2B",
+                "selection": "rgba(255, 140, 43, 0.24)",
+                "tab-indicator": "#FF8C2B",
+                "send": "#FF8C2B",
+                "sidebar-item-active-bg": "#3D2614"
+              }
+            }
+          }
+        },
+        {
+          "value": "blight",
+          "label": {
+            "zh-CN": "侵蚀警戒红",
+            "en": "Blight Crimson"
+          },
+          "swatch": {
+            "light": "#AE221D",
+            "dark": "#F85149"
+          },
+          "patch": {
+            "light": {
+              "colors": {
+                "primary-from": "#AE221D",
+                "primary-to": "#BE2C28",
+                "primary-hover-from": "#941718",
+                "primary-hover-to": "#AE221D",
+                "primary-foreground": "#FCFCF9",
+                "primary-ring": "#AE221D",
+                "control-on": "#AE221D",
+                "bg-selected": "#FADBD9",
+                "composer-send-bg": "#AE221D",
+                "composer-send-fg": "#FCFCF9",
+                "switch-on": "#AE221D",
+                "switch-thumb": "#FCFCF9",
+                "focus": "#C82824",
+                "selection": "rgba(200, 40, 36, 0.2)",
+                "tab-indicator": "#AE221D",
+                "send": "#AE221D",
+                "sidebar-item-active-bg": "#FADBD9"
+              }
+            },
+            "dark": {
+              "colors": {
+                "primary-from": "#F85149",
+                "primary-to": "#FF6E66",
+                "primary-hover-from": "#FF6E66",
+                "primary-hover-to": "#FF8C85",
+                "primary-foreground": "#170F0F",
+                "primary-ring": "#F85149",
+                "control-on": "#F85149",
+                "bg-selected": "#3E1B1C",
+                "composer-send-bg": "#F85149",
+                "composer-send-fg": "#170F0F",
+                "switch-on": "#F85149",
+                "switch-thumb": "#170F0F",
+                "focus": "#F85149",
+                "selection": "rgba(248, 81, 73, 0.24)",
+                "tab-indicator": "#F85149",
+                "send": "#F85149",
+                "sidebar-item-active-bg": "#3E1B1C"
+              }
+            }
+          }
+        },
+        {
+          "value": "orbital",
+          "label": {
+            "zh-CN": "帝江轨道蓝",
+            "en": "Orbital Blue"
+          },
+          "swatch": {
+            "light": "#245BA2",
+            "dark": "#87C6FF"
+          },
+          "patch": {
+            "light": {
+              "colors": {
+                "primary-from": "#245BA2",
+                "primary-to": "#3168AE",
+                "primary-hover-from": "#154782",
+                "primary-hover-to": "#245BA2",
+                "primary-foreground": "#FCFCF9",
+                "primary-ring": "#245BA2",
+                "control-on": "#1F5597",
+                "bg-selected": "#DBEBFF",
+                "composer-send-bg": "#1F5597",
+                "composer-send-fg": "#FCFCF9",
+                "switch-on": "#245BA2",
+                "switch-thumb": "#FCFCF9",
+                "focus": "#3275CD",
+                "selection": "rgba(50, 117, 205, 0.22)",
+                "tab-indicator": "#245BA2",
+                "send": "#1F5597",
+                "sidebar-item-active-bg": "#DBEBFF"
+              }
+            },
+            "dark": {
+              "colors": {
+                "primary-from": "#87C6FF",
+                "primary-to": "#A1D4FF",
+                "primary-hover-from": "#A1D4FF",
+                "primary-hover-to": "#C3E6FF",
+                "primary-foreground": "#0E1418",
+                "primary-ring": "#87C6FF",
+                "control-on": "#87C6FF",
+                "bg-selected": "#1D304A",
+                "composer-send-bg": "#87C6FF",
+                "composer-send-fg": "#0E1418",
+                "switch-on": "#87C6FF",
+                "switch-thumb": "#0E1418",
+                "focus": "#87C6FF",
+                "selection": "rgba(135, 198, 255, 0.24)",
+                "tab-indicator": "#87C6FF",
+                "send": "#87C6FF",
+                "sidebar-item-active-bg": "#1D304A"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "corners",
+      "type": "choice",
+      "label": {
+        "zh-CN": "机箱几何倒角",
+        "en": "Chassis Geometry"
+      },
+      "description": {
+        "zh-CN": "调整主题支持的卡片圆角。安卓输入框保留系统轮廓。",
+        "en": "Changes supported card radii. The Android composer keeps its native shape."
+      },
+      "default": "tactical",
+      "choices": [
+        {
+          "value": "tactical",
+          "label": {
+            "zh-CN": "45° 工业切角",
+            "en": "Chamfered Sharp"
+          }
+        },
+        {
+          "value": "soft",
+          "label": {
+            "zh-CN": "武陵柔和",
+            "en": "Wuling Soft"
+          },
+          "patch": {
+            "tokens": {
+              "radius": 8,
+              "radius-xs": 5,
+              "radius-sm": 8,
+              "radius-md": 8,
+              "radius-lg": 12,
+              "radius-tile": 10,
+              "radius-xl": 14,
+              "radius-2xl": 16,
+              "radius-card": 14,
+              "radius-modal": 20,
+              "radius-dialog": 20,
+              "radius-segments": 10,
+              "radius-segment": 8,
+              "radius-pill": 9999
+            }
+          }
+        },
+        {
+          "value": "precision",
+          "label": {
+            "zh-CN": "帝江精密",
+            "en": "Dijiang Precision"
+          },
+          "patch": {
+            "tokens": {
+              "radius": 5,
+              "radius-xs": 3,
+              "radius-sm": 5,
+              "radius-md": 5,
+              "radius-lg": 6,
+              "radius-tile": 6,
+              "radius-xl": 8,
+              "radius-2xl": 10,
+              "radius-card": 8,
+              "radius-modal": 12,
+              "radius-dialog": 12,
+              "radius-segments": 6,
+              "radius-segment": 5,
+              "radius-pill": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "runner",
+      "type": "choice",
+      "label": {
+        "zh-CN": "电力运行指示",
+        "en": "Grid Pulse Indicator"
+      },
+      "description": {
+        "zh-CN": "智能体运行时侧栏与会话里的电网小动画（仅桌面端）",
+        "en": "Animated AIC power indicator while agents work (desktop)"
+      },
+      "default": "pylon",
+      "choices": [
+        {
+          "value": "pylon",
+          "label": {
+            "zh-CN": "中继供电桩",
+            "en": "Relay Pylon"
+          }
+        },
+        {
+          "value": "conduit",
+          "label": {
+            "zh-CN": "AIC 传送带",
+            "en": "Conveyor Packet"
+          },
+          "patch": {
+            "tokens": {
+              "blur-strong": 12.01
+            }
+          }
+        },
+        {
+          "value": "xiranite",
+          "label": {
+            "zh-CN": "息壤稳定环",
+            "en": "Xiranite Ring"
+          },
+          "patch": {
+            "tokens": {
+              "blur-strong": 12.02
+            }
+          }
+        },
+        {
+          "value": "core",
+          "label": {
+            "zh-CN": "协议核心",
+            "en": "Protocol Core"
+          },
+          "patch": {
+            "tokens": {
+              "blur-strong": 12.03
+            }
+          }
+        },
+        {
+          "value": "dots",
+          "label": {
+            "zh-CN": "原生圆点",
+            "en": "Default Dots"
+          },
+          "patch": {
+            "tokens": {
+              "blur-strong": 12.04
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "scenery",
+      "type": "choice",
+      "label": {
+        "zh-CN": "区域风景与整套预设",
+        "en": "Sector & Presets"
+      },
+      "description": {
+        "zh-CN": "普通风景保留单项搭配。整套预设同时指定信号色、圆角与运行指示。底纹和动效强度独立。",
+        "en": "Scenery keeps your choices. Presets also set signal, corners and indicator. Pattern and motion stay independent."
+      },
+      "default": "valley",
+      "choices": [
+        {
+          "value": "valley",
+          "label": {
+            "zh-CN": "四号谷地 · 枢纽供电",
+            "en": "Valley IV · Power Grid"
+          }
+        },
+        {
+          "value": "wuling",
+          "label": {
+            "zh-CN": "武陵城 · 息壤水网",
+            "en": "Wuling · Xiranite Waterways"
+          },
+          "patch": {
+            "light": {
+              "backgrounds": {
+                "window": {
+                  "src": "assets/scene/wuling-phone-light.png"
+                },
+                "composer": {
+                  "src": "assets/bg/composer-wuling-light.png"
+                }
+              }
+            },
+            "dark": {
+              "backgrounds": {
+                "window": {
+                  "src": "assets/scene/wuling-phone-dark.png"
+                },
+                "composer": {
+                  "src": "assets/bg/composer-wuling-dark.png"
+                }
+              }
+            }
+          }
+        },
+        {
+          "value": "dijiang",
+          "label": {
+            "zh-CN": "帝江号 · 协议源石",
+            "en": "OMV Dijiang · Protocol-Originium"
+          },
+          "patch": {
+            "light": {
+              "backgrounds": {
+                "window": {
+                  "src": "assets/scene/dijiang-phone-light.png"
+                },
+                "composer": {
+                  "src": "assets/bg/composer-dijiang-light.png"
+                }
+              }
+            },
+            "dark": {
+              "backgrounds": {
+                "window": {
+                  "src": "assets/scene/dijiang-phone-dark.png"
+                },
+                "composer": {
+                  "src": "assets/bg/composer-dijiang-dark.png"
+                }
+              }
+            }
+          }
+        },
+        {
+          "value": "none",
+          "label": {
+            "zh-CN": "纯色控制台",
+            "en": "Plain Console"
+          },
+          "patch": {
+            "light": {
+              "backgrounds": {
+                "window": null
+              }
+            },
+            "dark": {
+              "backgrounds": {
+                "window": null
+              }
+            }
+          }
+        },
+        {
+          "value": "set-valley",
+          "label": {
+            "zh-CN": "整套 · 四号谷地",
+            "en": "Set · Valley IV"
+          },
+          "patch": {
+            "tokens": {
+              "radius": 4,
+              "radius-xs": 2,
+              "radius-sm": 3,
+              "radius-md": 4,
+              "radius-lg": 4,
+              "radius-tile": 4,
+              "radius-xl": 6,
+              "radius-2xl": 6,
+              "radius-card": 6,
+              "radius-modal": 8,
+              "radius-dialog": 8,
+              "radius-segments": 4,
+              "radius-segment": 3,
+              "radius-pill": 4,
+              "blur-strong": 12
+            },
+            "light": {
+              "colors": {
+                "primary-from": "#D4B400",
+                "primary-to": "#F2DF00",
+                "primary-hover-from": "#BEA000",
+                "primary-hover-to": "#FFE800",
+                "primary-foreground": "#15171A",
+                "primary-ring": "#B59600",
+                "control-on": "#705900",
+                "bg-selected": "#F7EC99",
+                "composer-send-bg": "#181A1E",
+                "composer-send-fg": "#F5E600",
+                "switch-on": "#181A1E",
+                "switch-thumb": "#F5E600",
+                "focus": "#C9A900",
+                "selection": "rgba(230, 198, 0, 0.32)",
+                "tab-indicator": "#D4B400",
+                "send": "#181A1E",
+                "sidebar-item-active-bg": "#F7EC99"
+              },
+              "backgrounds": {
+                "window": {
+                  "src": "assets/scene/valley-phone-light.png",
+                  "fit": "contain",
+                  "position": "bottom",
+                  "opacity": 0.44
+                },
+                "composer": {
+                  "src": "assets/bg/composer-valley-light.png"
+                }
+              }
+            },
+            "dark": {
+              "colors": {
+                "primary-from": "#F5E600",
+                "primary-to": "#FFE81A",
+                "primary-hover-from": "#FFF04D",
+                "primary-hover-to": "#FFF57A",
+                "primary-foreground": "#121417",
+                "primary-ring": "#F5E600",
+                "control-on": "#F5E600",
+                "bg-selected": "#383414",
+                "composer-send-bg": "#F5E600",
+                "composer-send-fg": "#121417",
+                "switch-on": "#F5E600",
+                "switch-thumb": "#121417",
+                "focus": "#F5E600",
+                "selection": "rgba(245, 230, 0, 0.24)",
+                "tab-indicator": "#F5E600",
+                "send": "#F5E600",
+                "sidebar-item-active-bg": "#383414"
+              },
+              "backgrounds": {
+                "window": {
+                  "src": "assets/scene/valley-phone-dark.png",
+                  "fit": "contain",
+                  "position": "bottom",
+                  "opacity": 0.44
+                },
+                "composer": {
+                  "src": "assets/bg/composer-valley-dark.png"
+                }
+              }
+            }
+          }
+        },
+        {
+          "value": "set-wuling",
+          "label": {
+            "zh-CN": "整套 · 武陵城",
+            "en": "Set · Wuling"
+          },
+          "patch": {
+            "tokens": {
+              "radius": 8,
+              "radius-xs": 5,
+              "radius-sm": 8,
+              "radius-md": 8,
+              "radius-lg": 12,
+              "radius-tile": 10,
+              "radius-xl": 14,
+              "radius-2xl": 16,
+              "radius-card": 14,
+              "radius-modal": 20,
+              "radius-dialog": 20,
+              "radius-segments": 10,
+              "radius-segment": 8,
+              "radius-pill": 9999,
+              "blur-strong": 12.02
+            },
+            "light": {
+              "colors": {
+                "primary-from": "#006B76",
+                "primary-to": "#007783",
+                "primary-hover-from": "#005762",
+                "primary-hover-to": "#006B76",
+                "primary-foreground": "#FCFCF9",
+                "primary-ring": "#006B76",
+                "control-on": "#00636D",
+                "bg-selected": "#D2F2F5",
+                "composer-send-bg": "#00636D",
+                "composer-send-fg": "#FCFCF9",
+                "switch-on": "#006B76",
+                "switch-thumb": "#FCFCF9",
+                "focus": "#0E8C99",
+                "selection": "rgba(14, 140, 153, 0.22)",
+                "tab-indicator": "#006B76",
+                "send": "#00636D",
+                "sidebar-item-active-bg": "#D2F2F5"
+              },
+              "backgrounds": {
+                "window": {
+                  "src": "assets/scene/wuling-phone-light.png",
+                  "fit": "contain",
+                  "position": "bottom",
+                  "opacity": 0.44
+                },
+                "composer": {
+                  "src": "assets/bg/composer-wuling-light.png"
+                }
+              }
+            },
+            "dark": {
+              "colors": {
+                "primary-from": "#38DAE0",
+                "primary-to": "#5CEBF0",
+                "primary-hover-from": "#5CEBF0",
+                "primary-hover-to": "#8AF5F8",
+                "primary-foreground": "#0E1418",
+                "primary-ring": "#38DAE0",
+                "control-on": "#38DAE0",
+                "bg-selected": "#15363C",
+                "composer-send-bg": "#38DAE0",
+                "composer-send-fg": "#0E1418",
+                "switch-on": "#38DAE0",
+                "switch-thumb": "#0E1418",
+                "focus": "#38DAE0",
+                "selection": "rgba(56, 218, 224, 0.24)",
+                "tab-indicator": "#38DAE0",
+                "send": "#38DAE0",
+                "sidebar-item-active-bg": "#15363C"
+              },
+              "backgrounds": {
+                "window": {
+                  "src": "assets/scene/wuling-phone-dark.png",
+                  "fit": "contain",
+                  "position": "bottom",
+                  "opacity": 0.44
+                },
+                "composer": {
+                  "src": "assets/bg/composer-wuling-dark.png"
+                }
+              }
+            }
+          }
+        },
+        {
+          "value": "set-dijiang",
+          "label": {
+            "zh-CN": "整套 · 帝江号",
+            "en": "Set · OMV Dijiang"
+          },
+          "patch": {
+            "tokens": {
+              "radius": 5,
+              "radius-xs": 3,
+              "radius-sm": 5,
+              "radius-md": 5,
+              "radius-lg": 6,
+              "radius-tile": 6,
+              "radius-xl": 8,
+              "radius-2xl": 10,
+              "radius-card": 8,
+              "radius-modal": 12,
+              "radius-dialog": 12,
+              "radius-segments": 6,
+              "radius-segment": 5,
+              "radius-pill": 6,
+              "blur-strong": 12.03
+            },
+            "light": {
+              "colors": {
+                "primary-from": "#245BA2",
+                "primary-to": "#3168AE",
+                "primary-hover-from": "#154782",
+                "primary-hover-to": "#245BA2",
+                "primary-foreground": "#FCFCF9",
+                "primary-ring": "#245BA2",
+                "control-on": "#1F5597",
+                "bg-selected": "#DBEBFF",
+                "composer-send-bg": "#1F5597",
+                "composer-send-fg": "#FCFCF9",
+                "switch-on": "#245BA2",
+                "switch-thumb": "#FCFCF9",
+                "focus": "#3275CD",
+                "selection": "rgba(50, 117, 205, 0.22)",
+                "tab-indicator": "#245BA2",
+                "send": "#1F5597",
+                "sidebar-item-active-bg": "#DBEBFF"
+              },
+              "backgrounds": {
+                "window": {
+                  "src": "assets/scene/dijiang-phone-light.png",
+                  "fit": "contain",
+                  "position": "bottom",
+                  "opacity": 0.44
+                },
+                "composer": {
+                  "src": "assets/bg/composer-dijiang-light.png"
+                }
+              }
+            },
+            "dark": {
+              "colors": {
+                "primary-from": "#87C6FF",
+                "primary-to": "#A1D4FF",
+                "primary-hover-from": "#A1D4FF",
+                "primary-hover-to": "#C3E6FF",
+                "primary-foreground": "#0E1418",
+                "primary-ring": "#87C6FF",
+                "control-on": "#87C6FF",
+                "bg-selected": "#1D304A",
+                "composer-send-bg": "#87C6FF",
+                "composer-send-fg": "#0E1418",
+                "switch-on": "#87C6FF",
+                "switch-thumb": "#0E1418",
+                "focus": "#87C6FF",
+                "selection": "rgba(135, 198, 255, 0.24)",
+                "tab-indicator": "#87C6FF",
+                "send": "#87C6FF",
+                "sidebar-item-active-bg": "#1D304A"
+              },
+              "backgrounds": {
+                "window": {
+                  "src": "assets/scene/dijiang-phone-dark.png",
+                  "fit": "contain",
+                  "position": "bottom",
+                  "opacity": 0.44
+                },
+                "composer": {
+                  "src": "assets/bg/composer-dijiang-dark.png"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pattern",
+      "type": "choice",
+      "label": {
+        "zh-CN": "对话区蓝图底纹",
+        "en": "Thread Blueprint"
+      },
+      "description": {
+        "zh-CN": "纯净模式会同时收起输入框饰条，首页风景不变。",
+        "en": "Plain hides the grid and composer decoration without changing Home."
+      },
+      "default": "blueprint",
+      "choices": [
+        {
+          "value": "blueprint",
+          "label": {
+            "zh-CN": "AIC 十字蓝图网",
+            "en": "AIC Cross Grid"
+          }
+        },
+        {
+          "value": "subtle",
+          "label": {
+            "zh-CN": "极淡测绘网",
+            "en": "Subtle Grid"
+          },
+          "patch": {
+            "light": {
+              "backgrounds": {
+                "thread": {
+                  "overlayOpacity": 0.94
+                },
+                "composer": {
+                  "opacity": 0.15
+                }
+              }
+            },
+            "dark": {
+              "backgrounds": {
+                "thread": {
+                  "overlayOpacity": 0.94
+                },
+                "composer": {
+                  "opacity": 0.115
+                }
+              }
+            }
+          }
+        },
+        {
+          "value": "hazard",
+          "label": {
+            "zh-CN": "工业斜纹微格",
+            "en": "Diagonal Hatch"
+          },
+          "patch": {
+            "light": {
+              "backgrounds": {
+                "thread": {
+                  "src": "assets/bg/hazard-light.png",
+                  "overlayOpacity": 0.9
+                }
+              }
+            },
+            "dark": {
+              "backgrounds": {
+                "thread": {
+                  "src": "assets/bg/hazard-dark.png",
+                  "overlayOpacity": 0.88
+                }
+              }
+            }
+          }
+        },
+        {
+          "value": "none",
+          "label": {
+            "zh-CN": "无底纹（纯净）",
+            "en": "Plain"
+          },
+          "patch": {
+            "light": {
+              "backgrounds": {
+                "thread": {
+                  "opacity": 0,
+                  "overlayOpacity": 1.0
+                },
+                "composer": null
+              }
+            },
+            "dark": {
+              "backgrounds": {
+                "thread": {
+                  "opacity": 0,
+                  "overlayOpacity": 1.0
+                },
+                "composer": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "type": "choice",
+      "label": {
+        "zh-CN": "固件代码配色",
+        "en": "Code Syntax"
+      },
+      "description": {
+        "zh-CN": "切换代码块语法高亮方案",
+        "en": "Syntax highlighting palette for code blocks"
+      },
+      "default": "endfield",
+      "choices": [
+        {
+          "value": "endfield",
+          "label": {
+            "zh-CN": "终末地固件",
+            "en": "Endfield AIC"
+          }
+        },
+        {
+          "value": "github",
+          "label": "GitHub",
+          "patch": {
+            "light": {
+              "code": "github-light",
+              "colors": {
+                "syntax-keyword": "#B71F30",
+                "syntax-string": "#0A3069",
+                "syntax-number": "#0550AE",
+                "syntax-function": "#7041BF",
+                "syntax-type": "#953800",
+                "syntax-comment": "#565F68"
+              }
+            },
+            "dark": {
+              "code": "github-dark",
+              "colors": {
+                "syntax-keyword": "#FF7B72",
+                "syntax-string": "#A5D6FF",
+                "syntax-number": "#79C0FF",
+                "syntax-function": "#D2A8FF",
+                "syntax-type": "#FFA657",
+                "syntax-comment": "#8B949E"
+              }
+            }
+          }
+        },
+        {
+          "value": "rose",
+          "label": "Rosé Pine",
+          "patch": {
+            "light": {
+              "code": "rose-pine-dawn",
+              "colors": {
+                "syntax-keyword": "#26657E",
+                "syntax-string": "#835400",
+                "syntax-number": "#964446",
+                "syntax-function": "#94435D",
+                "syntax-type": "#2F666C",
+                "syntax-comment": "#605C70"
+              }
+            },
+            "dark": {
+              "code": "rose-pine",
+              "colors": {
+                "syntax-keyword": "#66AECB",
+                "syntax-string": "#F6C177",
+                "syntax-number": "#EBBCBA",
+                "syntax-function": "#EB6F92",
+                "syntax-type": "#9CCFD8",
+                "syntax-comment": "#938FAD"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "density",
+      "type": "choice",
+      "label": {
+        "zh-CN": "控制台信息密度（仅桌面）",
+        "en": "Console density (desktop)"
+      },
+      "default": "standard",
+      "choices": [
+        {
+          "value": "standard",
+          "label": {
+            "zh-CN": "标准工程台",
+            "en": "Standard"
+          }
+        },
+        {
+          "value": "compact",
+          "label": {
+            "zh-CN": "紧凑战术台",
+            "en": "Compact"
+          },
+          "patch": {
+            "tokens": {
+              "spacing-scale": 0.9,
+              "row-height": 29,
+              "sidebar-row-height": 28,
+              "control-height-sm": 24,
+              "control-height": 28,
+              "control-height-lg": 34,
+              "button-height": 28,
+              "top-bar": 46,
+              "line-height-prose": 1.58
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "motion",
+      "type": "choice",
+      "label": {
+        "zh-CN": "电网动效强度",
+        "en": "Grid Motion"
+      },
+      "description": {
+        "zh-CN": "桌面动效。节能档使用静态指示器，保留低速输送。静止档关闭主题动画。",
+        "en": "Desktop motion. Calm keeps slow transport with still indicators. Still disables theme animations."
+      },
+      "default": "active",
+      "choices": [
+        {
+          "value": "active",
+          "label": {
+            "zh-CN": "全功率运行",
+            "en": "Full Power"
+          }
+        },
+        {
+          "value": "calm",
+          "label": {
+            "zh-CN": "节能低频",
+            "en": "Low Frequency"
+          },
+          "patch": {
+            "tokens": {
+              "blur-medium": 8.01
+            }
+          }
+        },
+        {
+          "value": "still",
+          "label": {
+            "zh-CN": "静默停机",
+            "en": "Still"
+          },
+          "patch": {
+            "tokens": {
+              "blur-medium": 8.02
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "light": {
+    "code": "assets/code/endfield-light.json",
+    "backgrounds": {
+      "window": {
+        "src": "assets/scene/valley-phone-light.png",
+        "fit": "contain",
+        "position": "bottom",
+        "opacity": 0.44
+      },
+      "thread": {
+        "src": "assets/bg/blueprint-light.png",
+        "fit": "tile",
+        "opacity": 1.0,
+        "overlay": "#F3F3EE",
+        "overlayOpacity": 0.9
+      },
+      "composer": {
+        "src": "assets/bg/composer-valley-light.png",
+        "fit": "fill",
+        "opacity": 0.19
+      }
+    },
+    "colors": {
+      "bg-app": "#F3F3EE",
+      "bg-sidebar": "#E8E8E1",
+      "bg-surface": "#FCFCF9",
+      "bg-subtle": "#ECECE5",
+      "bg-raised": "#FFFFFF",
+      "bg-hover": "#E2E2D8",
+      "bg-selected": "#F7EC99",
+      "bg-code-inline": "#E5E5DC",
+      "bg-code-block": "#EAEAE3",
+      "queue-back": "#E8E8E0",
+      "border-default": "#CBCBC1",
+      "border-subtle": "#DDDDD3",
+      "border-strong": "#96988F",
+      "text-primary": "#181A1E",
+      "text-secondary": "#3C424C",
+      "text-tertiary": "#484E58",
+      "text-placeholder": "#4F5661",
+      "text-disabled": "#A5A9B0",
+      "icon-default": "#3C4048",
+      "attention": "#804400",
+      "attention-dot": "#E68A00",
+      "danger": "#A11D1A",
+      "success": "#075F3E",
+      "merged": "#5134B9",
+      "info": "#07586B",
+      "warning": "#744600",
+      "link": "#005966",
+      "link-hover": "#004753",
+      "danger-tint": "#FBE7E4",
+      "danger-border": "rgba(204, 41, 35, 0.34)",
+      "success-tint": "#DEF2E9",
+      "info-tint": "#DFEFF2",
+      "warning-tint": "#FBF0CF",
+      "info-tint-hover": "#CDE7EC",
+      "focus": "#C9A900",
+      "selection": "rgba(230, 198, 0, 0.32)",
+      "edit-ring": "#C9A900",
+      "edit-selection": "rgba(230, 198, 0, 0.28)",
+      "primary-from": "#D4B400",
+      "primary-to": "#F2DF00",
+      "primary-hover-from": "#BEA000",
+      "primary-hover-to": "#FFE800",
+      "primary-ring": "#B59600",
+      "primary-highlight": "#FFF266",
+      "primary-foreground": "#15171A",
+      "switch-on": "#181A1E",
+      "switch-thumb": "#F5E600",
+      "switch-off": "#B5B7AE",
+      "track": "#C5C7BE",
+      "control-on": "#705900",
+      "send": "#181A1E",
+      "scrollbar-thumb": "rgba(24, 26, 30, 0.22)",
+      "scrollbar-thumb-hover": "rgba(24, 26, 30, 0.38)",
+      "scrollbar-track": "transparent",
+      "scrim": "rgba(18, 20, 23, 0.44)",
+      "viewer-scrim": "rgba(24, 26, 30, 0.90)",
+      "toast": "#1A1D22",
+      "toast-foreground": "#F3F3EE",
+      "toast-success": "#34D399",
+      "toast-warning": "#F5E600",
+      "toast-info": "#38D4E6",
+      "toast-muted": "#A6ACB5",
+      "tooltip-bg": "#181A1E",
+      "tooltip-fg": "#F5F5F0",
+      "tooltip-border": "#3A404A",
+      "mark": "#F5E600",
+      "checker": "#DEDED5",
+      "agent-opencode": "#0E7490",
+      "agent-pi": "#B87400",
+      "agent-other": "#4B4F57",
+      "heat-hue": "#D4B400",
+      "heat-0": "#E5E5DC",
+      "context-1": "#D4B400",
+      "context-2": "#0E7490",
+      "context-3": "#1B8A56",
+      "context-4": "#D96614",
+      "context-5": "#6444E8",
+      "context-6": "#CC2923",
+      "context-7": "#8A8F99",
+      "limit-ok": "#087769",
+      "limit-warn": "#A95105",
+      "limit-bad": "#BC3026",
+      "usage-green": "#087769",
+      "usage-blue": "#166A8B",
+      "usage-orange": "#A95105",
+      "usage-red": "#BC3026",
+      "syntax-keyword": "#974800",
+      "syntax-string": "#126B48",
+      "syntax-number": "#7A5900",
+      "syntax-function": "#0A667E",
+      "syntax-type": "#5E40DA",
+      "syntax-comment": "#575E6A",
+      "diff-add": "#D0E1D4",
+      "diff-add-word": "#B4D7C4",
+      "diff-del": "rgba(204, 41, 35, 0.12)",
+      "diff-del-word": "rgba(204, 41, 35, 0.25)",
+      "code-success": "#075F3E",
+      "code-danger": "#A11D1A",
+      "code-inline": "#181A1E",
+      "terminal-background": "#15181C",
+      "terminal-foreground": "#EAECE6",
+      "terminal-cursor": "#F5E600",
+      "terminal-selection": "rgba(245, 230, 0, 0.28)",
+      "ansi-black": "#1E2228",
+      "ansi-red": "#E5534B",
+      "ansi-green": "#34D399",
+      "ansi-yellow": "#F5E600",
+      "ansi-blue": "#38BDF8",
+      "ansi-magenta": "#A78BFA",
+      "ansi-cyan": "#38D4E6",
+      "ansi-white": "#DDE0D8",
+      "ansi-bright-black": "#636B78",
+      "ansi-bright-red": "#FF7B72",
+      "ansi-bright-green": "#56E3AD",
+      "ansi-bright-yellow": "#FFF266",
+      "ansi-bright-blue": "#7DD3FC",
+      "ansi-bright-magenta": "#C4B5FD",
+      "ansi-bright-cyan": "#67E8F9",
+      "ansi-bright-white": "#FFFFFF",
+      "message-user-bg": "#E7E7DF",
+      "message-user-fg": "#181A1E",
+      "message-user-border": "#C5C5BB",
+      "message-agent-bg": "#FCFCF9",
+      "message-agent-fg": "#181A1E",
+      "message-agent-border": "#D6D6CC",
+      "link-underline-color": "#94B8C2",
+      "link-underline-hover-color": "#0891B2",
+      "link-icon-bg": "#E6E6DE",
+      "code-block-header-bg": "#E0E0D7",
+      "code-block-header-fg": "#4B4F57",
+      "code-block-border": "#CBCBC1",
+      "composer-bg": "#FCFCF9",
+      "composer-tray-bg": "#EAEAE2",
+      "composer-border": "#BEBEB4",
+      "composer-fg": "#181A1E",
+      "composer-send-bg": "#181A1E",
+      "composer-send-fg": "#F5E600",
+      "sidebar-item-fg": "#43474F",
+      "sidebar-item-hover-bg": "#DFDFD5",
+      "sidebar-item-hover-fg": "#181A1E",
+      "sidebar-item-active-bg": "#F7EC99",
+      "sidebar-item-active-fg": "#15171A",
+      "sidebar-group-fg": "#585F69",
+      "tab-track-bg": "#E2E2D9",
+      "tab-bg": "transparent",
+      "tab-fg": "#4B4F57",
+      "tab-hover-bg": "#D9D9CE",
+      "tab-hover-fg": "#181A1E",
+      "tab-active-bg": "#FCFCF9",
+      "tab-active-fg": "#181A1E",
+      "tab-indicator": "#D4B400",
+      "button-secondary-bg": "#E6E6DD",
+      "button-secondary-fg": "#181A1E",
+      "button-secondary-hover-bg": "#DADAD0",
+      "button-outline-bg": "#FCFCF9",
+      "button-outline-fg": "#181A1E",
+      "button-outline-border": "#BEBEB4",
+      "button-ghost-fg": "#4B4F57",
+      "button-ghost-hover-bg": "#E4E4DA",
+      "button-destructive-bg": "#AE2420",
+      "button-destructive-fg": "#FFFFFF",
+      "subagent-bg": "#FCFCF9",
+      "subagent-border": "#CFCFC5",
+      "subagent-done": "#075F3E",
+      "subagent-done-bg": "rgba(27, 138, 86, 0.08)",
+      "subagent-done-border": "rgba(27, 138, 86, 0.30)",
+      "subagent-stopped": "#555D65",
+      "subagent-stopped-bg": "#ECECE5",
+      "subagent-stopped-border": "#CFCFC5",
+      "subagent-failed": "#A11D1A",
+      "subagent-failed-bg": "rgba(204, 41, 35, 0.08)",
+      "subagent-failed-border": "rgba(204, 41, 35, 0.32)",
+      "status-dot-running": "#D4B400",
+      "status-dot-active": "#181A1E",
+      "status-dot-waiting": "#E68A00",
+      "status-dot-done": "#1B8A56",
+      "status-dot-error": "#CC2923",
+      "status-dot-warning": "#C77100",
+      "status-dot-idle": "#9E9F96",
+      "status-dot-live": "#1B8A56",
+      "status-dot-unread": "#D4B400",
+      "diff-mod": "#D4DEE3",
+      "diff-mod-word": "#BCD0E3",
+      "diff-gone": "#DCDDD9",
+      "diff-gone-word": "#CDD0CF"
+    }
+  },
+  "dark": {
+    "code": "assets/code/endfield-dark.json",
+    "backgrounds": {
+      "window": {
+        "src": "assets/scene/valley-phone-dark.png",
+        "fit": "contain",
+        "position": "bottom",
+        "opacity": 0.44
+      },
+      "thread": {
+        "src": "assets/bg/blueprint-dark.png",
+        "fit": "tile",
+        "opacity": 1.0,
+        "overlay": "#121417",
+        "overlayOpacity": 0.88
+      },
+      "composer": {
+        "src": "assets/bg/composer-valley-dark.png",
+        "fit": "fill",
+        "opacity": 0.145
+      }
+    },
+    "colors": {
+      "bg-app": "#121417",
+      "bg-sidebar": "#0D0F12",
+      "bg-surface": "#1A1D22",
+      "bg-subtle": "#22262D",
+      "bg-raised": "#252A32",
+      "bg-hover": "#272C35",
+      "bg-selected": "#383414",
+      "bg-code-inline": "#242931",
+      "bg-code-block": "#0E1013",
+      "queue-back": "#1D2128",
+      "border-default": "#303640",
+      "border-subtle": "#232830",
+      "border-strong": "#4D5564",
+      "text-primary": "#ECEEE8",
+      "text-secondary": "#C3CAD2",
+      "text-tertiary": "#B3BDC9",
+      "text-placeholder": "#AEB9C7",
+      "text-disabled": "#4E5460",
+      "icon-default": "#B2B8C2",
+      "attention": "#FF9E2C",
+      "attention-dot": "#FFB042",
+      "danger": "#FF8881",
+      "success": "#34D399",
+      "merged": "#BEA8FF",
+      "info": "#38D4E6",
+      "warning": "#F5B800",
+      "link": "#38D4E6",
+      "link-hover": "#67E8F9",
+      "danger-tint": "#3C2328",
+      "danger-border": "rgba(248, 81, 73, 0.42)",
+      "success-tint": "#17362D",
+      "info-tint": "#16333B",
+      "warning-tint": "#39301B",
+      "info-tint-hover": "#15414A",
+      "focus": "#F5E600",
+      "selection": "rgba(245, 230, 0, 0.24)",
+      "edit-ring": "#F5E600",
+      "edit-selection": "rgba(245, 230, 0, 0.26)",
+      "primary-from": "#F5E600",
+      "primary-to": "#FFE81A",
+      "primary-hover-from": "#FFF04D",
+      "primary-hover-to": "#FFF57A",
+      "primary-ring": "#F5E600",
+      "primary-highlight": "#FFF57A",
+      "primary-foreground": "#121417",
+      "switch-on": "#F5E600",
+      "switch-thumb": "#121417",
+      "switch-off": "#464E5C",
+      "track": "#363C47",
+      "control-on": "#F5E600",
+      "send": "#F5E600",
+      "scrollbar-thumb": "rgba(236, 238, 232, 0.18)",
+      "scrollbar-thumb-hover": "rgba(245, 230, 0, 0.42)",
+      "scrollbar-track": "transparent",
+      "scrim": "rgba(6, 8, 10, 0.64)",
+      "viewer-scrim": "rgba(10, 12, 15, 0.94)",
+      "toast": "#222730",
+      "toast-foreground": "#F0F2EC",
+      "toast-success": "#34D399",
+      "toast-warning": "#F5E600",
+      "toast-info": "#38D4E6",
+      "toast-muted": "#9AA1AC",
+      "tooltip-bg": "#252A33",
+      "tooltip-fg": "#F0F2EC",
+      "tooltip-border": "#48505E",
+      "mark": "#F5E600",
+      "checker": "#22262E",
+      "agent-opencode": "#38D4E6",
+      "agent-pi": "#F5B800",
+      "agent-other": "#A6ACB5",
+      "heat-hue": "#F5E600",
+      "heat-0": "#20242C",
+      "context-1": "#F5E600",
+      "context-2": "#38D4E6",
+      "context-3": "#34D399",
+      "context-4": "#FF9E2C",
+      "context-5": "#A78BFA",
+      "context-6": "#F85149",
+      "context-7": "#6E7684",
+      "limit-ok": "#5EDBC3",
+      "limit-warn": "#FFB45C",
+      "limit-bad": "#FF746B",
+      "usage-green": "#5EDBC3",
+      "usage-blue": "#68CFE9",
+      "usage-orange": "#FFB45C",
+      "usage-red": "#FF746B",
+      "syntax-keyword": "#F5E600",
+      "syntax-string": "#4ADE80",
+      "syntax-number": "#FF9E2C",
+      "syntax-function": "#38D4E6",
+      "syntax-type": "#B794F4",
+      "syntax-comment": "#8A95A5",
+      "diff-add": "#11231F",
+      "diff-add-word": "#13382D",
+      "diff-del": "rgba(248, 81, 73, 0.15)",
+      "diff-del-word": "rgba(248, 81, 73, 0.30)",
+      "code-success": "#34D399",
+      "code-danger": "#FF8881",
+      "code-inline": "#ECEEE8",
+      "terminal-background": "#0E1013",
+      "terminal-foreground": "#ECEEE8",
+      "terminal-cursor": "#F5E600",
+      "terminal-selection": "rgba(245, 230, 0, 0.26)",
+      "ansi-black": "#1C2026",
+      "ansi-red": "#F85149",
+      "ansi-green": "#34D399",
+      "ansi-yellow": "#F5E600",
+      "ansi-blue": "#38BDF8",
+      "ansi-magenta": "#A78BFA",
+      "ansi-cyan": "#38D4E6",
+      "ansi-white": "#DDE0D8",
+      "ansi-bright-black": "#636B78",
+      "ansi-bright-red": "#FF7B72",
+      "ansi-bright-green": "#56E3AD",
+      "ansi-bright-yellow": "#FFF266",
+      "ansi-bright-blue": "#7DD3FC",
+      "ansi-bright-magenta": "#C4B5FD",
+      "ansi-bright-cyan": "#67E8F9",
+      "ansi-bright-white": "#FFFFFF",
+      "message-user-bg": "#21252C",
+      "message-user-fg": "#ECEEE8",
+      "message-user-border": "#3A404B",
+      "message-agent-bg": "#1A1D22",
+      "message-agent-fg": "#ECEEE8",
+      "message-agent-border": "#2B303A",
+      "link-underline-color": "#2A6A74",
+      "link-underline-hover-color": "#67E8F9",
+      "link-icon-bg": "#242931",
+      "code-block-header-bg": "#191D23",
+      "code-block-header-fg": "#A6ACB5",
+      "code-block-border": "#2C323C",
+      "composer-bg": "#1A1D22",
+      "composer-tray-bg": "#15181D",
+      "composer-border": "#353C47",
+      "composer-fg": "#ECEEE8",
+      "composer-send-bg": "#F5E600",
+      "composer-send-fg": "#121417",
+      "sidebar-item-fg": "#A6ACB5",
+      "sidebar-item-hover-bg": "#1D2128",
+      "sidebar-item-hover-fg": "#ECEEE8",
+      "sidebar-item-active-bg": "#383414",
+      "sidebar-item-active-fg": "#F5E600",
+      "sidebar-group-fg": "#7D8490",
+      "tab-track-bg": "#171A1F",
+      "tab-bg": "transparent",
+      "tab-fg": "#9CA3AE",
+      "tab-hover-bg": "#222730",
+      "tab-hover-fg": "#ECEEE8",
+      "tab-active-bg": "#252A33",
+      "tab-active-fg": "#F5E600",
+      "tab-indicator": "#F5E600",
+      "button-secondary-bg": "#242931",
+      "button-secondary-fg": "#ECEEE8",
+      "button-secondary-hover-bg": "#2F3540",
+      "button-outline-bg": "#1A1D22",
+      "button-outline-fg": "#ECEEE8",
+      "button-outline-border": "#3E4552",
+      "button-ghost-fg": "#A6ACB5",
+      "button-ghost-hover-bg": "#222730",
+      "button-destructive-bg": "#FF8881",
+      "button-destructive-fg": "#171116",
+      "subagent-bg": "#1A1D22",
+      "subagent-border": "#303640",
+      "subagent-done": "#34D399",
+      "subagent-done-bg": "rgba(52, 211, 153, 0.10)",
+      "subagent-done-border": "rgba(52, 211, 153, 0.34)",
+      "subagent-stopped": "#7D8490",
+      "subagent-stopped-bg": "#22262D",
+      "subagent-stopped-border": "#303640",
+      "subagent-failed": "#F85149",
+      "subagent-failed-bg": "rgba(248, 81, 73, 0.12)",
+      "subagent-failed-border": "rgba(248, 81, 73, 0.38)",
+      "status-dot-running": "#F5E600",
+      "status-dot-active": "#F5E600",
+      "status-dot-waiting": "#FFB042",
+      "status-dot-done": "#34D399",
+      "status-dot-error": "#F85149",
+      "status-dot-warning": "#F5B800",
+      "status-dot-idle": "#555E6E",
+      "status-dot-live": "#34D399",
+      "status-dot-unread": "#F5E600",
+      "on-fill": "#121417",
+      "diff-mod": "#14202E",
+      "diff-mod-word": "#1B314B",
+      "diff-gone": "#1D2024",
+      "diff-gone-word": "#2C3137"
+    }
+  },
+  "locales": {
+    "zh-CN": {
+      "name": "终末地工业 · Endfield AIC Grid",
+      "description": "四号谷地输电、武陵城水网、帝江号轨道，三套区域预设搭配桌面任务动效与安卓风景。非官方主题。"
+    }
+  }
+}

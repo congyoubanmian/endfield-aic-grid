@@ -1,0 +1,1160 @@
+/* 终末地工业 · Endfield AIC Grid v2.2.0
+ * 明日方舟：终末地风格集成工业满配主题（桌面深度增强层；手机端完全由 theme.json 独立驱动）
+ * 字体 Chakra Petch (SIL OFL 1.1) 已在 theme.json 注册，中文字体自动回退系统黑体。
+ */
+
+/* ===== 1. 核心工业变量、切角几何与信号体系 ===== */
+:root:root {
+  --ef-cyan: #0e7490;
+  --ef-steel: #3c4048;
+  --ef-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ef-hazard-warn: repeating-linear-gradient(
+    -45deg,
+    var(--primary-from) 0 6px,
+    #181a1e 6px 12px
+  );
+  --ef-hazard-danger: repeating-linear-gradient(
+    -45deg,
+    var(--danger) 0 6px,
+    #181a1e 6px 12px
+  );
+  /* 45° 工业切角（当用户切换为「武陵柔和」时自动关闭） */
+  --ef-card-cut: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  --ef-btn-cut: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+  --ef-plate-cut: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  --ef-plate-radius: 0px;
+  /* 推理设施与空状态矢量 */
+  --ef-tier-miner: url('assets/scene/tier-miner.svg');
+  --ef-tier-relay: url('assets/scene/tier-relay.svg');
+  --ef-tier-pylon: url('assets/scene/tier-pylon.svg');
+  --ef-tier-thermal: url('assets/scene/tier-thermal.svg');
+  --ef-tier-pac: url('assets/scene/tier-pac.svg');
+  --ef-tier-xiranite: url('assets/scene/tier-xiranite.svg');
+  --ef-art-grid: url('assets/scene/empty-grid-light.svg');
+  --ef-art-relay: url('assets/scene/empty-relay-light.svg');
+  --ef-art-meter: url('assets/scene/empty-meter-light.svg');
+  --ef-art-terminal: url('assets/scene/empty-terminal-light.svg');
+  --ef-alert: url('assets/run/alert-still.webp');
+  /* 电网四档负荷表 */
+  --ef-gauge: #1b8a56;
+  --ef-gauge-mid: #d4b400;
+  --ef-gauge-high: #d96614;
+  --ef-gauge-full: #cc2923;
+  --ef-gauge-track: rgba(24, 26, 30, 0.14);
+  --composer-meter-mid: var(--ef-gauge-mid);
+  --composer-meter-high: var(--ef-gauge-high);
+  --composer-meter-full: var(--ef-gauge-full);
+}
+
+:root:root[data-theme='dark'] {
+  --ef-cyan: #38d4e6;
+  --ef-steel: #9ba3b0;
+  --ef-art-grid: url('assets/scene/empty-grid-dark.svg');
+  --ef-art-relay: url('assets/scene/empty-relay-dark.svg');
+  --ef-art-meter: url('assets/scene/empty-meter-dark.svg');
+  --ef-art-terminal: url('assets/scene/empty-terminal-dark.svg');
+  --ef-gauge: #34d399;
+  --ef-gauge-mid: #f5e600;
+  --ef-gauge-high: #ff9e2c;
+  --ef-gauge-full: #f85149;
+  --ef-gauge-track: rgba(236, 238, 232, 0.16);
+}
+
+/* 机箱几何倒角开关：切到「武陵柔和」(--radius: 8px) 时关闭全部 45° 硬切角 */
+@container style(--radius: 8px) {
+  body {
+    --ef-card-cut: none;
+    --ef-btn-cut: none;
+    --ef-plate-cut: none;
+    --ef-plate-radius: 999px;
+  }
+}
+
+@container style(--radius: 5px) {
+ body {
+  --ef-card-cut: polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,0 100%);
+  --ef-btn-cut: none;
+  --ef-plate-cut: var(--ef-card-cut);
+  --ef-plate-radius: 3px;
+ }
+}
+:root { --ef-cache: #7055a6; }
+:root[data-theme='dark'] { --ef-cache: #bdabff; }
+/* ===== 2. 塔卫二三大区域风景（桌面高清矢量接管 + 隐藏手机位图） ===== */
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/valley-']) ~ * .ui-as-app {
+  --ef-land: url('assets/scene/valley-light.svg');
+  --ef-side: url('assets/scene/valley-side-light.svg');
+  --ef-sky: linear-gradient(to bottom, #f3f3ee 0%, #eaeae2 68%, #dfe1d8 100%);
+}
+:root:root[data-theme='dark'] .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/valley-']) ~ * .ui-as-app {
+  --ef-land: url('assets/scene/valley-dark.svg');
+  --ef-side: url('assets/scene/valley-side-dark.svg');
+  --ef-sky: linear-gradient(to bottom, #121417 0%, #151920 68%, #101318 100%);
+}
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/wuling-']) ~ * .ui-as-app {
+  --ef-land: url('assets/scene/wuling-light.svg');
+  --ef-side: url('assets/scene/wuling-side-light.svg');
+  --ef-sky: linear-gradient(to bottom, #eef3f2 0%, #e1ecea 68%, #d2e3e1 100%);
+}
+:root:root[data-theme='dark'] .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/wuling-']) ~ * .ui-as-app {
+  --ef-land: url('assets/scene/wuling-dark.svg');
+  --ef-side: url('assets/scene/wuling-side-dark.svg');
+  --ef-sky: linear-gradient(to bottom, #10171a 0%, #122026 68%, #0e181c 100%);
+}
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/dijiang-']) ~ * .ui-as-app {
+  --ef-land: url('assets/scene/dijiang-light.svg');
+  --ef-side: url('assets/scene/dijiang-side-light.svg');
+  --ef-sky: linear-gradient(to bottom, #f0f1f3 0%, #e5e7eb 70%, #d8dce2 100%);
+}
+:root:root[data-theme='dark'] .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/dijiang-']) ~ * .ui-as-app {
+  --ef-land: url('assets/scene/dijiang-dark.svg');
+  --ef-side: url('assets/scene/dijiang-side-dark.svg');
+  --ef-sky: linear-gradient(to bottom, #101216 0%, #161a22 70%, #11151d 100%);
+}
+
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='assets/scene/']) ~ * .ui-as-app::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    var(--ef-land) no-repeat right bottom / min(100vw, 1280px) auto,
+    var(--ef-sky);
+  opacity: 0.74;
+  pointer-events: none;
+}
+
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='assets/scene/']) ~ * .ui-as-app [data-kettu-region='sidebar'] {
+  background:
+    linear-gradient(
+      to bottom,
+      var(--bg-sidebar) 0,
+      var(--bg-sidebar) calc(100% - 210px),
+      color-mix(in srgb, var(--bg-sidebar) 78%, transparent) calc(100% - 140px),
+      color-mix(in srgb, var(--bg-sidebar) 36%, transparent) 100%
+    ),
+    var(--ef-side) no-repeat center bottom / 150px auto,
+    var(--bg-sidebar) !important;
+}
+
+/* 桌面端隐藏手机位图风景，平铺 PNG 升级为矢量 SVG */
+:root:root .kettu-theme-bg[data-theme-bg-region='window'] > img[src*='assets/scene/'],
+:root:root .kettu-theme-bg[data-theme-bg-region='window'] > img[src^='blob:'][style*='opacity: 0.44'] {
+  opacity: 0 !important;
+}
+:root:root .kettu-theme-bg > .kettu-theme-bg__media[style*='assets/bg/blueprint-light.png'] {
+  background-image: url('assets/bg/blueprint-light.svg') !important;
+}
+:root:root .kettu-theme-bg > .kettu-theme-bg__media[style*='assets/bg/blueprint-dark.png'] {
+  background-image: url('assets/bg/blueprint-dark.svg') !important;
+}
+:root:root .kettu-theme-bg > .kettu-theme-bg__media[style*='assets/bg/hazard-light.png'] {
+  background-image: url('assets/bg/hazard-light.svg') !important;
+}
+:root:root .kettu-theme-bg > .kettu-theme-bg__media[style*='assets/bg/hazard-dark.png'] {
+  background-image: url('assets/bg/hazard-dark.svg') !important;
+}
+
+/* 首页直通塔卫二风景 + 帝江号前线终端取景角标框 */
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='assets/scene/']) ~ * [data-kettu-region='sheet']:has([data-kettu-region='new']),
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='assets/scene/']) ~ * [data-kettu-region='new'],
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='assets/scene/']) ~ * [data-kettu-region='new'] [data-kettu-region='topbar'] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='assets/scene/']) ~ * [data-kettu-region='sheet']:has([data-kettu-region='new'])::after {
+  display: none;
+}
+
+:root:root .kettu-start .ui-as-start__title {
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 8px 26px 10px;
+  letter-spacing: 0.03em;
+  background:
+    linear-gradient(var(--primary-from), var(--primary-from)) left top / 10px 2px no-repeat,
+    linear-gradient(var(--primary-from), var(--primary-from)) left top / 2px 10px no-repeat,
+    linear-gradient(var(--primary-from), var(--primary-from)) right top / 10px 2px no-repeat,
+    linear-gradient(var(--primary-from), var(--primary-from)) right top / 2px 10px no-repeat,
+    linear-gradient(var(--border-strong), var(--border-strong)) left bottom / 10px 2px no-repeat,
+    linear-gradient(var(--border-strong), var(--border-strong)) left bottom / 2px 10px no-repeat,
+    linear-gradient(var(--border-strong), var(--border-strong)) right bottom / 10px 2px no-repeat,
+    linear-gradient(var(--border-strong), var(--border-strong)) right bottom / 2px 10px no-repeat;
+}
+
+/* ===== 3. 终末地工业机箱、按钮、急停断路器与源石固件代码块 ===== */
+:root:root .ui-as-app > .ui-as-side {
+  border-right: 1px solid var(--border-default) !important;
+}
+:root:root .ui-as-app > .ui-as-side::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 5;
+  height: 3px;
+  background: var(--primary-from);
+  pointer-events: none;
+}
+:root:root .ui-as-side__item[aria-current='page'],
+:root:root .ui-as-side__item[data-active='true'] {
+  position: relative;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 3px 0 0 var(--primary-from);
+  font-weight: 600;
+}
+:root:root .ui-as-side__label,
+:root:root .k-ov-sec-title,
+:root:root .k-ov-topbar__title,
+:root:root .ui-as-section-head__title {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* 主按钮：45° 工业切角 + 黄底黑字（随信号色切换） */
+:root:root [data-kettu-slot='button'][data-variant='default'],
+:root:root .ui-buttonc[data-variant='primary'] {
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  clip-path: var(--ef-btn-cut, none);
+  transition: transform 0.14s var(--ef-ease), filter 0.14s var(--ef-ease);
+}
+:root:root [data-kettu-slot='button'][data-variant='default']:active:not(:disabled),
+:root:root .ui-buttonc[data-variant='primary']:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* 输入框发送键 & 【工业急停断路器 (Emergency Breaker)】停止生成按钮 */
+:root:root [data-kettu-slot='composer-send'] {
+  border-radius: var(--radius-sm) !important;
+  clip-path: var(--ef-btn-cut, none);
+  font-weight: 700;
+  transition: transform 0.14s var(--ef-ease), background-color 0.14s, box-shadow 0.14s;
+}
+:root:root [data-kettu-slot='composer-send'][data-stop] {
+  background: var(--button-destructive-bg) !important;
+  color: var(--button-destructive-fg) !important;
+  box-shadow: 0 0 0 2px #181a1e, 0 0 12px color-mix(in srgb, var(--danger) 48%, transparent) !important;
+}
+:root:root [data-kettu-slot='composer-send'][data-stop]:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+/* 输入框机箱边框 */
+:root:root .ui-ccc {
+  border-radius: var(--radius-2xl);
+  border: 1.5px solid var(--composer-border);
+  transition: border-color 0.18s var(--ef-ease), box-shadow 0.18s var(--ef-ease);
+}
+:root:root .ui-ccc:focus-within {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 24%, transparent);
+}
+
+/* 用户消息卡：左侧信号边条 + 右上 45° 工业切角 */
+:root:root .ks-user__sent,
+:root:root [data-kettu-slot='message-user-bubble'] {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--message-user-border);
+  box-shadow: inset 3px 0 0 var(--primary-from);
+  clip-path: var(--ef-card-cut, none);
+}
+
+/* 【源石固件终端机箱】代码块顶栏 3 枚菱形状态指示灯 + 勘探批注引用块 + 刻度分割线 */
+:root:root [data-kettu-slot='code-block'] {
+  border: 1px solid var(--code-block-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+:root:root [data-streamdown='code-block-header'] {
+  position: relative;
+  padding-left: 62px !important;
+  border-bottom: 1px solid var(--code-block-border);
+  background-color: var(--code-block-header-bg);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+:root:root [data-streamdown='code-block-header']::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  width: 42px;
+  height: 13px;
+  background: var(--primary-from);
+  transform: translateY(-50%);
+  -webkit-mask: url('assets/scene/code-leds-mask.svg') left center / contain no-repeat;
+  mask: url('assets/scene/code-leds-mask.svg') left center / contain no-repeat;
+  pointer-events: none;
+}
+
+:root:root [data-kettu-slot='message-agent'] blockquote {
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--primary-from) !important;
+  border-radius: var(--radius-sm) !important;
+  background: color-mix(in srgb, var(--bg-subtle) 78%, transparent);
+  padding: 10px 16px;
+}
+:root:root [data-streamdown='horizontal-rule'] {
+  height: 8px;
+  border: 0;
+  background: var(--border-strong);
+  -webkit-mask: url('assets/scene/ruler-tick.svg') repeat-x center / 48px 8px;
+  mask: url('assets/scene/ruler-tick.svg') repeat-x center / 48px 8px;
+}
+
+/* ===== 4. 【佩丽卡 / 协议回收部门准入终端】权限审批卡 & 提问决策卡 ===== */
+:root:root .ui-prc.ks-permission,
+:root:root .ui-xcc.ks-question,
+:root:root .ks-dec,
+:root:root .ks-gate-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: var(--radius-card) !important;
+  background:
+    var(--ef-hazard-warn) top left / 100% 4px no-repeat,
+    var(--bg-surface) !important;
+  padding-top: 4px;
+  clip-path: var(--ef-card-cut, none);
+}
+:root:root .ui-prc.ks-permission[data-risk='high'],
+:root:root .ui-prc.ks-permission:has([data-variant='destructive']) {
+  border-color: var(--danger-border) !important;
+  background:
+    var(--ef-hazard-danger) top left / 100% 4px no-repeat,
+    var(--bg-surface) !important;
+}
+:root:root .ui-prc.ks-permission .ui-prc__btn[data-primary],
+:root:root .ui-prc.ks-permission .ui-prc__btn:first-child {
+  border-radius: var(--radius-sm);
+}
+
+/* ===== 5. 【80m 中继器星门拓扑】与【干员编队 / 并联电驱矿机 Swarm 看板】 ===== */
+:root:root .topo-node {
+  border: 1.5px solid var(--border-strong) !important;
+  border-radius: var(--radius-card) !important;
+  clip-path: var(--ef-card-cut, none);
+}
+:root:root .topo-node[data-kind='host'] {
+  box-shadow: inset 0 3px 0 var(--primary-from) !important;
+}
+:root:root .topo-node[data-kind='relay'] {
+  box-shadow: inset 0 3px 0 var(--ef-cyan) !important;
+}
+:root:root .topo-node:is([data-selected], [aria-selected='true']) {
+  border-color: var(--primary-from) !important;
+}
+
+/* Swarm 并发智能体列与计划步骤环 */
+:root:root .ksw-card,
+:root:root .kb-project-card,
+:root:root .ks-plan {
+  border: 1px solid var(--border-default) !important;
+  border-top: 3px solid var(--primary-from) !important;
+  border-radius: var(--radius-card) !important;
+}
+:root:root .ks-chip [data-slot='step-ring'] {
+  --thread-trail: var(--primary-from);
+  --shell-line-strong: color-mix(in srgb, var(--text-primary) 32%, transparent);
+}
+
+/* ===== 6. 核心联动动画：T1 -> T4 -> Ultra 推理功率联动传送带载波 =====
+ * 载波使用 CSS mask-image + background: var(--ef-carrier-tint)，切换协议信号色时全局同步变色！
+ * 同时捕获输入框当前模型的推理档位，档位越高，传送带载波从单箱矿机升级至双车重载专列与息壤磁悬浮流！
+ */
+:root:root [data-kettu-region='composer'] {
+  --ef-carrier-mask: url('assets/scene/carrier-t2-mask.svg');
+  --ef-carrier-w: 52px;
+  --ef-carrier-h: 18px;
+  --ef-carrier-t: 6.2s;
+  --ef-carrier-tint: var(--primary-from);
+}
+/* T1 Low / Minimal / Off (20 kW 便携源石矿机慢速带) */
+:root:root [data-kettu-region='composer']:has([data-ef-idx][aria-checked='true']:first-of-type),
+:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is(
+  [title$=' Effort Off' i], [title$=' Effort Minimal' i], [title$=' Effort Low' i],
+  [title$='推理强度 关'], [title$='思考强度 关'], [title$='推理强度 最低'], [title$='思考强度 最低'],
+  [title$='推理强度 低'], [title$='思考强度 低'], [title$='推理强度 Low' i], [title$='思考强度 Low' i]
+)) {
+  --ef-carrier-mask: url('assets/scene/carrier-t1-mask.svg');
+  --ef-carrier-w: 36px;
+  --ef-carrier-h: 18px;
+  --ef-carrier-t: 9.2s;
+}
+/* T3 High (120 kW 供电桩高速三联带) */
+:root:root [data-kettu-region='composer']:has([data-ef-idx][aria-checked='true']:nth-of-type(n + 3)),
+:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is(
+  [title$=' Effort High' i], [title$='推理强度 High' i], [title$='思考强度 High' i],
+  [title$='推理强度 高'], [title$='思考强度 高']
+)) {
+  --ef-carrier-mask: url('assets/scene/carrier-t3-mask.svg');
+  --ef-carrier-w: 68px;
+  --ef-carrier-h: 19px;
+  --ef-carrier-t: 4.5s;
+}
+/* T4 XHigh / Max (240-400 kW 重载仓储巴士专列) */
+:root:root [data-kettu-region='composer']:has([data-ef-idx][aria-checked='true']:last-of-type:not(:first-of-type, :nth-of-type(2))),
+:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is(
+  [title$=' Effort Xhigh' i], [title$=' Effort Extra' i], [title$=' Effort Extra high' i], [title$=' Effort Max' i],
+  [title$='推理强度 Xhigh' i], [title$='思考强度 Xhigh' i], [title$='推理强度 Max' i], [title$='思考强度 Max' i],
+  [title$='推理强度 很高'], [title$='思考强度 极高'], [title$='推理强度 最高'], [title$='思考强度 最高']
+)) {
+  --ef-carrier-mask: url('assets/scene/carrier-t4-mask.svg');
+  --ef-carrier-w: 84px;
+  --ef-carrier-h: 20px;
+  --ef-carrier-t: 3.3s;
+}
+/* Ultra (武陵息壤超导磁悬浮流) */
+:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is(
+  [title$=' Effort Ultra' i], [title$='推理强度 Ultra' i], [title$='思考强度 Ultra' i]
+)) {
+  --ef-carrier-mask: url('assets/scene/carrier-ultra-mask.svg');
+  --ef-carrier-w: 86px;
+  --ef-carrier-h: 20px;
+  --ef-carrier-t: 2.6s;
+  --ef-carrier-tint: var(--primary-from);
+}
+
+:root:root :is(
+  .ks-session:has(.ks-status[role='status']) [data-kettu-region='composer'],
+  [data-kettu-region='composer']:has([data-kettu-slot='composer-send'][data-stop])
+):not(:has([data-kettu-slot='composer-tray'][data-open]), :has(> .kettu-queue)) .ui-ccc {
+  position: relative;
+  container-type: inline-size;
+}
+
+:root:root :is(
+  .ks-session:has(.ks-status[role='status']) [data-kettu-region='composer'],
+  [data-kettu-region='composer']:has([data-kettu-slot='composer-send'][data-stop])
+):not(:has([data-kettu-slot='composer-tray'][data-open]), :has(> .kettu-queue)) .ui-ccc::before {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  top: calc(-1px - var(--ef-carrier-h));
+  left: 16px;
+  width: var(--ef-carrier-w);
+  height: var(--ef-carrier-h);
+  background: var(--ef-carrier-tint);
+  -webkit-mask: var(--ef-cargo, var(--ef-carrier-mask)) no-repeat center / 100% 100%;
+  mask: var(--ef-cargo, var(--ef-carrier-mask)) no-repeat center / 100% 100%;
+  pointer-events: none;
+  animation: var(--ef-still, ef-belt-run calc(var(--ef-carrier-t) * var(--ef-speed-mul, 1)) linear infinite);
+}
+
+/* 输电导轨流光母线 */
+:root:root :is(
+  .ks-session:has(.ks-status[role='status']) [data-kettu-region='composer'],
+  [data-kettu-region='composer']:has([data-kettu-slot='composer-send'][data-stop])
+):not(:has([data-kettu-slot='composer-tray'][data-open]), :has(> .kettu-queue)) .ui-ccc::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -2px;
+  right: 12px;
+  left: 12px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--primary-from) 22%,
+    var(--ef-cyan) 50%,
+    var(--primary-from) 78%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  pointer-events: none;
+  animation: var(--ef-still, ef-bus-flow calc(1.8s * var(--ef-speed-mul, 1)) linear infinite);
+}
+
+/* 排队消息（仓储巴士 Depot Bus）顶部同样运行载波 */
+:root:root .kettu-composer > .kettu-queue { container-type: inline-size; }
+:root:root :is(
+  .ks-session:has(.ks-status[role='status']) [data-kettu-region='composer'],
+  [data-kettu-region='composer']:has([data-kettu-slot='composer-send'][data-stop])
+) > .kettu-queue::after {
+  content: '';
+  position: absolute;
+  z-index: 60;
+  top: calc(-1px - var(--ef-carrier-h) - var(--folded-rise, 0px));
+  left: 16px;
+  width: var(--ef-carrier-w);
+  height: var(--ef-carrier-h);
+  background: var(--ef-carrier-tint);
+  -webkit-mask: var(--ef-cargo, var(--ef-carrier-mask)) no-repeat center / 100% 100%;
+  mask: var(--ef-cargo, var(--ef-carrier-mask)) no-repeat center / 100% 100%;
+  pointer-events: none;
+  transition: top 260ms var(--ef-ease);
+  animation: var(--ef-still, ef-belt-run calc(var(--ef-carrier-t) * var(--ef-speed-mul, 1)) linear infinite);
+}
+
+@keyframes ef-belt-run {
+  0% {transform:translateX(0);opacity:0}
+  6%,94% {opacity:1}
+  100% {transform:translateX(max(0px,calc(100cqw - 32px - var(--ef-carrier-w))));opacity:0}
+}
+
+@keyframes ef-bus-flow {
+  0% { background-position: 200% 0; }
+  100% { background-position: 0% 0; }
+}
+
+/* ===== 7. 侧栏与会话运行小动画 WebP + 动效三档精准联动 ===== */
+body {
+  --ef-run: url('assets/run/pylon.webp');
+  --ef-run-still: url('assets/run/pylon-still.webp');
+  --ef-run-dot: none;
+  --ef-run-size: 20px;
+  --ef-run-gap: -3px;
+  --ef-speed-mul: 1;
+  --ef-play: running;
+}
+@container style(--blur-strong: 12.01px) {
+  body { --ef-run: url('assets/run/conduit.webp'); --ef-run-still: url('assets/run/conduit-still.webp'); }
+}
+@container style(--blur-strong: 12.02px) {
+  body { --ef-run: url('assets/run/xiranite.webp'); --ef-run-still: url('assets/run/xiranite-still.webp'); }
+}
+@container style(--blur-strong: 12.03px) {
+  body { --ef-run: url('assets/run/core.webp'); --ef-run-still: url('assets/run/core-still.webp'); }
+}
+@container style(--blur-strong: 12.04px) {
+  body { --ef-run: none; --ef-run-still: none; --ef-run-dot: block; --ef-run-size: 12px; --ef-run-gap: 0px; }
+}
+
+/* 电网动效三档（借助 --blur-medium: 8 / 8.01 / 8.02px 传递，手机端自动隐藏该桌面专属选项！） */
+@container style(--blur-medium: 8.01px) {
+  body { --ef-quiet: none; --ef-speed-mul: 1.85; }
+}
+@container style(--blur-medium: 8.02px) {
+  body {
+    --ef-quiet: none;
+    --ef-still: none;
+    --ef-play: paused;
+    --ef-run: var(--ef-run-still);
+    --ef-alert: url('assets/run/alert-still.webp');
+  }
+}
+
+:root:root [data-turn-dots]:not(.kbf-mark--run *) {
+  width: var(--ef-run-size) !important;
+  height: var(--ef-run-size) !important;
+  margin: var(--ef-run-gap) !important;
+  background: var(--ef-run) center / 100% 100% no-repeat;
+}
+:root:root [data-turn-dots]:not(.kbf-mark--run *) > span {
+  display: var(--ef-run-dot);
+}
+:root:root .kb-item [data-turn-dots]:not(.kbf-mark--run *) {
+  width: min(var(--ef-run-size), 17px) !important;
+  height: min(var(--ef-run-size), 17px) !important;
+  margin: 0 2px 0 0 !important;
+}
+
+/* 侧栏行尾状态图案：待管理员批准=静态警示三角，未读=动态着色协议回执包 */
+:root:root .kettu-row-end [data-kettu-slot='status-dot'][data-status='waiting'] {
+  width: calc(17px * var(--ui-scale));
+  height: calc(17px * var(--ui-scale));
+  border-radius: 0;
+  background: var(--ef-alert) no-repeat center / contain;
+  box-shadow: none;
+}
+:root:root .kettu-row-end [data-kettu-slot='status-dot'][data-status='unread'] {
+  width: calc(18px * var(--ui-scale));
+  height: calc(15px * var(--ui-scale));
+  border-radius: 0;
+  background: var(--primary-from);
+  -webkit-mask: url('assets/scene/unread-mask.svg') center / contain no-repeat;
+  mask: url('assets/scene/unread-mask.svg') center / contain no-repeat;
+  box-shadow: none;
+}
+
+/* ===== 8. 电网负荷表、全应用浮层与表格细节 ===== */
+:root:root .kettu-meter-ring,
+:root:root .kettu-tray-quota,
+:root:root .kettu-tray-context {
+  --meter-track: var(--ef-gauge-track);
+}
+:root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context):not([data-level='mid'], [data-level='high'], [data-level='full']) {
+  --meter: var(--ef-gauge);
+}
+:root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context)[data-level='mid'] {
+  --meter: var(--ef-gauge-mid);
+}
+:root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context)[data-level='high'] {
+  --meter: var(--ef-gauge-high);
+}
+:root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context)[data-level='full'] {
+  --meter: var(--ef-gauge-full);
+}
+:root:root .kettu-tray-quota__bar,
+:root:root .kb-ctx-pill .kb-meter {
+  border-radius: var(--radius-xs);
+  background: var(--ef-gauge-track) !important;
+}
+:root:root .kettu-tray-quota__fill,
+:root:root .kb-ctx-pill .kb-meter__fill {
+  border-radius: 1px;
+  background-image: none !important;
+}
+:root:root .kettu-tray-quota__percent,
+:root:root .kettu-tray-meter__percent,
+:root:root .k-ov-pulse-card__val,
+:root:root .k-u-fig,
+:root:root .k-u-tile {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* 弹层与下拉菜单统一锐利工程边框 */
+:root:root [data-slot='popover-content'],
+:root:root [data-slot='combobox-content'],
+:root:root [data-slot='dropdown-menu-content'],
+:root:root [data-slot='context-menu-content'],
+:root:root [data-slot='select-content'],
+:root:root [data-slot='hover-card-content'] {
+  border: 1px solid var(--border-strong) !important;
+  border-radius: var(--radius-lg) !important;
+}
+
+/* 用量页 6 阶数据序列色 */
+:root:root [data-kettu-region='usage'] {
+  --series-1: var(--primary-from);
+  --series-2: var(--ef-cache);
+  --part-cache-read: var(--ef-cache);
+  --series-3: var(--success);
+  --series-4: var(--attention);
+  --series-5: var(--merged);
+  --series-6: var(--text-tertiary);
+}
+:root:root [data-kettu-slot='usage-chart'][data-kc='usage.totals'] {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* 空状态蓝图按区域分配 */
+:root:root { --ef-empty: var(--ef-art-grid); }
+:root:root [data-kettu-region='overview'],
+:root:root [data-kettu-region='routines'] { --ef-empty: var(--ef-art-relay); }
+:root:root [data-kettu-region='usage'],
+:root:root [data-kettu-region='marketplace'] { --ef-empty: var(--ef-art-meter); }
+:root:root [data-kettu-region='side-panel'],
+:root:root [data-kettu-region='remote-desktop'] { --ef-empty: var(--ef-art-terminal); }
+
+/* 仅在一轮第一条回复显示干员协议铭牌 */
+:root:root .ks-turn [data-kc='thread.reply']:first-of-type {
+  --ef-plate: inline-flex;
+  margin-top: 12px;
+}
+
+/* 展开的工具步骤组垫工业容器面板 */
+:root:root .ui-tcc-group__list:has(> [data-kc]) {
+  padding: 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+}
+
+/* 2.2.0 · Area lighting follows the actual sector image. The spot is
+   anchored to the tower in the 1200 x 420 scene, behind the content. */
+:root { --ef-cycle: 3.2s; --ef-light: var(--primary-from); }
+.ui-as-app:has(.ks-session .ui-mdpc__trigger:is([title$=" High" i],[title$=" Xhigh" i],[title$=" Max" i],[title$=" Ultra" i],[title$=" 高"],[title$=" 极高"],[title$=" 最高"])) { --ef-cycle: 1.85s; }
+.ui-as-app:has(.ks-session .ks-permission) { --ef-light: var(--attention); }
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/']) ~ * .ui-as-app::after {
+  content:'';position:absolute;pointer-events:none;z-index:-1;
+  --beam: var(--ef-light);
+  width: min(100vw, 1280px);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 420;
+  inset: auto 0 0 auto;
+  background: var(--ef-beacon);
+  opacity: .14;
+  transform-origin: var(--ef-anchor);
+  animation: var(--ef-quiet, ef-mist 12s ease-in-out 1);
+}
+.kettu-theme-bg:has(> img[src*='scene/wuling-']) ~ * .ui-as-app {
+  --ef-anchor: 76.67% 34.29%;
+  --ef-beacon: radial-gradient(circle at var(--ef-anchor), var(--beam) 0 .7%, transparent 5%, transparent 10%, var(--beam) 10.2%, transparent 10.65%),
+    radial-gradient(circle at 25.83% 43.3%, var(--beam) 0 1%, transparent 5.2%),
+    radial-gradient(ellipse at 66% 76%, color-mix(in srgb,var(--beam) 28%,transparent), transparent 48%);
+  --ef-weather: ef-tide;
+}
+.kettu-theme-bg:has(> img[src*='scene/valley-']) ~ * .ui-as-app {
+  --ef-anchor: 86.67% 30%;
+  --ef-beacon: radial-gradient(circle at 86.67% 30%,var(--beam) 0 1%,transparent 8%),
+    linear-gradient(var(--beam),transparent) 87% 50% / 1.4% 40% no-repeat;
+  --ef-weather: ef-power;
+}
+.kettu-theme-bg:has(> img[src*='scene/dijiang-']) ~ * .ui-as-app {
+  --ef-anchor: 87.17% 14.28%;
+  --ef-beacon: radial-gradient(circle at var(--ef-anchor),var(--beam) 0 .6%, transparent 6%),
+    conic-gradient(from 124deg at var(--ef-anchor), transparent 15deg, var(--beam) 43deg, transparent 44deg);
+  --ef-weather: ef-orbit;
+}
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/']) ~ * .ui-as-app:has(.ks-session :is(.ks-status[role='status'],[data-stop]), [data-kettu-slot='status-dot'][data-status='running'])::after {
+  animation: var(--ef-quiet, var(--ef-weather) var(--ef-cycle) ease-in-out infinite);
+}
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/']) ~ * .ui-as-app:has(.ks-session .ks-permission.ks-permission)::after {
+  animation: none;
+  opacity: .52;
+}
+@keyframes ef-mist { 0%,100% {opacity:.14} 52% {opacity:.25; transform:translateY(-3px)} }
+@keyframes ef-power { 0%,100% {opacity:.22} 38%,54% {opacity:.72} }
+@keyframes ef-tide { 0% {opacity:0; transform:scale(.86)} 36% {opacity:.52} 100% {opacity:0; transform:scale(1.04)} }
+@keyframes ef-orbit { 0%,100% {opacity:0} 50% {opacity:.2} 0% {transform:rotate(-12deg)} 100% {transform:rotate(22deg)} }
+
+/* Regional cargo uses the selected signal color and effort cadence. */
+.kettu-theme-bg:has(> img[src*='scene/wuling-']) ~ * .ui-as-app {
+  --ef-cargo: url('assets/scene/water-mask.svg');
+  --ef-route: radial-gradient(ellipse at center,var(--primary-from) 20%,transparent 70%);
+}
+.kettu-theme-bg:has(> img[src*='scene/dijiang-']) ~ * .ui-as-app {
+  --ef-cargo: url('assets/scene/orbit-mask.svg');
+  --ef-route: repeating-linear-gradient(90deg,var(--primary-from) 0 3px,transparent 3px 9px,var(--primary-from) 9px 10px,transparent 10px 15px);
+}
+:root:root .ks-session [data-kettu-region='composer'] .ui-ccc.ui-ccc::after {
+  background-image:var(--ef-route,linear-gradient(90deg,transparent,var(--primary-from),var(--ef-cyan),var(--primary-from),transparent));
+}
+
+/* Gate stays shut on a pending permission. No positive result is inferred. */
+:root:root .ks-session:has(.ks-permission) [data-kettu-region='composer'] .ui-ccc::before,
+:root:root .ks-session:has(.ks-permission) [data-kettu-region='composer'] .kettu-queue::after {
+  animation: none !important;
+  mask: none !important;
+  width: 22px !important;
+  height: 13px !important;
+  background: repeating-linear-gradient(90deg,var(--attention) 0 4px,transparent 4px 8px) !important;
+  border-bottom: 2px solid var(--attention);
+}
+:root:root .ks-session:has(.ks-permission) [data-kettu-region='composer'] .ui-ccc::after {
+  animation: none !important;
+  background: linear-gradient(90deg,var(--attention) 0 28px,transparent 28px) !important;
+}
+:root:root .ks-permission { position: relative; }
+:root:root .ks-permission::after {
+  content:''; position:absolute; top:0; left:22%; right:22%; height:4px; pointer-events:none;
+  background: linear-gradient(90deg,transparent 48%,currentColor 48% 49%,transparent 49% 51%,currentColor 51% 52%,transparent 52%);
+  animation:var(--ef-quiet, ef-gate 360ms ease-out);
+}
+@keyframes ef-gate { from {transform:scaleX(1.7)} to {transform:scaleX(1)} }
+
+/* Compact, change scan and tool assembly. Only the trim animates. */
+[data-kc='thread.compaction'] .line:has([data-state='in_progress']) i {
+  background-size: 16px 100%;
+  animation: var(--ef-quiet, ef-current 1.2s linear infinite);
+}
+[data-kc='thread.compaction'] .line:has([data-state='in_progress']) i:last-child { animation-direction: reverse; }
+[data-kc='thread.compaction'] .line:has([data-state='completed']) i {
+  animation: var(--ef-quiet, ef-ebb 670ms var(--ef-ease));
+  transform-origin: right center;
+}
+[data-kc='thread.compaction'] .line:has([data-state='completed']) i:last-child { transform-origin: left center; }
+[data-kc='thread.compaction'] [data-state='completed'] img {
+  content: url('assets/icons/ui/crystal.svg');
+  animation: var(--ef-quiet, ef-crystal 620ms var(--ef-ease));
+}
+[data-kc='thread.compaction'] .line:has([data-state='failed']) i {background:var(--danger);}
+@keyframes ef-current { to { background-position: 16px 0; } }
+@keyframes ef-ebb { 0% {transform:scaleY(2.5)} 55% {transform:scaleX(.08);opacity:.28} 100% {transform:none} }
+@keyframes ef-crystal { 0% {transform:scale(.5) rotate(-45deg)} 60% {transform:scale(1.16)} }
+[data-kc='thread.changes'] .card[data-undone='false'] .list:not(:empty) {
+  position: relative;
+  background-image:linear-gradient(90deg,transparent,color-mix(in srgb,var(--primary-from) 50%,transparent),transparent);
+  background-repeat:no-repeat;
+  background-size:100% 2px;
+  background-position:0 -3px;
+  animation:var(--ef-quiet, ef-reveal 570ms ease-out);
+}
+[data-kc='thread.changes'] [data-undone='false'] .grow i {
+  transform-origin:left;
+  animation:var(--ef-quiet, ef-build 490ms var(--ef-ease));
+}
+[data-kc='thread.changes'] [data-undone='false'] .removed { animation:var(--ef-quiet, ef-number 380ms 80ms ease-out); }
+[data-kc='thread.changes'] [data-undone='false'] .added { animation:var(--ef-quiet, ef-number 320ms ease-out); }
+@keyframes ef-number { from {transform:translateY(2px)} }
+@keyframes ef-reveal { from {background-position:0 0} to {background-position:0 100%} }
+@keyframes ef-build { from {transform:scaleX(.08)} to {transform:scaleX(1)} }
+[data-kc='thread.tool'] [data-status='running'] .head::after,
+[data-kc='thread.thought'] [data-status='running'] .head::after {
+  position:absolute;content:'';inset:0;pointer-events:none;
+  border:1px solid var(--primary-from);border-radius:inherit;opacity:.32;
+  animation: var(--ef-quiet, ef-fit 300ms var(--ef-ease));
+}
+[data-kc='thread.tool'] [data-status='success'] .stop {border-color:var(--success)}
+[data-kc='thread.tool'] [data-status='error'] .stop {animation:var(--ef-quiet, ef-trip 260ms ease-out);}
+@keyframes ef-trip { 40% {transform:translateY(2px) rotate(-8deg)} }
+@keyframes ef-fit { from {clip-path:inset(0 98% 0 0);opacity:.9} to {clip-path:inset(0);opacity:.32} }
+
+/* Distinct feeds for concurrent agents and a single pulse for a real success. */
+[data-kc='thread.subagent'] .row { position:relative; }
+[data-kc='thread.subagent'] .row[data-state='running']::after {
+  content:''; position:absolute; bottom:0; left:9px; right:9px; height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent 20%,var(--primary-from),transparent 80%) 0 0/50% 100% no-repeat;
+  animation:var(--ef-quiet, ef-feed 2s linear infinite);
+}
+[data-kc='thread.subagent']:nth-child(even) .row[data-state='running']::after { animation-delay:-.8s; }
+[data-kc='thread.subagent']:nth-child(3n) .row[data-state='running']::after { animation-delay:-1.5s; }
+[data-kc='thread.subagent'] [data-state='done'] .mark,
+[data-kc='thread.tool'] [data-status='success'] .stop,
+[data-kc='overview.row'] .state img[src*='state-ok'] { animation:var(--ef-quiet, ef-done 560ms ease-out); }
+@keyframes ef-feed { from {background-position:-100% 0} to {background-position:200% 0} }
+@keyframes ef-done { from {box-shadow:0 0 0 0 color-mix(in srgb,var(--success) 62%,transparent)} to {box-shadow:0 0 0 8px transparent} }
+[data-kc='usage.limits'] .gauge .fill:is([data-level='high'],[data-level='full']) {
+  background-image:repeating-linear-gradient(-45deg,transparent 0 5px,#15181d77 5px 8px);
+}
+[data-kc='usage.limits'] .limit:has([data-level='full']) .gauge { border-color:var(--danger); }
+[data-kc='dialog.frame']::after {
+  content:'';position:absolute;inset:4px;pointer-events:none;
+  border:2px solid var(--primary-from);border-radius:inherit;opacity:0;
+  clip-path:polygon(0 0,12px 0,12px 12px,calc(100% - 12px) 12px,calc(100% - 12px) 0,100% 0,100% 12px,calc(100% - 12px) 12px,calc(100% - 12px) calc(100% - 12px),100% calc(100% - 12px),100% 100%,calc(100% - 12px) 100%,calc(100% - 12px) calc(100% - 12px),12px calc(100% - 12px),12px 100%,0 100%,0 calc(100% - 12px),12px calc(100% - 12px),12px 12px,0 12px);
+  animation: var(--ef-quiet, ef-unlock 340ms ease-out);
+}
+@keyframes ef-unlock { 0% {opacity:0; transform:scale(.95)} 45% {opacity:.85} 100% {opacity:0;transform:none} }
+
+/* Event feedback avoids animating message contents or changing hit targets. */
+.ks-session .ks-status[data-after-sent] { position:relative; }
+.ks-session .ks-status[data-after-sent]::after {
+  content:'';position:absolute;pointer-events:none;top:-3px;left:0;width:38px;height:4px;opacity:0;
+  background:radial-gradient(circle at 8% 50%,currentColor 1px,transparent 1.6px),
+    radial-gradient(circle at 42% 50%,currentColor 1.4px,transparent 2px),
+    radial-gradient(circle at 93% 50%,currentColor 2px,transparent 2.5px);
+  color:var(--primary-from);
+  animation:var(--ef-quiet,ef-packet 630ms ease-out);
+}
+@keyframes ef-packet { 0% {transform:translateX(0);opacity:.3} 55% {opacity:1} 100% {transform:translateX(68px);opacity:0} }
+:root:root :is(.ui-buttonc,[data-kettu-slot='composer-send'],[data-kc] .button,.ui-prc__btn):active:not(:disabled) {
+  animation:var(--ef-quiet,ef-press 240ms ease-out);
+}
+@keyframes ef-press { from {box-shadow:inset 0 0 0 1px currentColor} to {box-shadow:inset 0 0 0 18px transparent} }
+[data-archive-pending] > :first-child {animation:var(--ef-quiet,ef-store 510ms var(--ef-ease));}
+@keyframes ef-store { 0% {transform:translateX(-9px) scale(1.14)} 75% {transform:translateX(2px) scale(.72)} }
+[data-kettu-slot='file-tree-row'][aria-expanded='true'],
+[data-folder-row] [role='treeitem'][aria-expanded='true'] {animation:var(--ef-quiet,ef-prospect 480ms ease-out);}
+@keyframes ef-prospect { 0% {box-shadow:inset 0 -2px var(--primary-from)} 100% {box-shadow:inset 0 -1px transparent} }
+.ks-family-trigger .ks-crumb__back, .ks-family-chip[aria-expanded='true'] > :first-child,
+.ui-atrc__step[data-after-branch] .ui-atrc__row > :first-child {
+ animation:var(--ef-quiet,ef-fork 470ms ease-out);
+}
+@keyframes ef-fork { 0% {transform:translateX(5px)} 45% {transform:translate(-3px,0);color:var(--primary-from)} 70% {transform:translate(0,-2px)} }
+.topo-node[data-hot]:not([data-state]) .topo-node__icon,
+.topo-node[data-selected]:not([data-state]) .topo-node__icon {
+ animation:var(--ef-quiet,ef-lock 420ms ease-out);
+}
+@keyframes ef-lock { from {box-shadow:8px 0 var(--primary-from),-8px 0 var(--primary-from)} to {box-shadow:0 0 transparent,0 0 transparent} }
+.topo-node:is([data-state='down'],[data-state='offline']) {border-color:var(--danger) !important;}
+
+.ui-as-side__item[aria-current='page'] svg[data-kettu-theme-icon] { color:var(--sidebar-item-active-fg); }
+.ui-as-side__item:hover svg[data-kettu-theme-icon] { color:var(--text-primary); }
+:root:root [data-kc='composer.effort'] .level[data-chosen='true'] {color:var(--primary-foreground);}
+:root:root [data-kc='composer.effort'] .cable.live {animation-play-state:var(--ef-play, running);}
+@container style(--blur-medium: 8.01px) {
+  body { --ef-run:var(--ef-run-still); --ef-alert:url('assets/run/alert-still.webp'); }
+}
+@container style(--blur-medium: 8.02px) {
+  :is([data-kc], [data-kc] *, .ui-ccc, .ui-ccc__send, .ui-buttonc) {transition:none !important;}
+}
+:root:root:is([data-window-blurred],[data-page-hidden],[data-reduce-motion='always'],[data-motion-none]) body {
+  --ef-quiet:none; --ef-still:none; --ef-play:paused;
+  --ef-run:var(--ef-run-still); --ef-alert:url('assets/run/alert-still.webp');
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:root body {--ef-quiet:none;--ef-still:none;--ef-play:paused;--ef-run:var(--ef-run-still);--ef-alert:url('assets/run/alert-still.webp');}
+  :is([data-kc], [data-kc] *, .ui-ccc, .ui-ccc__send, .ui-buttonc) {transition:none !important;}
+}
+
+
+svg[data-kettu-theme-icon="activity"] { --ef-ink: url("assets/icons/ink/activity.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="activity"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="ai-chat"] { --ef-ink: url("assets/icons/ink/ai-chat.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="ai-chat"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="time-schedule"] { --ef-ink: url("assets/icons/ink/alarm.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="time-schedule"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="archive-arrow-down"] { --ef-ink: url("assets/icons/ink/archive-arrow-down.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="archive-arrow-down"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="archive-arrow-up"] { --ef-ink: url("assets/icons/ink/archive-arrow-up.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="archive-arrow-up"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="archive"] { --ef-ink: url("assets/icons/ink/archive.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="archive"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="stack-star"] { --ef-ink: url("assets/icons/ink/artifacts.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="stack-star"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="chart-column"] { --ef-ink: url("assets/icons/ink/bars.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="chart-column"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="notification"] { --ef-ink: url("assets/icons/ink/bell.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="notification"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="book-open"] { --ef-ink: url("assets/icons/ink/book-open.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="book-open"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="book"] { --ef-ink: url("assets/icons/ink/book.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="book"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="bookmark-add"] { --ef-ink: url("assets/icons/ink/bookmark-add.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="bookmark-add"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="bookmark-check"] { --ef-ink: url("assets/icons/ink/bookmark-check.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="bookmark-check"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="bookmark"] { --ef-ink: url("assets/icons/ink/bookmark.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="bookmark"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="git-branch"] { --ef-ink: url("assets/icons/ink/branch.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="git-branch"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="browser"] { --ef-ink: url("assets/icons/ink/browser.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="browser"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="bug"] { --ef-ink: url("assets/icons/ink/bug.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="bug"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="bulb"], svg[data-kettu-theme-icon="idea"] { --ef-ink: url("assets/icons/ink/bulb.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="bulb"], svg[data-kettu-theme-icon="idea"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="calendar"] { --ef-ink: url("assets/icons/ink/calendar.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="calendar"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="chart-increase"] { --ef-ink: url("assets/icons/ink/chart-increase.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="chart-increase"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="bubble-chat"], svg[data-kettu-theme-icon="comment"] { --ef-ink: url("assets/icons/ink/chat.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="bubble-chat"], svg[data-kettu-theme-icon="comment"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="clock"] { --ef-ink: url("assets/icons/ink/clock.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="clock"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="cloud-server"] { --ef-ink: url("assets/icons/ink/cloud-server.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="cloud-server"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="cloud-upload"] { --ef-ink: url("assets/icons/ink/cloud-upload.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="cloud-upload"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="cloud"] { --ef-ink: url("assets/icons/ink/cloud.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="cloud"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="coins"] { --ef-ink: url("assets/icons/ink/coins.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="coins"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="compass"] { --ef-ink: url("assets/icons/ink/compass.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="compass"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="computer-phone-sync"] { --ef-ink: url("assets/icons/ink/computer-phone-sync.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="computer-phone-sync"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="credit-card"] { --ef-ink: url("assets/icons/ink/credit-card.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="credit-card"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="dashboard-square"] { --ef-ink: url("assets/icons/ink/dashboard-square.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="dashboard-square"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="file-edit"] { --ef-ink: url("assets/icons/ink/file-edit.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="file-edit"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="flag"] { --ef-ink: url("assets/icons/ink/flag.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="flag"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="flow"] { --ef-ink: url("assets/icons/ink/flow.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="flow"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="flowchart"] { --ef-ink: url("assets/icons/ink/flowchart.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="flowchart"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="global"] { --ef-ink: url("assets/icons/ink/globe.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="global"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="grid-view"] { --ef-ink: url("assets/icons/ink/grid-view.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="grid-view"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="hard-drive"] { --ef-ink: url("assets/icons/ink/hard-drive.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="hard-drive"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="home"] { --ef-ink: url("assets/icons/ink/home.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="home"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="inbox-download"] { --ef-ink: url("assets/icons/ink/inbox-download.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="inbox-download"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="inbox"] { --ef-ink: url("assets/icons/ink/inbox.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="inbox"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="kanban"] { --ef-ink: url("assets/icons/ink/kanban.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="kanban"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="key"] { --ef-ink: url("assets/icons/ink/key.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="key"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="laptop"] { --ef-ink: url("assets/icons/ink/laptop.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="laptop"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="layers"] { --ef-ink: url("assets/icons/ink/layers.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="layers"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="layout-2-column"] { --ef-ink: url("assets/icons/ink/layout-2-column.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="layout-2-column"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="layout-bottom"] { --ef-ink: url("assets/icons/ink/layout-bottom.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="layout-bottom"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="layout-left"] { --ef-ink: url("assets/icons/ink/layout-left.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="layout-left"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="layout-right"] { --ef-ink: url("assets/icons/ink/layout-right.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="layout-right"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="chart-line-data"], svg[data-kettu-theme-icon="analytics"] { --ef-ink: url("assets/icons/ink/line-chart.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="chart-line-data"], svg[data-kettu-theme-icon="analytics"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="lock-password"] { --ef-ink: url("assets/icons/ink/lock-password.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="lock-password"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="square-lock"], svg[data-kettu-theme-icon="square-lock-password"], svg[data-kettu-theme-icon="lock"] { --ef-ink: url("assets/icons/ink/lock.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="square-lock"], svg[data-kettu-theme-icon="square-lock-password"], svg[data-kettu-theme-icon="lock"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="magic-wand"] { --ef-ink: url("assets/icons/ink/magic-wand.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="magic-wand"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="mail"] { --ef-ink: url("assets/icons/ink/mail.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="mail"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="message-add"] { --ef-ink: url("assets/icons/ink/message-add.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="message-add"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="message-multiple"] { --ef-ink: url("assets/icons/ink/message-multiple.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="message-multiple"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="bubble-chat-question"] { --ef-ink: url("assets/icons/ink/message-question.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="bubble-chat-question"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="message"] { --ef-ink: url("assets/icons/ink/message.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="message"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="dark"] { --ef-ink: url("assets/icons/ink/moon.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="dark"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="news"] { --ef-ink: url("assets/icons/ink/news.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="news"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="note"] { --ef-ink: url("assets/icons/ink/note.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="note"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="notebook"] { --ef-ink: url("assets/icons/ink/notebook.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="notebook"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="paint-bucket"] { --ef-ink: url("assets/icons/ink/paint-bucket.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="paint-bucket"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="edit"] { --ef-ink: url("assets/icons/ink/pencil.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="edit"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="smart-phone"] { --ef-ink: url("assets/icons/ink/phone.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="smart-phone"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="pie-chart"] { --ef-ink: url("assets/icons/ink/pie-chart.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="pie-chart"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="presentation-bar-chart"] { --ef-ink: url("assets/icons/ink/presentation-bar-chart.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="presentation-bar-chart"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="puzzle"] { --ef-ink: url("assets/icons/ink/puzzle.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="puzzle"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="qr-code"] { --ef-ink: url("assets/icons/ink/qr.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="qr-code"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="rocket"] { --ef-ink: url("assets/icons/ink/rocket.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="rocket"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="settings"] { --ef-ink: url("assets/icons/ink/settings.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="settings"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="shapes"] { --ef-ink: url("assets/icons/ink/shapes.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="shapes"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="shield-user"] { --ef-ink: url("assets/icons/ink/shield-user.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="shield-user"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="shield"] { --ef-ink: url("assets/icons/ink/shield.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="shield"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="sliders-horizontal"] { --ef-ink: url("assets/icons/ink/sliders.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="sliders-horizontal"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="ai-magic"], svg[data-kettu-theme-icon="sparkles"] { --ef-ink: url("assets/icons/ink/sparkles.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="ai-magic"], svg[data-kettu-theme-icon="sparkles"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="star"] { --ef-ink: url("assets/icons/ink/star.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="star"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="sticky-note"] { --ef-ink: url("assets/icons/ink/sticky-note.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="sticky-note"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="store"] { --ef-ink: url("assets/icons/ink/store.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="store"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="light"] { --ef-ink: url("assets/icons/ink/sun.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="light"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="layout-table"], svg[data-kettu-theme-icon="grid-table"], svg[data-kettu-theme-icon="table"] { --ef-ink: url("assets/icons/ink/table.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="layout-table"], svg[data-kettu-theme-icon="grid-table"], svg[data-kettu-theme-icon="table"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="tablet"] { --ef-ink: url("assets/icons/ink/tablet.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="tablet"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="tag"] { --ef-ink: url("assets/icons/ink/tag.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="tag"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="terminal"], svg[data-kettu-theme-icon="computer-terminal"] { --ef-ink: url("assets/icons/ink/terminal.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="terminal"], svg[data-kettu-theme-icon="computer-terminal"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="theme"] { --ef-ink: url("assets/icons/ink/theme.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="theme"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="timer"] { --ef-ink: url("assets/icons/ink/timer.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="timer"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="user-add"] { --ef-ink: url("assets/icons/ink/user-add.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="user-add"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="user-check"] { --ef-ink: url("assets/icons/ink/user-check.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="user-check"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="user-circle"] { --ef-ink: url("assets/icons/ink/user-circle.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="user-circle"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="user-lock"] { --ef-ink: url("assets/icons/ink/user-lock.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="user-lock"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="user-star"] { --ef-ink: url("assets/icons/ink/user-star.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="user-star"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="user-switch"] { --ef-ink: url("assets/icons/ink/user-switch.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="user-switch"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="user"] { --ef-ink: url("assets/icons/ink/user.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="user"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="user-multiple"], svg[data-kettu-theme-icon="user-group"] { --ef-ink: url("assets/icons/ink/users.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="user-multiple"], svg[data-kettu-theme-icon="user-group"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="wifi-disconnected"] { --ef-ink: url("assets/icons/ink/wifi-off.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="wifi-disconnected"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="wifi"] { --ef-ink: url("assets/icons/ink/wifi.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="wifi"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="workflow-square"] { --ef-ink: url("assets/icons/ink/workflow.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="workflow-square"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="wrench"] { --ef-ink: url("assets/icons/ink/wrench.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="wrench"]) > image { opacity:0; }
+/*
+Copyright 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/Chakra-Petch.git)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/

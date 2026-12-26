@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" fill="none">
+  <polygon points="0,420 0,285 170,210 340,255 520,175 740,240 960,162 1140,224 1200,205 1200,420" fill="#182d33" opacity="0.72"/>
+  <polygon points="0,420 0,335 280,286 580,318 890,268 1200,295 1200,420" fill="#122328" opacity="0.82"/>
+  <!-- Wireless Xiranite Resonance Rings -->
+  <g stroke="#38dae0" stroke-width="1.6" opacity="0.32">
+    <circle cx="310" cy="182" r="56"/><circle cx="310" cy="182" r="96"/><circle cx="310" cy="182" r="136"/>
+    <circle cx="920" cy="144" r="64"/><circle cx="920" cy="144" r="112"/><circle cx="920" cy="144" r="160"/>
+  </g>
+  <!-- Left Tianshi Pylon -->
+  <g>
+    <polygon points="274,394 288,242 332,242 346,394" fill="#2d4850"/>
+    <polygon points="244,244 272,258 348,258 376,244 352,232 268,232" fill="#55828c"/>
+    <polygon points="258,292 280,304 340,304 362,292 344,282 276,282" fill="#55828c"/>
+    <rect x="305" y="250" width="10" height="122" fill="#38dae0"/>
+    <polygon points="310,166 320,182 310,198 300,182" fill="#38dae0"/>
+    <polygon points="310,175 314,182 310,189 306,182" fill="#f5e600"/>
+  </g>
+  <!-- Center Sub-pylon -->
+  <g>
+    <polygon points="598,394 608,292 636,292 646,394" fill="#2d4850"/>
+    <polygon points="578,294 598,304 646,304 666,294 650,284 594,284" fill="#55828c"/>
+    <rect x="618" y="298" width="8" height="76" fill="#38dae0"/>
+    <polygon points="622,248 629,260 622,272 615,260" fill="#38dae0"/>
+  </g>
+  <!-- Right Major Tianshi Spire -->
+  <g>
+    <polygon points="872,394 890,208 950,208 968,394" fill="#2d4850"/>
+    <polygon points="834,212 872,228 968,228 1006,212 974,196 866,196" fill="#55828c"/>
+    <polygon points="852,272 882,286 958,286 988,272 962,258 878,258" fill="#55828c"/>
+    <rect x="914" y="218" width="12" height="156" fill="#38dae0"/>
+    <polygon points="920,124 934,144 920,164 906,144" fill="#38dae0"/>
+    <polygon points="920,136 926,144 920,152 914,144" fill="#f5e600"/>
+  </g>
+  <!-- Wireless Xiranite Energy Arcs -->
+  <path d="M310 182 Q466 190 622 260" stroke="#38dae0" stroke-width="2.2" stroke-dasharray="8 6"/>
+  <path d="M622 260 Q770 165 920 144" stroke="#38dae0" stroke-width="2.4" stroke-dasharray="8 6"/>
+  <polygon points="0,420 0,388 1200,382 1200,420" fill="#2d4850"/>
+  <line x1="0" y1="388" x2="1200" y2="382" stroke="#38dae0" stroke-width="2.5"/>
+</svg>

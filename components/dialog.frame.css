@@ -1,0 +1,61 @@
+/* 管理员权限终端弹窗框：顶部按语义亮起工程黄 / 安全绿 / 断闸红信号边条 */
+:scope {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--primary-from);
+  border-radius: var(--radius-dialog, 8px);
+  background: var(--bg-app);
+  box-shadow: var(--shell-dialog-shadow, var(--elevation-dialog));
+  color: var(--shell-text, var(--text-secondary));
+  font-size: var(--ui-size);
+  line-height: 20px;
+}
+:scope:has(.badge[src*='trash.svg']) { border-top-color: var(--danger); }
+:scope:has(.badge[src*='shield-check.svg']) { border-top-color: var(--success); }
+.head {
+  display: flex;
+  flex: none;
+  gap: 12px;
+  padding: 20px 18px 0 22px;
+}
+.text {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+  padding-top: 1px;
+}
+.title {
+  color: var(--shell-strong, var(--text-primary));
+  font-size: calc(16px * var(--ui-scale));
+  font-weight: 700;
+  line-height: 23px;
+  letter-spacing: 0.02em;
+}
+.description { display: block; }
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  padding: 14px 22px 18px;
+  overflow-y: auto;
+}
+.body:first-child { padding-top: 18px; }
+.body[data-actions='true'] { padding-bottom: 8px; }
+.body[data-own='true'] { padding: 0; }
+.body[data-empty='true'] { display: none; }
+.content { flex: 1 1 auto; flex-direction: column; min-height: 0; }
+.foot {
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 22px 18px;
+  border-top: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--bg-subtle) 45%, transparent);
+}
+.body[data-empty='true'] + .foot { padding-top: 14px; }
+.badge { flex: none; width: calc(36px * var(--ui-scale)); height: calc(36px * var(--ui-scale)); }

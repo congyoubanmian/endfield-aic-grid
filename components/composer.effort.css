@@ -1,0 +1,191 @@
+/* AIC 协议电力调度面板：推理档位越高，电网设施从便携矿机升级至中继器、供电桩、热能池与协议核心超频 */
+:scope { display: grid; gap: 7px; padding: 6px 8px 8px; touch-action: none; }
+.top { display: flex; align-items: baseline; justify-content: space-between; color: var(--text-secondary); font-size: var(--text-small); }
+.top b { color: var(--text-primary); font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; }
+
+.grid {
+  --fac: var(--ef-tier-relay);
+  --fw: 44px;
+  --fh: 34px;
+  --bus: var(--primary-from, #f5e600);
+  --speed: 1.8s;
+  --kw: '50 kW // RELAY';
+  position: relative;
+  height: max(84px, calc(84px * var(--ui-scale)));
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm, 3px);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--border-subtle) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(color-mix(in srgb, var(--border-subtle) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--bg-subtle);
+}
+
+.grid:where([data-tier='0']) {
+  --fac: var(--ef-tier-miner);
+  --fw: 40px;
+  --fh: 30px;
+  --speed: 2.8s;
+  --kw: '20 kW // MINER';
+}
+.grid:where([data-tier='3']) {
+  --fac: var(--ef-tier-pylon);
+  --fw: 50px;
+  --fh: 36px;
+  --speed: 1.4s;
+  --kw: '120 kW // PYLON';
+}
+.grid:where([data-tier='4']) {
+  --fac: var(--ef-tier-pac);
+  --fw: 62px;
+  --fh: 36px;
+  --speed: 0.85s;
+  --kw: '400 kW // PAC MAX';
+}
+.grid:is([data-name='off'], [data-name='关'], [data-name='low'], [data-name='低'], [data-name='minimal'], [data-name='最低']) {
+  --fac: var(--ef-tier-miner);
+  --fw: 40px;
+  --fh: 30px;
+  --speed: 2.8s;
+  --kw: '20 kW // MINER';
+}
+.grid[data-name='medium'], .grid[data-name='中'] {
+  --fac: var(--ef-tier-relay);
+  --fw: 44px;
+  --fh: 34px;
+  --speed: 2.0s;
+  --kw: '50 kW // RELAY';
+}
+.grid:is([data-name='high'], [data-name='高']) {
+  --fac: var(--ef-tier-pylon);
+  --fw: 50px;
+  --fh: 36px;
+  --speed: 1.4s;
+  --kw: '120 kW // PYLON';
+}
+.grid:is([data-name='xhigh'], [data-name='x-high'], [data-name='extra'], [data-name='extra high'], [data-name='很高'], [data-name='极高']) {
+  --fac: var(--ef-tier-thermal);
+  --fw: 56px;
+  --fh: 36px;
+  --bus: var(--attention, #ff9e2c);
+  --speed: 1.05s;
+  --kw: '240 kW // THERMAL';
+}
+.grid:is([data-name='max'], [data-name='最高']) {
+  --fac: var(--ef-tier-pac);
+  --fw: 62px;
+  --fh: 36px;
+  --speed: 0.85s;
+  --kw: '400 kW // PAC MAX';
+}
+.grid:is([data-name='ultra'], [data-name='超高']) {
+  --fac: var(--ef-tier-xiranite);
+  --fw: 62px;
+  --fh: 36px;
+  --bus: var(--ef-cyan, #38d4e6);
+  --speed: 0.72s;
+  --kw: 'XIRANITE // ULTRA';
+}
+
+.cable {
+  position: absolute;
+  bottom: calc(14px * var(--ui-scale));
+  left: 0;
+  height: 3px;
+}
+.cable.base { right: 0; background: var(--border-default); }
+.cable.live {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--bus) 0 14px,
+    color-mix(in srgb, var(--bus) 35%, transparent) 14px 20px
+  );
+  background-size: 20px 100%;
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pylon {
+  position: absolute;
+  bottom: calc(11px * var(--ui-scale));
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+  transform: rotate(45deg);
+}
+.pylon[data-passed='true'] { border-color: var(--text-primary); background: var(--bus); }
+
+.facility {
+  position: absolute;
+  bottom: calc(20px * var(--ui-scale));
+  left: clamp(calc(var(--fw) / 2), calc((var(--index) + 0.5) / var(--count) * 100%), calc(100% - var(--fw) / 2));
+  width: var(--fw);
+  height: var(--fh);
+  margin-left: calc(var(--fw) / -2);
+  transition: left 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.facility i { display: block; width: 100%; height: 100%; background: var(--fac) center bottom / contain no-repeat; }
+
+.kw-badge {
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  padding: 1px 6px;
+  border-left: 2px solid var(--bus);
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  color: var(--text-secondary);
+  font-size: calc(10px * var(--ui-scale));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+}
+.kw-badge::before { content: var(--kw); }
+
+.levels {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  padding: 2px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm, 3px);
+  background: var(--tab-track-bg);
+}
+.thumb {
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  width: calc((100% - 4px) / var(--count));
+  border-radius: var(--radius-xs);
+  background: var(--primary-from);
+  transform: translateX(calc(var(--index) * 100%));
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.level {
+  position: relative;
+  height: calc(24px * var(--ui-scale));
+  padding: 0 3px;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.level[data-many='true'] { padding: 0; font-size: calc(10.5px * var(--ui-scale)); }
+.level:hover { color: var(--text-primary); }
+.level[data-chosen='true'] { color: var(--primary-foreground); font-weight: 700; }
+
+@keyframes ef-cable-march {
+  from { background-position: 0 0; }
+  to { background-position: 20px 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :scope .cable.live {
+    animation: ef-cable-march calc(var(--speed) * var(--ef-speed-mul, 1)) linear infinite;
+    animation-play-state: var(--ef-play, running);
+  }
+}

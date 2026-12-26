@@ -1,0 +1,38 @@
+/* 仓储巴士归档 / 电网切负荷分界线 */
+.line { display: flex; align-items: center; gap: 10px; color: var(--thread-muted); font-size: var(--text-small); }
+.line i {
+  flex: 1;
+  height: 4px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--primary-from) 0 5px,
+    transparent 5px 10px
+  );
+  opacity: 0.72;
+}
+.words {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: calc(28px * var(--ui-scale));
+  padding: 0 11px 0 6px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm, 3px);
+  background: var(--bg-surface);
+  color: var(--thread-ink);
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.words img { width: calc(18px * var(--ui-scale)); height: calc(18px * var(--ui-scale)); }
+button.words:hover { border-color: var(--primary-from); background: var(--bg-selected); }
+[data-state='failed'] { border-color: var(--danger); color: var(--danger); }
+.summary {
+  margin-top: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-default);
+  border-left: 3px solid var(--primary-from);
+  border-radius: var(--radius-card, 6px);
+  background: var(--bg-surface);
+}
+.summary b { display: block; margin-bottom: 4px; font-weight: 700; }

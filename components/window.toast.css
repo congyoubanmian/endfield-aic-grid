@@ -1,0 +1,47 @@
+/* 终末地工业战术通知条（支持协议信号色动态联动） */
+:scope {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  padding: 10px 10px 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--primary-from);
+  border-radius: var(--radius-card, 6px);
+  background: var(--toast);
+  box-shadow: var(--elevation-toast);
+  color: var(--toast-foreground);
+  clip-path: var(--ef-card-cut, none);
+}
+.icon { display: grid; flex: none; place-items: center; min-width: calc(22px * var(--ui-scale)); }
+.icon img { width: calc(22px * var(--ui-scale)); height: calc(22px * var(--ui-scale)); object-fit: contain; }
+.icon .info-mark {
+  display: block;
+  width: calc(20px * var(--ui-scale));
+  height: calc(17px * var(--ui-scale));
+  background: var(--primary-from);
+  -webkit-mask: url('assets/scene/unread-mask.svg') center / contain no-repeat;
+  mask: url('assets/scene/unread-mask.svg') center / contain no-repeat;
+}
+.text { flex: 1; min-width: 0; }
+.title { font-size: calc(13px * var(--ui-scale)); font-weight: 700; line-height: calc(18px * var(--ui-scale)); overflow-wrap: anywhere; }
+.more { margin-top: 2px; color: var(--toast-muted); font-size: var(--text-caption); line-height: 1.45; overflow-wrap: anywhere; }
+.do {
+  flex: none;
+  height: calc(26px * var(--ui-scale));
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: var(--primary-from);
+  color: var(--primary-foreground);
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: 700;
+  clip-path: var(--ef-btn-cut, none);
+}
+.do:hover { filter: brightness(1.06); }
+.close { display: grid; flex: none; place-items: center; width: calc(24px * var(--ui-scale)); height: calc(24px * var(--ui-scale)); border: 0; border-radius: var(--radius-sm); background: none; color: var(--toast-muted); }
+.close:hover { background: rgba(255, 255, 255, 0.1); color: var(--toast-foreground); }
+.timer { position: absolute; right: 0; bottom: 0; left: 0; }
+.icon:not(:has(img, svg, .info-mark, [data-turn-dots])) { display: none; }

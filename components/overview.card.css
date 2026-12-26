@@ -1,0 +1,79 @@
+/* 帝江号舰桥总览遥测仪表卡：45° 右上切角 + 左侧信号竖边 + 工业分段电表 */
+:scope {
+  --k-ok: var(--ef-gauge, #1b8a56);
+  --k-mid: var(--ef-gauge-mid, #d4b400);
+  --k-high: var(--ef-gauge-high, #d96614);
+  --k-full: var(--ef-gauge-full, #cc2923);
+  --k-track: var(--ef-gauge-track, rgba(24, 26, 30, 0.14));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid var(--border-default);
+  border-left: 3px solid var(--border-strong);
+  border-radius: var(--radius-card, 6px);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: calc(12px * var(--ui-scale));
+  text-align: left;
+  clip-path: var(--ef-card-cut, none);
+  transition: border-color 0.16s, background-color 0.16s, transform 0.16s;
+}
+:scope:has(.dot[data-tone='waiting']) { border-left-color: var(--attention); }
+:scope:has(.dot[data-tone='danger']) { border-left-color: var(--danger); }
+:scope:has(.dot[data-tone='new']) { border-left-color: var(--primary-from); }
+:scope:is(button):hover {
+  border-color: var(--primary-from);
+  border-left-color: var(--primary-from);
+  background: var(--bg-raised);
+  transform: var(--ef-quiet, translateY(-1px));
+}
+:scope:focus-visible { outline: var(--border-width-focus) solid var(--focus); outline-offset: 2px; }
+.top, .value { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.top { color: var(--text-primary); font-weight: 700; letter-spacing: 0.02em; }
+.top img { width: calc(20px * var(--ui-scale)); height: calc(20px * var(--ui-scale)); }
+.dot {
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-radius: min(2px, var(--radius-xs));
+  background: var(--attention-dot);
+  transform: rotate(45deg);
+}
+.dot[data-tone='danger'] { background: var(--danger); }
+.dot[data-tone='new'] { background: var(--primary-from); }
+.value { align-items: baseline; }
+.value b {
+  color: var(--text-primary);
+  font-size: calc(24px * var(--ui-scale));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.22;
+}
+.value b[data-tone='danger'] { color: var(--danger); }
+.value span, .detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.detail, .meters { margin-top: auto; }
+.meters {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 5px 9px;
+  font-size: calc(11.5px * var(--ui-scale));
+  font-variant-numeric: tabular-nums;
+}
+.gauge {
+  display: flex;
+  flex: none;
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  background: var(--k-track);
+}
+.fill { min-width: 6px; background: var(--k-ok); }
+.fill[data-level='mid'] { background: var(--k-mid); }
+.fill[data-level='high'] { background: var(--k-high); }
+.fill[data-level='full'] { background: var(--k-full); }
+.fill[style*='width: 0%'] { min-width: 0; }
+@media (prefers-reduced-motion: reduce) { :scope { transition: none; } }

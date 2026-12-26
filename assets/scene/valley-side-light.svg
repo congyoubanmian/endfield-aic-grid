@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" fill="none">
+  <polygon points="0,220 0,192 92,184 180,196 180,220" fill="#9da198"/>
+  <polyline points="0,192 92,184 180,196" stroke="#e6c600" stroke-width="2"/>
+  <g stroke="#555a62" stroke-width="3">
+    <polygon points="56,192 66,174 114,174 124,192" fill="#262930" stroke="none"/>
+    <line x1="68" y1="174" x2="84" y2="56"/>
+    <line x1="112" y1="174" x2="96" y2="56"/>
+    <line x1="74" y1="138" x2="106" y2="138"/>
+    <line x1="79" y1="102" x2="101" y2="102"/>
+    <line x1="74" y1="138" x2="101" y2="102" stroke-width="1.6"/>
+    <line x1="106" y1="138" x2="79" y2="102" stroke-width="1.6"/>
+    <line x1="52" y1="74" x2="128" y2="74" stroke="#262930" stroke-width="4"/>
+    <line x1="44" y1="96" x2="136" y2="96" stroke="#262930" stroke-width="4"/>
+  </g>
+  <circle cx="90" cy="46" r="16" fill="#e6c600" opacity="0.22"/>
+  <polygon points="90,34 98,46 90,58 82,46" fill="#e6c600"/>
+  <path d="M128 74 Q156 92 180 84" stroke="#4e535c" stroke-width="2"/>
+  <path d="M136 96 Q158 112 180 104" stroke="#4e535c" stroke-width="2"/>
+</svg>
