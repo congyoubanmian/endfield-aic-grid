@@ -1,4 +1,4 @@
-/* 终末地工业 · Endfield AIC Grid v2.8.0
+/* 终末地工业 · Endfield AIC Grid v2.8.1
  * 明日方舟：终末地风格集成工业满配主题（桌面深度增强层；手机端完全由 theme.json 独立驱动）
  * 字体 Chakra Petch (SIL OFL 1.1) 已在 theme.json 注册，中文字体自动回退系统黑体。
  */
@@ -97,6 +97,9 @@
   --ef-control: var(--bg-surface);
   --ef-control-inset: none;
   --ef-label-spacing: 0.06em;
+  --ef-station-radius: 0;
+  --ef-port-transform: rotate(0deg);
+  --ef-core-radius: 0;
  }
 }
 :root { --ef-cache: #7055a6; }
@@ -383,9 +386,15 @@
 :root:root [data-kettu-slot='button'][data-variant='default'],
 :root:root .ui-buttonc[data-variant='primary'] {
   background: linear-gradient(to bottom, var(--primary-to), var(--primary-from)) !important;
+  color: var(--primary-foreground) !important;
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--primary-highlight) 72%, transparent), 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent);
 }
-:root:root :is([data-kettu-slot='button'][data-variant='secondary'], .ui-buttonc[data-variant='secondary'], .ui-prc__btn:not([data-primary])) {
+:root:root [data-kettu-slot='button'][data-variant='default']:hover:not(:disabled),
+:root:root .ui-buttonc[data-variant='primary']:hover:not(:disabled) {
+  background: linear-gradient(to bottom, var(--primary-hover-to), var(--primary-hover-from)) !important;
+  color: var(--primary-foreground) !important;
+}
+:root:root :is([data-kettu-slot='button'][data-variant='secondary'], .ui-buttonc[data-variant='secondary']) {
   border-color: var(--border-default);
   background: var(--ef-control);
   box-shadow: var(--ef-control-inset);
@@ -456,9 +465,26 @@
     var(--ef-hazard-danger) top left / 100% 4px no-repeat,
     var(--bg-surface) !important;
 }
-:root:root .ui-prc.ks-permission .ui-prc__btn[data-primary],
-:root:root .ui-prc.ks-permission .ui-prc__btn:first-child {
+:root:root .ui-prc.ks-permission:not([data-risk='destructive']) .ui-prc__btn--primary,
+:root:root .ui-prc.ks-permission:not([data-risk='destructive']) .ui-prc__btn[data-primary],
+:root:root .ui-apc .ui-apc__btn--primary,
+:root:root .ui-xcc .ui-xcc__action {
   border-radius: var(--radius-sm);
+  background: var(--primary-from);
+  color: var(--primary-foreground);
+}
+:root:root .ui-prc.ks-permission:not([data-risk='destructive']) .ui-prc__btn--primary:hover:not(:disabled),
+:root:root .ui-prc.ks-permission:not([data-risk='destructive']) .ui-prc__btn[data-primary]:hover:not(:disabled),
+:root:root .ui-apc .ui-apc__btn--primary:hover:not(:disabled),
+:root:root .ui-xcc .ui-xcc__action:hover:not(:disabled) {
+  background: var(--primary-hover-from);
+  color: var(--primary-foreground);
+}
+:root:root .ui-prc.ks-permission .ui-prc__btn--primary .ui-prc__kbd,
+:root:root .ui-prc.ks-permission .ui-prc__btn[data-primary] .ui-prc__kbd,
+:root:root .ui-xcc .ui-xcc__action .ui-xcc__kbd {
+  background: color-mix(in srgb, var(--primary-foreground) 18%, transparent);
+  color: var(--primary-foreground);
 }
 
 /* ===== 5. 【80m 中继器星门拓扑】与【干员编队 / 并联电驱矿机 Swarm 看板】 ===== */
@@ -937,11 +963,6 @@ body {
 
 /* 纸墨变体：浅色中黄色保留给填充，文字焦点与当前位置使用墨色。 */
 @container style(--radius: 0px) {
-  :root:root[data-theme='light'] body {
-    --ef-station-radius: 0;
-    --ef-port-transform: rotate(0deg);
-    --ef-core-radius: 0;
-  }
   :root:root[data-theme='light'] body :is(.ui-as-side__item[aria-current='page'], .ui-as-side__item[data-active='true']) {
     box-shadow: inset 3px 0 0 var(--text-primary);
   }
@@ -952,7 +973,12 @@ body {
   }
   :root:root[data-theme='light'] body :is([data-kettu-slot='button'][data-variant='default'], .ui-buttonc[data-variant='primary']) {
     background: var(--primary-from) !important;
+    color: var(--primary-foreground) !important;
     box-shadow: none;
+  }
+  :root:root[data-theme='light'] body :is([data-kettu-slot='button'][data-variant='default'], .ui-buttonc[data-variant='primary']):hover:not(:disabled) {
+    background: var(--primary-hover-from) !important;
+    color: var(--primary-foreground) !important;
   }
 }
 
@@ -971,12 +997,6 @@ body {
   background: linear-gradient(90deg,var(--attention) 0 28px,transparent 28px) !important;
 }
 :root:root .ks-permission { position: relative; }
-:root:root .ks-permission::after {
-  content:''; position:absolute; top:0; left:22%; right:22%; height:4px; pointer-events:none;
-  background: linear-gradient(90deg,transparent 48%,currentColor 48% 49%,transparent 49% 51%,currentColor 51% 52%,transparent 52%);
-  animation:var(--ef-quiet, ef-gate 360ms ease-out);
-}
-@keyframes ef-gate { from {transform:scaleX(1.7)} to {transform:scaleX(1)} }
 
 /* Compact, change scan and tool assembly. Only the trim animates. */
 [data-kc='thread.compaction'] .line:has([data-state='in_progress']) i {

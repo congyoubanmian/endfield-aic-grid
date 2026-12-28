@@ -38,13 +38,13 @@
 :scope:has(.face[data-state='queue']) {
   border-color: color-mix(in srgb, var(--attention) 75%, var(--border-strong));
   background: var(--attention);
-  color: #16120e;
+  color: var(--on-fill, #ffffff);
 }
 :scope:has(.face[data-state='continue']),
 :scope:has(.face[data-state='continuing']) {
   border-color: color-mix(in srgb, var(--success) 75%, var(--border-strong));
   background: var(--success);
-  color: #0e1612;
+  color: var(--on-fill, #ffffff);
 }
 .face {
   position: relative;

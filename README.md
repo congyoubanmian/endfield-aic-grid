@@ -1,6 +1,6 @@
 # Endfield AIC Grid
 
-[简体中文](README.zh-CN.md) · [Download v2.8.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.8.0)
+[简体中文](README.zh-CN.md) · [Download v2.8.1](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.8.1)
 
 An unofficial Kettu theme inspired by the power network and landscapes of *Arknights: Endfield*. A task in progress sends a carrier along the composer rail. A pending permission stops the flow and lights the gate.
 
@@ -18,6 +18,11 @@ Open **Sector & Presets** and choose **Set · Wuling** to try the look above. Ch
 | Wuling | Xiranite cyan | Soft corners | Water and resonance rings |
 | Wuling Industrial III | Purification teal | Soft corners | Multi-port conduits |
 | Dijiang | Orbital blue | Precision corners | Orbital scan |
+
+## Light-mode polish & full contrast sweep in v2.8.1
+
+- Fixes a CSS specificity conflict where permission card primary actions (`.ui-prc__btn--primary`) picked up the secondary control background, leaving light text on a light button.
+- Removes the center double-tick artifact on permission card hazard headers, aligns bot/question card primary buttons and primary hover feedback across tactical and Paper modes, brings `Set · Wuling Industrial III` light primary gradients and `tray-warn-ink` above WCAG AA, and makes `composer.send` queue/continue glyphs adapt cleanly via `--on-fill`.
 
 ## Complete Edition v2.8.0
 

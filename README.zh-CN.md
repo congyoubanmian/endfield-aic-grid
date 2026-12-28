@@ -1,6 +1,6 @@
 # 终末地工业 · Endfield AIC Grid
 
-[English](README.md) · [下载 v2.8.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.8.0)
+[English](README.md) · [下载 v2.8.1](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.8.1)
 
 这是一款受《明日方舟：终末地》启发的非官方 Kettu 主题。桌面端执行任务时，输入框上方会出现输电载具、水滴或轨道信号。等待授权时，传送带停下，闸门亮起。
 
@@ -18,6 +18,11 @@
 | 武陵城 | 武陵息壤青 | 武陵柔和 | 息壤水流与稳定环 |
 | 武陵工业三期 | 提纯息壤青 | 武陵柔和 | 多口暗管与提纯阵列 |
 | 帝江号 | 帝江轨道蓝 | 帝江精密 | 轨道扫描 |
+
+## v2.8.1 浅色按钮与全风格对比度巡检修复
+
+- 修复权限审批卡主按钮（`.ui-prc__btn--primary`）被次按钮选择器误覆盖导致的浅色「允许一次」白字白底问题，并统一修复审批/机器人/提问决策卡主按钮、快捷键徽章与主按钮悬停反馈。
+- 去除权限卡顶部警示斜纹中央的竖线断口，统一暗色纸墨模式直角变量，修复浅色「整套 · 武陵工业三期」主按钮渐变及托盘警示字对比度至 WCAG AA 以上，并让 `composer.send` 队列/续传态图标随 `--on-fill` 自适应深浅色。
 
 ## v2.8.0 满配进化版
 
