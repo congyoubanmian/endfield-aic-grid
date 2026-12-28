@@ -118,3 +118,7 @@ strong[data-none='true'] { color: var(--text-disabled); }
   background-image: repeating-linear-gradient(120deg, transparent 0 3px, #ffffff66 3px 4px);
 }
 @keyframes ef-route-open { from { scale: 0 1; } to { scale: 1 1; } }
+
+button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

@@ -1,6 +1,6 @@
 # 终末地工业 · Endfield AIC Grid
 
-[English](README.md) · [下载 v2.7.1](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.7.1)
+[English](README.md) · [下载 v2.8.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.8.0)
 
 这是一款受《明日方舟：终末地》启发的非官方 Kettu 主题。桌面端执行任务时，输入框上方会出现输电载具、水滴或轨道信号。等待授权时，传送带停下，闸门亮起。
 
@@ -16,7 +16,15 @@
 | --- | --- | --- | --- |
 | 四号谷地 | 终末地工程黄 | 工业切角 | 输电中继 |
 | 武陵城 | 武陵息壤青 | 武陵柔和 | 息壤水流与稳定环 |
+| 武陵工业三期 | 提纯息壤青 | 武陵柔和 | 多口暗管与提纯阵列 |
 | 帝江号 | 帝江轨道蓝 | 帝江精密 | 轨道扫描 |
+
+## v2.8.0 满配进化版
+
+- **Kettu 0.1.111 全量色板 100% 覆盖（270 Token）**：补齐 Mermaid / SVG 流程图（`diagram-*` 终末地蓝图配色）、Diff 差异区与终端查找高亮、Bot 头像底纸、8 色项目图标、Artifact 种类、Live Pane 与 Ultra 提示词等 85 项官方色板。
+- **新增 4 套高出镜率原生组件（总计 24 套）**：新增 `composer.send`（工业推进 / 急停断路器键）、`thread.code`（源石三联灯固件代码顶栏）、`thread.user`（管理员指令气泡）与 `ui.steps`（AIC 工序晶格进度轨）。
+- **深色倒角底板图标全量补齐（40 枚）**：补齐剩余 17 枚技术类底板图标（`cpu`、`chip`、`brain`、`robot`、`database`、`package`、`plug` 等）的深色专用 SVG。
+- **大幅瘦身与无障碍修复**：合并清理 92 个被遮罩隐藏的冗余图标与 6 个孤立文件（总文件数从 478 降至 ~400 / 500）；6 张手机底景 PNG 无损压缩节省 827 KB（-66%）；新增单选「武陵工业三期 · 暗管提纯」可自由搭配纸墨直角；默认动效启用 `alert.webp` 警示脉冲；修复 Android 侵蚀红深色主按钮 WCAG AA 对比度，并补全 7 个按钮组件 `:focus-visible` 与动画组件 `prefers-reduced-motion` 保护。
 
 ## v2.7.1 发布一致性
 

@@ -1,0 +1,16 @@
+<div class="wrap" data-card="{card}">
+  <k-part class="channel" name="channel" />
+  <k-part class="attachments" name="attachments" />
+  <div class="card-slot" k-if="card">
+    <k-part name="message" />
+  </div>
+  <div class="bubble" k-if="!card && words" data-steered="{steered ? 'true' : 'false'}">
+    <div class="meta" k-if="device || steered">
+      <span class="badge" k-if="device">{device}</span>
+      <span class="badge steer" k-if="steered">{steered}</span>
+    </div>
+    <k-part class="message" name="message" />
+  </div>
+  <k-part class="notes" name="notes" />
+  <k-part class="actions" name="actions" />
+</div>

@@ -131,3 +131,5 @@ p { margin: auto; }
 .facts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 32px; font-size: calc(12px * var(--ui-scale)); }
 .weekends { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; }
 .weekends i { width: 9px; height: 9px; border-radius: min(2px, var(--radius-xs)); background: var(--border-default); }
+
+button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

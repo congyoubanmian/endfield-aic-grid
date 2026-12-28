@@ -68,3 +68,5 @@
 .mark { flex: none; width: calc(18px * var(--ui-scale)); height: calc(18px * var(--ui-scale)); object-fit: contain; }
 .mark.run { background: var(--ef-run, url('assets/run/pylon.webp')) center / contain no-repeat; }
 .chevron { flex: none; color: var(--text-tertiary); }
+
+button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

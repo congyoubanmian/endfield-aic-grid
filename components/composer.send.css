@@ -1,0 +1,106 @@
+/* 终末地工业推进 / 急停断路器控制键 (v2.8.0) */
+:scope {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(32px * var(--ui-scale));
+  height: calc(32px * var(--ui-scale));
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--composer-send-bg, var(--primary-from)) 72%, var(--border-strong));
+  border-radius: var(--radius-sm, 4px);
+  background: var(--composer-send-bg, var(--primary-from));
+  color: var(--composer-send-fg, var(--primary-foreground));
+  clip-path: var(--ef-btn-cut, none);
+  cursor: pointer;
+  transition: transform 0.14s var(--ef-ease), filter 0.14s var(--ef-ease), background-color 0.14s, border-color 0.14s;
+}
+:scope:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+:scope:active:not(:disabled) {
+  transform: translateY(1px);
+}
+:scope:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+:scope:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+:scope:has(.face[data-state='stop']),
+:scope:has(.face[data-state='stopping']) {
+  border-color: color-mix(in srgb, var(--danger) 85%, #181a1e);
+  background: var(--button-destructive-bg, var(--danger));
+  color: var(--button-destructive-fg, var(--destructive-foreground, #ffffff));
+}
+:scope:has(.face[data-state='queue']) {
+  border-color: color-mix(in srgb, var(--attention) 75%, var(--border-strong));
+  background: var(--attention);
+  color: #16120e;
+}
+:scope:has(.face[data-state='continue']),
+:scope:has(.face[data-state='continuing']) {
+  border-color: color-mix(in srgb, var(--success) 75%, var(--border-strong));
+  background: var(--success);
+  color: #0e1612;
+}
+.face {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+.glyph {
+  display: block;
+  width: calc(13px * var(--ui-scale));
+  height: calc(13px * var(--ui-scale));
+  background: currentColor;
+  clip-path: polygon(50% 6%, 94% 52%, 72% 52%, 72% 94%, 28% 94%, 28% 52%, 6% 52%);
+}
+.glyph[data-state='queue'] {
+  clip-path: polygon(10% 18%, 54% 50%, 10% 82%, 10% 62%, 28% 50%, 10% 38%, 48% 18%, 92% 50%, 48% 82%, 48% 62%, 66% 50%, 48% 38%);
+}
+.glyph[data-state='stop'],
+.glyph[data-state='stopping'] {
+  width: calc(10px * var(--ui-scale));
+  height: calc(10px * var(--ui-scale));
+  clip-path: polygon(0 0, 82% 0, 100% 18%, 100% 100%, 18% 100%, 0 82%);
+}
+.glyph[data-state='continue'],
+.glyph[data-state='continuing'] {
+  width: calc(12px * var(--ui-scale));
+  height: calc(12px * var(--ui-scale));
+  clip-path: polygon(18% 10%, 92% 50%, 18% 90%);
+}
+.led {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+  opacity: 0.45;
+}
+.glyph[data-state='sending'],
+.glyph[data-state='stopping'],
+.glyph[data-state='continuing'] {
+  animation: ef-send-pulse 1.1s ease-in-out infinite;
+  animation-play-state: var(--ef-play, running);
+}
+.led[data-state='stop'],
+.led[data-state='stopping'] {
+  opacity: 0.9;
+  animation: ef-send-pulse 0.9s steps(2, end) infinite;
+  animation-play-state: var(--ef-play, running);
+}
+@keyframes ef-send-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.42; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glyph, .led { animation: none; }
+}

@@ -36,3 +36,5 @@ button.words:hover { border-color: var(--primary-from); background: var(--bg-sel
   background: var(--bg-surface);
 }
 .summary b { display: block; margin-bottom: 4px; font-weight: 700; }
+
+button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

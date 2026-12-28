@@ -108,3 +108,5 @@
 :root:is([data-window-blurred], [data-page-hidden], [data-reduce-motion='always']) :scope .state i.run {
   background-image: var(--ef-run-still, none);
 }
+
+button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

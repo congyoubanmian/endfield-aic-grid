@@ -1,0 +1,34 @@
+<div class="bar">
+  <span class="leds" aria-hidden="true"></span>
+  <k-part class="icon" name="icon" />
+  <k-part class="title" name="title" />
+  <span class="file" k-if="file" title="{file.folder}{file.name}">
+    <span class="folder" k-if="file.folder">{file.folder}</span>
+    <b class="name">{file.name}</b>
+  </span>
+  <span class="lang" k-if="language">{language}</span>
+  <span class="lines" k-if="lines">{lines}L</span>
+  <k-space />
+  <div class="tools">
+    <button
+      class="act"
+      k-action="wrap"
+      data-on="{wrap}"
+      aria-pressed="{wrap}"
+      aria-label="Toggle wrap"
+      title="Wrap"
+    >
+      <span class="tag">WRAP</span>
+    </button>
+    <button
+      class="act"
+      k-action="copy"
+      data-copied="{copied}"
+      aria-label="Copy code"
+      title="Copy"
+    >
+      <k-icon name="Tick02" size="13" k-if="copied" />
+      <span class="tag">{copied ? 'OK' : 'COPY'}</span>
+    </button>
+  </div>
+</div>

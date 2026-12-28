@@ -1,6 +1,6 @@
 # Endfield AIC Grid
 
-[简体中文](README.zh-CN.md) · [Download v2.7.1](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.7.1)
+[简体中文](README.zh-CN.md) · [Download v2.8.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.8.0)
 
 An unofficial Kettu theme inspired by the power network and landscapes of *Arknights: Endfield*. A task in progress sends a carrier along the composer rail. A pending permission stops the flow and lights the gate.
 
@@ -16,7 +16,15 @@ Open **Sector & Presets** and choose **Set · Wuling** to try the look above. Ch
 | --- | --- | --- | --- |
 | Valley IV | Engineering yellow | Cut corners | Power relay |
 | Wuling | Xiranite cyan | Soft corners | Water and resonance rings |
+| Wuling Industrial III | Purification teal | Soft corners | Multi-port conduits |
 | Dijiang | Orbital blue | Precision corners | Orbital scan |
+
+## Complete Edition v2.8.0
+
+- **100% Kettu 0.1.111 color coverage (270 tokens)**: Adds Endfield AIC blueprint palettes for Mermaid/SVG diagrams (`diagram-*`), diff views, terminal search matches, bot avatars, 8-color project icons, artifact kinds, live panes, and Ultra prompts.
+- **4 new native desktop components (24 pairs total)**: Adds `composer.send` (industrial thrust / emergency breaker key), `thread.code` (Originium 3-LED firmware header with wrap/copy tags), `thread.user` (commander dispatch bubble), and `ui.steps` (AIC segmented cell rail).
+- **Complete dark chamfered icons (40 overrides)**: Finishes dark-mode plate overrides for the remaining 17 technical icons (`cpu`, `chip`, `brain`, `robot`, `database`, `package`, `plug`, etc.).
+- **Leaner & faster across desktop and mobile**: Deduplicates 92 shadowed UI icons into direct `ink/` mappings and removes 6 dead assets (~100 files saved, well under the 500-file Marketplace ceiling), losslessly shrinks the 6 phone scenery PNGs by 66% (-827 KB), adds standalone **Wuling Industrial III** scenery so it pairs freely with **Paper & Ink Flat**, activates animated `alert.webp` in active motion mode, fixes Android WCAG AA contrast on dark **Blight Crimson**, and completes `:focus-visible` and `prefers-reduced-motion` guards across components.
 
 ## Release consistency in v2.7.1
 

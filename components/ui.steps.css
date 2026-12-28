@@ -1,0 +1,55 @@
+/* AIC 工序晶格进度轨 (v2.8.0) */
+:scope {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+.rail {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: max(18px, calc(var(--sz, 14px) * 1.45));
+  height: max(8px, calc(var(--sz, 14px) * 0.62));
+  padding: 2px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xs, 2px);
+  background: var(--bg-subtle);
+}
+.rail[data-complete='true'] {
+  border-color: color-mix(in srgb, var(--success) 55%, var(--border-default));
+}
+.seg {
+  flex: 1 1 0;
+  min-width: 3px;
+  max-width: 8px;
+  height: 100%;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--border-strong) 72%, transparent);
+}
+.seg[data-state='done'] {
+  background: var(--success);
+}
+.seg[data-state='running'] {
+  background: var(--primary-from);
+  animation: ef-step-pulse 1.15s ease-in-out infinite;
+  animation-play-state: var(--ef-play, running);
+}
+.seg[data-state='needs_you'] {
+  background: var(--attention);
+}
+.seg[data-state='error'] {
+  background: var(--danger);
+}
+.seg[data-state='waiting'] {
+  background: var(--warning);
+}
+.seg[data-state='off'] {
+  opacity: 0.35;
+}
+@keyframes ef-step-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.38; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seg[data-state='running'] { animation: none; }
+}

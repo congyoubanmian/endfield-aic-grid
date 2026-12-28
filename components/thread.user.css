@@ -1,0 +1,71 @@
+/* 终末地管理员指令气泡 (v2.8.0) */
+:scope {
+  display: block;
+  width: 100%;
+}
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  width: 100%;
+}
+.wrap[data-card='true'] {
+  align-items: stretch;
+}
+.channel,
+.notes,
+.actions {
+  max-width: 100%;
+}
+.attachments {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+.card-slot {
+  width: 100%;
+}
+.bubble {
+  position: relative;
+  max-width: min(86%, 720px);
+  padding: 11px 16px 11px 18px;
+  border: 1px solid var(--message-user-border, var(--border-default));
+  border-radius: var(--radius-card, 6px);
+  background: var(--message-user-bg, var(--bg-subtle));
+  color: var(--message-user-fg, var(--text-primary));
+  box-shadow: inset 3px 0 0 var(--primary-from);
+  clip-path: var(--ef-card-cut, none);
+}
+.bubble[data-steered='true'] {
+  box-shadow: inset 3px 0 0 var(--attention);
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border: 1px solid color-mix(in srgb, var(--primary-from) 45%, var(--border-default));
+  border-radius: var(--radius-xs, 2px);
+  background: color-mix(in srgb, var(--primary-from) 12%, transparent);
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: calc(10px * var(--ui-scale));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge.steer {
+  border-color: color-mix(in srgb, var(--attention) 55%, transparent);
+  background: var(--warning-tint);
+  color: var(--attention);
+}
+.message {
+  min-width: 0;
+  word-break: break-word;
+}

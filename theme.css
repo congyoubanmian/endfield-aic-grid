@@ -1,4 +1,4 @@
-/* 终末地工业 · Endfield AIC Grid v2.7.1
+/* 终末地工业 · Endfield AIC Grid v2.8.0
  * 明日方舟：终末地风格集成工业满配主题（桌面深度增强层；手机端完全由 theme.json 独立驱动）
  * 字体 Chakra Petch (SIL OFL 1.1) 已在 theme.json 注册，中文字体自动回退系统黑体。
  */
@@ -34,7 +34,7 @@
   --ef-art-relay: url('assets/scene/empty-relay-light.svg');
   --ef-art-meter: url('assets/scene/empty-meter-light.svg');
   --ef-art-terminal: url('assets/scene/empty-terminal-light.svg');
-  --ef-alert: url('assets/run/alert-still.webp');
+  --ef-alert: url('assets/run/alert.webp');
   /* 电网四档负荷表 */
   --ef-gauge: #1b8a56;
   --ef-gauge-mid: #d4b400;

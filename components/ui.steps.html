@@ -1,0 +1,9 @@
+<span
+  class="rail"
+  style="--n: {count}; --sz: {size}px"
+  data-complete="{count > 0 && done == count}"
+>
+  <k-each of="steps" as="step">
+    <i class="seg" data-state="{step.state}"></i>
+  </k-each>
+</span>
