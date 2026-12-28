@@ -25,14 +25,18 @@ h3 {
   text-transform: uppercase;
 }
 .legend { flex-wrap: wrap; justify-content: flex-end; }
-.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend :is(span, button) { display: inline-flex; align-items: center; gap: 5px; }
 .who i { width: 8px; height: 8px; border-radius: min(2px, var(--radius-xs)); }
 .legend b { color: var(--text-primary); font-weight: 700; font-variant-numeric: tabular-nums; }
-.who[role='button'] {
+button.who {
+  margin: 0;
   padding: 2px 8px;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xs);
   background: var(--bg-subtle);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 .who[aria-pressed='false'] { opacity: 0.45; }
 p { margin: auto; }

@@ -17,7 +17,7 @@
 <div class="levels" style="--count: {count}; --index: {index}">
   <span class="thumb"></span>
   <k-each of="levels" as="step">
-    <button class="level" k-action="{step.id}" data-chosen="{step.chosen}" data-many="{count > 5}">
+    <button class="level" k-action="{step.id}" aria-pressed="{step.chosen}" data-chosen="{step.chosen}" data-many="{count > 5}">
       {step.name}
     </button>
   </k-each>

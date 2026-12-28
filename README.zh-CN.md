@@ -1,6 +1,6 @@
 # 终末地工业 · Endfield AIC Grid
 
-[English](README.md) · [下载 v2.7.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.7.0)
+[English](README.md) · [下载 v2.7.1](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.7.1)
 
 这是一款受《明日方舟：终末地》启发的非官方 Kettu 主题。桌面端执行任务时，输入框上方会出现输电载具、水滴或轨道信号。等待授权时，传送带停下，闸门亮起。
 
@@ -17,6 +17,10 @@
 | 四号谷地 | 终末地工程黄 | 工业切角 | 输电中继 |
 | 武陵城 | 武陵息壤青 | 武陵柔和 | 息壤水流与稳定环 |
 | 帝江号 | 帝江轨道蓝 | 帝江精密 | 轨道扫描 |
+
+## v2.7.1 发布一致性
+
+统一市场与安装包的浅色、深色封面，版本标识更新为 `v2.7.1`；复核窄屏布局、焦点可见性和触控区域，保持 8 个顶层选项不变。补齐搜索、发送、添加、附件、复制、方向与播放控制等桌面图标映射；Android 仍使用客户端原生图标。
 
 ## v2.7 低频巡检
 

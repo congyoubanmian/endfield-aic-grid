@@ -1,18 +1,18 @@
 <k-each of="figures" as="figure">
-  <div class="figure" k-if="figure.choice" k-action="{figure.id}" aria-pressed="{figure.selected}">
-    <div class="top">
+  <button class="figure" k-if="figure.choice" k-action="{figure.id}" aria-pressed="{figure.selected}">
+    <span class="top">
       <img src="assets/icons/ui/activity.svg" alt="" k-if="figure.id == 'tokens'" />
       <img src="assets/icons/ui/send.svg" alt="" k-if="figure.id == 'requests'" />
       <img src="assets/icons/ui/coins.svg" alt="" k-if="figure.id == 'cost'" />
       <span class="name">{figure.label}</span>
       <span class="change" k-if="figure.change" title="{figure.against}">{figure.change}</span>
-    </div>
+    </span>
     <strong data-none="{!figure.value}">{figure.value ? figure.value : '—'}</strong>
-    <div class="bars">
+    <span class="bars">
       <k-each of="figure.bars" as="bar"><i><u style="height: {bar * 100}%"></u></i></k-each>
-    </div>
+    </span>
     <span class="detail" title="{figure.detail}">{figure.detail}</span>
-  </div>
+  </button>
   <div class="figure" k-if="!figure.choice">
     <div class="top">
       <img src="assets/icons/ui/database.svg" alt="" />

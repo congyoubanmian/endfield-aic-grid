@@ -11,14 +11,19 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  margin: 0;
   padding: 13px 15px;
   border: 1px solid var(--border-default);
   border-radius: var(--radius-card, 6px);
   background: var(--ef-panel, var(--bg-surface));
   box-shadow: var(--ef-control-inset, none);
+  color: inherit;
+  font: inherit;
+  text-align: left;
   transition: border-color 0.16s, background-color 0.16s;
 }
-.figure[role='button']:hover { border-color: var(--border-strong); background: var(--bg-raised); }
+.figure[aria-pressed] { cursor: pointer; }
+.figure[aria-pressed]:hover { border-color: var(--border-strong); background: var(--bg-raised); }
 .figure[aria-pressed='true'] {
   border-color: var(--primary-from);
   box-shadow: inset 0 3px 0 var(--primary-from);

@@ -2,7 +2,7 @@
   <h3>{title}</h3>
   <div class="legend">
     <k-each of="agents" as="agent">
-      <span class="who" k-if="agents.length > 1" k-action="{agent.id}" aria-pressed="{!agent.hidden}"><i style="background: {agent.color}"></i>{agent.name} <b>{agent.value}</b></span>
+      <button class="who" k-if="agents.length > 1" k-action="{agent.id}" aria-pressed="{!agent.hidden}"><i style="background: {agent.color}"></i>{agent.name} <b>{agent.value}</b></button>
       <span class="who" k-if="agents.length == 1"><i style="background: {agent.color}"></i>{agent.name} <b>{agent.value}</b></span>
     </k-each>
     <span class="mean" k-if="averageLabel"><i></i>{averageLabel}</span>

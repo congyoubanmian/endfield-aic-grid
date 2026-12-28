@@ -1,6 +1,6 @@
 # Endfield AIC Grid
 
-[简体中文](README.zh-CN.md) · [Download v2.7.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.7.0)
+[简体中文](README.zh-CN.md) · [Download v2.7.1](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.7.1)
 
 An unofficial Kettu theme inspired by the power network and landscapes of *Arknights: Endfield*. A task in progress sends a carrier along the composer rail. A pending permission stops the flow and lights the gate.
 
@@ -17,6 +17,10 @@ Open **Sector & Presets** and choose **Set · Wuling** to try the look above. Ch
 | Valley IV | Engineering yellow | Cut corners | Power relay |
 | Wuling | Xiranite cyan | Soft corners | Water and resonance rings |
 | Dijiang | Orbital blue | Precision corners | Orbital scan |
+
+## Release consistency in v2.7.1
+
+The Marketplace and install archives now share the same light and dark covers with the v2.7.1 version label. Narrow layouts, visible focus and touch targets have been reviewed, with the same eight top-level options. Common desktop mappings now cover search, send, add, attachment, copy, direction and playback controls; Android continues to use the client's native icons.
 
 ## Low-frequency inspection in v2.7
 
