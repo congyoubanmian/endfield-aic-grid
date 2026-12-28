@@ -1,0 +1,23 @@
+:scope { min-width: 0; }
+.line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: calc(25px * var(--ui-scale));
+  color: var(--thread-muted);
+  font-size: var(--text-small);
+}
+.line::before {
+  content: '';
+  width: 12px;
+  height: 2px;
+  background: var(--primary-from);
+}
+.line[data-waiting='true']::before { background: var(--attention); }
+.line[data-phase='tool']::before { background: var(--ef-cyan, var(--info)); }
+.line[data-phase='writing']::before { background: var(--success); }
+.words { min-width: 0; overflow: hidden; color: var(--thread-ink); text-overflow: ellipsis; white-space: nowrap; }
+.count { flex: none; color: var(--thread-faint); font-variant-numeric: tabular-nums; }
+.tokens { padding-left: 7px; border-left: 1px solid var(--border-subtle); }
+.silent { color: var(--danger); }
+.attention { width: 8px; height: 8px; background: var(--attention); transform: rotate(45deg); }

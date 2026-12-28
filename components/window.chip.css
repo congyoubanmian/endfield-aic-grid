@@ -1,0 +1,19 @@
+:scope { --chip: var(--text-secondary); }
+:scope:has([data-tone='running']) { --chip: var(--primary-from); }
+:scope:has([data-tone='done']) { --chip: var(--success); }
+:scope:has([data-tone='error']) { --chip: var(--danger); }
+:scope:has([data-tone='waiting'], [data-tone='needs'], [data-tone='warning']) { --chip: var(--attention); }
+.chip { display: inline-flex; align-items: center; gap: 5px; min-width: 0; color: var(--chip); }
+.icon { flex: none; color: var(--chip); }
+.words { overflow: hidden; color: var(--text-secondary); text-overflow: ellipsis; white-space: nowrap; }
+.count {
+  flex: none;
+  padding: 0 5px;
+  border: 1px solid color-mix(in srgb, var(--chip) 48%, transparent);
+  border-radius: var(--radius-xs);
+  color: var(--chip);
+  font-size: calc(10px * var(--ui-scale));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+:scope[data-pressed] .chip, :scope[aria-expanded='true'] .chip { color: var(--primary-from); }

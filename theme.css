@@ -1,4 +1,4 @@
-/* 终末地工业 · Endfield AIC Grid v2.4.0
+/* 终末地工业 · Endfield AIC Grid v2.7.0
  * 明日方舟：终末地风格集成工业满配主题（桌面深度增强层；手机端完全由 theme.json 独立驱动）
  * 字体 Chakra Petch (SIL OFL 1.1) 已在 theme.json 注册，中文字体自动回退系统黑体。
  */
@@ -58,6 +58,7 @@
   --ef-gauge-high: #ff9e2c;
   --ef-gauge-full: #f85149;
   --ef-gauge-track: rgba(236, 238, 232, 0.16);
+  --ef-contours: url('assets/bg/contours-dark.svg');
 }
 
 :root:root {
@@ -65,6 +66,7 @@
   --ef-control: linear-gradient(to bottom, color-mix(in srgb, var(--bg-raised) 72%, var(--bg-subtle)), var(--bg-subtle));
   --ef-control-inset: inset 0 1px 0 color-mix(in srgb, var(--bg-raised) 76%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--border-default) 48%, transparent);
   --ef-label-spacing: 0.08em;
+  --ef-contours: url('assets/bg/contours-light.svg');
 }
 
 /* 机箱几何倒角开关：切到「武陵柔和」(--radius: 8px) 时关闭全部 45° 硬切角 */
@@ -83,6 +85,18 @@
   --ef-btn-cut: none;
   --ef-plate-cut: var(--ef-card-cut);
   --ef-plate-radius: 3px;
+ }
+}
+@container style(--radius: 0px) {
+ body {
+  --ef-card-cut: none;
+  --ef-btn-cut: none;
+  --ef-plate-cut: none;
+  --ef-plate-radius: 0px;
+  --ef-panel: var(--bg-surface);
+  --ef-control: var(--bg-surface);
+  --ef-control-inset: none;
+  --ef-label-spacing: 0.06em;
  }
 }
 :root { --ef-cache: #7055a6; }
@@ -117,6 +131,17 @@
   --ef-land: url('assets/scene/dijiang-dark.svg');
   --ef-side: url('assets/scene/dijiang-side-dark.svg');
   --ef-sky: linear-gradient(to bottom, #101216 0%, #161a22 70%, #11151d 100%);
+}
+
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/industrial-']) ~ * .ui-as-app {
+  --ef-land: url('assets/scene/industrial-light.svg');
+  --ef-side: url('assets/scene/wuling-side-light.svg');
+  --ef-sky: linear-gradient(to bottom, #eff5ef 0%, #e2eee7 68%, #d1e4dc 100%);
+}
+:root:root[data-theme='dark'] .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/industrial-']) ~ * .ui-as-app {
+  --ef-land: url('assets/scene/industrial-dark.svg');
+  --ef-side: url('assets/scene/wuling-side-dark.svg');
+  --ef-sky: linear-gradient(to bottom, #101816 0%, #12231f 68%, #0e1c19 100%);
 }
 
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='assets/scene/']) ~ * .ui-as-app::before {
@@ -161,6 +186,12 @@
 :root:root .kettu-theme-bg > .kettu-theme-bg__media[style*='assets/bg/hazard-dark.png'] {
   background-image: url('assets/bg/hazard-dark.svg') !important;
 }
+:root:root .kettu-theme-bg > .kettu-theme-bg__media[style*='assets/bg/contours-light.png'] {
+  background-image: url('assets/bg/contours-light.svg') !important;
+}
+:root:root .kettu-theme-bg > .kettu-theme-bg__media[style*='assets/bg/contours-dark.png'] {
+  background-image: url('assets/bg/contours-dark.svg') !important;
+}
 
 /* 首页直通塔卫二风景 + 帝江号前线终端取景角标框 */
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='assets/scene/']) ~ * [data-kettu-region='sheet']:has([data-kettu-region='new']),
@@ -189,6 +220,16 @@
     linear-gradient(var(--border-strong), var(--border-strong)) left bottom / 2px 10px no-repeat,
     linear-gradient(var(--border-strong), var(--border-strong)) right bottom / 10px 2px no-repeat,
     linear-gradient(var(--border-strong), var(--border-strong)) right bottom / 2px 10px no-repeat;
+}
+
+:root:root .kettu-start .ui-as-start__title:has(.ef-hero) {
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  background: none;
+  text-align: left;
+  text-wrap: normal;
 }
 
 /* ===== 3. 终末地工业机箱、按钮、急停断路器与源石固件代码块 ===== */
@@ -253,7 +294,7 @@
 
 /* 输入框机箱边框 */
 :root:root .ui-ccc {
-  border-radius: var(--radius-2xl);
+  border-radius: var(--composer-radius, var(--radius-2xl));
   border: 1.5px solid var(--composer-border);
   transition: border-color 0.18s var(--ef-ease), box-shadow 0.18s var(--ef-ease);
 }
@@ -376,6 +417,22 @@
   background-clip: padding-box;
 }
 :root:root ::-webkit-scrollbar-track { background: transparent; }
+
+/* 帝江号总控事项与 Baker 情报通讯 */
+:root:root [data-kettu-pane='requests'] :is([data-kettu-slot='card'], [data-kettu-slot='callout']) {
+  border-left: 3px solid var(--attention);
+  background: var(--ef-panel);
+  box-shadow: var(--ef-control-inset);
+}
+:root:root [data-kettu-region='overview'] [data-kettu-slot='card'] {
+  border-color: var(--border-default);
+  background: var(--ef-panel);
+  box-shadow: var(--ef-control-inset);
+}
+:root:root [data-kettu-region='overview'] [data-kettu-slot='badge'] {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
 
 /* ===== 4. 【佩丽卡 / 协议回收部门准入终端】权限审批卡 & 提问决策卡 ===== */
 :root:root .ui-prc.ks-permission,
@@ -541,7 +598,7 @@
   -webkit-mask: var(--ef-cargo, var(--ef-carrier-mask)) no-repeat center / 100% 100%;
   mask: var(--ef-cargo, var(--ef-carrier-mask)) no-repeat center / 100% 100%;
   pointer-events: none;
-  animation: var(--ef-still, ef-belt-run calc(var(--ef-carrier-t) * var(--ef-speed-mul, 1)) linear infinite);
+  animation: var(--ef-still, var(--ef-belt-motion, ef-belt-run calc(var(--ef-carrier-t) * var(--ef-speed-mul, 1)) linear infinite));
 }
 
 /* 输电导轨流光母线 */
@@ -566,11 +623,14 @@
   );
   background-size: 200% 100%;
   pointer-events: none;
-  animation: var(--ef-still, ef-bus-flow calc(1.8s * var(--ef-speed-mul, 1)) linear infinite);
+  animation: var(--ef-still, var(--ef-bus-motion, ef-bus-flow calc(1.8s * var(--ef-speed-mul, 1)) linear infinite));
 }
 
 /* 排队消息（仓储巴士 Depot Bus）顶部同样运行载波 */
 :root:root .kettu-composer > .kettu-queue { container-type: inline-size; }
+:root:root .kettu-composer .kettu-queue__card {
+  border-radius: var(--composer-radius, var(--radius-2xl)) var(--composer-radius, var(--radius-2xl)) 0 0;
+}
 :root:root :is(
   .ks-session:has(.ks-status[role='status']) [data-kettu-region='composer'],
   [data-kettu-region='composer']:has([data-kettu-slot='composer-send'][data-stop])
@@ -587,13 +647,22 @@
   mask: var(--ef-cargo, var(--ef-carrier-mask)) no-repeat center / 100% 100%;
   pointer-events: none;
   transition: top 260ms var(--ef-ease);
-  animation: var(--ef-still, ef-belt-run calc(var(--ef-carrier-t) * var(--ef-speed-mul, 1)) linear infinite);
+  animation: var(--ef-still, var(--ef-belt-motion, ef-belt-run calc(var(--ef-carrier-t) * var(--ef-speed-mul, 1)) linear infinite));
 }
 
 @keyframes ef-belt-run {
   0% {transform:translateX(0);opacity:0}
   6%,94% {opacity:1}
   100% {transform:translateX(max(0px,calc(100cqw - 32px - var(--ef-carrier-w))));opacity:0}
+}
+
+@keyframes ef-calm-belt {
+  0%, 12% { transform: translateX(0); opacity: 0; }
+  22%, 78% { opacity: 0.42; }
+  90%, 100% {
+    transform: translateX(max(0px, calc(100cqw - 32px - var(--ef-carrier-w))));
+    opacity: 0;
+  }
 }
 
 @keyframes ef-bus-flow {
@@ -626,7 +695,12 @@ body {
 
 /* 电网动效三档（借助 --blur-medium: 8 / 8.01 / 8.02px 传递，手机端自动隐藏该桌面专属选项！） */
 @container style(--blur-medium: 8.01px) {
-  body { --ef-quiet: none; --ef-speed-mul: 1.85; }
+  body {
+    --ef-quiet: none;
+    --ef-speed-mul: 1.85;
+    --ef-belt-motion: ef-calm-belt 12s ease-in-out infinite;
+    --ef-bus-motion: none;
+  }
 }
 @container style(--blur-medium: 8.02px) {
   body {
@@ -818,6 +892,20 @@ body {
   --ef-core-transform: rotate(90deg);
   --ef-cache-route: repeating-linear-gradient(90deg, var(--kind) 0 2px, transparent 2px 5px);
 }
+.kettu-theme-bg:has(> img[src*='scene/industrial-']) ~ * .ui-as-app {
+  --ef-anchor: 82% 39%;
+  --ef-beacon: radial-gradient(circle at var(--ef-anchor), var(--beam) 0 .7%, transparent 6%),
+    linear-gradient(90deg, transparent, var(--beam), transparent) 50% 80% / 58% 1px no-repeat;
+  --ef-weather: ef-tide;
+  --ef-station-radius: 3px;
+  --ef-port-transform: rotate(45deg);
+  --ef-tool-rail: repeating-linear-gradient(to bottom, var(--primary-from) 0 5px, transparent 5px 8px);
+  --ef-agent-bus: repeating-linear-gradient(to bottom, var(--ef-cyan) 0 6px, var(--border-strong) 6px 8px);
+  --ef-agent-feed: repeating-linear-gradient(90deg, transparent 0 5px, var(--primary-from) 5px 9px, transparent 9px 14px);
+  --ef-core-radius: 3px;
+  --ef-core-transform: rotate(45deg);
+  --ef-cache-route: repeating-linear-gradient(90deg, var(--kind) 0 3px, transparent 3px 7px);
+}
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/']) ~ * .ui-as-app:has(.ks-session :is(.ks-status[role='status'],[data-stop]), [data-kettu-slot='status-dot'][data-status='running'])::after {
   animation: var(--ef-quiet, var(--ef-weather) var(--ef-cycle) ease-in-out infinite);
 }
@@ -839,8 +927,33 @@ body {
   --ef-cargo: url('assets/scene/orbit-mask.svg');
   --ef-route: repeating-linear-gradient(90deg,var(--primary-from) 0 3px,transparent 3px 9px,var(--primary-from) 9px 10px,transparent 10px 15px);
 }
+.kettu-theme-bg:has(> img[src*='scene/industrial-']) ~ * .ui-as-app {
+  --ef-cargo: url('assets/scene/water-mask.svg');
+  --ef-route: repeating-linear-gradient(90deg, var(--primary-from) 0 5px, transparent 5px 9px, var(--ef-cyan) 9px 12px, transparent 12px 17px);
+}
 :root:root .ks-session [data-kettu-region='composer'] .ui-ccc.ui-ccc::after {
   background-image:var(--ef-route,linear-gradient(90deg,transparent,var(--primary-from),var(--ef-cyan),var(--primary-from),transparent));
+}
+
+/* 纸墨变体：浅色中黄色保留给填充，文字焦点与当前位置使用墨色。 */
+@container style(--radius: 0px) {
+  :root:root[data-theme='light'] body {
+    --ef-station-radius: 0;
+    --ef-port-transform: rotate(0deg);
+    --ef-core-radius: 0;
+  }
+  :root:root[data-theme='light'] body :is(.ui-as-side__item[aria-current='page'], .ui-as-side__item[data-active='true']) {
+    box-shadow: inset 3px 0 0 var(--text-primary);
+  }
+  :root:root[data-theme='light'] body .ks-plan { border-top-color: var(--text-primary) !important; }
+  :root:root[data-theme='light'] body .ui-ccc:focus-within {
+    border-color: var(--text-primary);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--text-primary) 12%, transparent);
+  }
+  :root:root[data-theme='light'] body :is([data-kettu-slot='button'][data-variant='default'], .ui-buttonc[data-variant='primary']) {
+    background: var(--primary-from) !important;
+    box-shadow: none;
+  }
 }
 
 /* Gate stays shut on a pending permission. No positive result is inferred. */

@@ -1,6 +1,6 @@
 # Endfield AIC Grid
 
-[简体中文](README.zh-CN.md) · [Download v2.4.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.4.0)
+[简体中文](README.zh-CN.md) · [Download v2.7.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.7.0)
 
 An unofficial Kettu theme inspired by the power network and landscapes of *Arknights: Endfield*. A task in progress sends a carrier along the composer rail. A pending permission stops the flow and lights the gate.
 
@@ -17,6 +17,30 @@ Open **Sector & Presets** and choose **Set · Wuling** to try the look above. Ch
 | Valley IV | Engineering yellow | Cut corners | Power relay |
 | Wuling | Xiranite cyan | Soft corners | Water and resonance rings |
 | Dijiang | Orbital blue | Precision corners | Orbital scan |
+
+## Low-frequency inspection in v2.7
+
+Low Frequency now uses still indicators, a static bus and a dim 12-second carrier while stopping continuous bus motion. Still mode continues to disable all theme animations. No additional top-level option is added.
+
+## Paper & Ink variant in v2.6
+
+Version 2.6.1 fixes the New session title's shrinking width so the greeting stays on a normal horizontal line and the wordmark remains left-aligned at narrow sizes. Version 2.6.2 aligns `composer-radius` with every sector preset, making the composer body, writing area and queue cards square in Paper mode.
+
+- **Paper & Ink Flat**: choose it under Chassis Geometry to remove chamfers, material gradients and metallic highlights.
+- **Paper Contours**: choose the contour pattern under Thread Blueprint for original survey curves. Desktop upgrades to SVG; Android uses tiled PNG artwork.
+- **AIC / GRID wordmark**: the New session heading combines solid AIC with outlined GRID while keeping Kettu's original greeting.
+- **Yellow discipline**: in light mode, yellow primarily fills buttons and selections, while focus and the current position use ink.
+
+Design research references [mcode-endfield-skin](https://github.com/RoderickEzreal/mcode-endfield-skin) and [dsh-skin-endfield](https://github.com/Alooshy0827/dsh-skin-endfield). The contours, wordmark and component implementation in this package are original to this theme.
+
+## Command center and Wuling Industrial III in v2.5
+
+- **Wuling Industrial III**: original vector scenery with multi-port pipes, purification equipment, an environmental terminal and a reaction pool, plus phone artwork and composer trim.
+- **Command center**: request cards become work tickets, activity counts show real pending items and inbox cards share the industrial material layer.
+- **Plans and working phases**: plan chips use actual progress and state colors; the working line distinguishes thinking, tools, writing, waiting and silence.
+- **Environmental telemetry**: the composer footer can show real token speed, cache countdown, cache hit rate, context use, plan limits and account states.
+
+Kettu versions without the new components use their native interface as a fallback. Android can import the new preset colors, bitmap scenery and trim.
 
 ## Materials and typography in v2.4
 
@@ -36,7 +60,7 @@ State decorations do not report synthetic progress, actual power or token throug
 
 ## Desktop and Android
 
-The desktop theme includes 15 component templates for reasoning effort, conversation steps, subagents, change summaries, usage, the overview, dialogs and notifications. The file tree has custom file and folder icons. Code syntax, density and motion are separate choices.
+The desktop theme includes 20 component templates for reasoning effort, conversation steps, subagents, change summaries, usage, the overview, dialogs and notifications. The file tree has custom file and folder icons. Code syntax, density and motion are separate choices.
 
 Android uses the native Kettu controls with matching colors, landscapes and composer trim. Subagent and session states use the theme's semantic colors. Desktop CSS effects and custom HTML components are desktop only. The cover illustrations show a sample layout. Effort labels and power figures are decorative and do not measure energy consumption.
 

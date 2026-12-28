@@ -1,0 +1,50 @@
+:scope { display: block; min-width: 0; container-type: inline-size; }
+.ef-hero { position: relative; display: flex; flex-direction: column; align-items: flex-start; width: 100%; min-width: 0; }
+.wordmark {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--font-ui);
+  font-size: clamp(42px, 10vw, 112px);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.82;
+  white-space: nowrap;
+}
+.wordmark b { color: var(--text-primary); }
+.wordmark > span { color: transparent; -webkit-text-stroke: 1.5px var(--text-primary); }
+.line {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 18px;
+  padding-left: 10px;
+  border-left: 3px solid var(--primary-from);
+  color: var(--text-primary);
+  font-size: var(--text-ui);
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
+  text-wrap: normal;
+  white-space: normal;
+  word-break: normal;
+}
+.ef-hero::after {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: 0;
+  width: 45%;
+  height: 150%;
+  background: var(--ef-contours, none) center / cover no-repeat;
+  opacity: 0.42;
+  pointer-events: none;
+}
+@container (max-width: 420px) {
+  .ef-hero::after { width: 60%; opacity: 0.25; }
+  .line { margin-top: 14px; }
+}

@@ -2,9 +2,9 @@
   "kettuTheme": 2,
   "name": "Endfield AIC Grid",
   "author": "Endfield AIC Community",
-  "version": "2.4.0",
+  "version": "2.7.0",
   "license": "MIT",
-  "description": "Endfield sector presets, industrial materials and agent grid states.",
+  "description": "Endfield presets, command-center states, telemetry and paper-ink variant.",
   "preview": "assets/preview.png",
   "previews": {
     "light": "assets/preview.png",
@@ -51,6 +51,7 @@
     "radius-tile": 4,
     "radius-xl": 6,
     "radius-2xl": 6,
+    "composer-radius": 6,
     "radius-card": 6,
     "radius-modal": 8,
     "radius-dialog": 8,
@@ -775,6 +776,7 @@
               "radius-tile": 10,
               "radius-xl": 14,
               "radius-2xl": 16,
+              "composer-radius": 16,
               "radius-card": 14,
               "radius-modal": 20,
               "radius-dialog": 20,
@@ -800,12 +802,39 @@
               "radius-tile": 6,
               "radius-xl": 8,
               "radius-2xl": 10,
+              "composer-radius": 10,
               "radius-card": 8,
               "radius-modal": 12,
               "radius-dialog": 12,
               "radius-segments": 6,
               "radius-segment": 5,
               "radius-pill": 6
+            }
+          }
+        },
+        {
+          "value": "paper",
+          "label": {
+            "zh-CN": "纸墨直角",
+            "en": "Paper & Ink Flat"
+          },
+          "patch": {
+            "tokens": {
+              "radius": 0,
+              "radius-xs": 0,
+              "radius-sm": 0,
+              "radius-md": 0,
+              "radius-lg": 0,
+              "radius-tile": 0,
+              "radius-xl": 0,
+              "radius-2xl": 0,
+              "composer-radius": 0,
+              "radius-card": 0,
+              "radius-modal": 0,
+              "radius-dialog": 0,
+              "radius-segments": 0,
+              "radius-segment": 0,
+              "radius-pill": 0
             }
           }
         }
@@ -994,6 +1023,7 @@
               "radius-tile": 4,
               "radius-xl": 6,
               "radius-2xl": 6,
+    "composer-radius": 6,
               "radius-card": 6,
               "radius-modal": 8,
               "radius-dialog": 8,
@@ -1084,6 +1114,7 @@
               "radius-tile": 10,
               "radius-xl": 14,
               "radius-2xl": 16,
+              "composer-radius": 16,
               "radius-card": 14,
               "radius-modal": 20,
               "radius-dialog": 20,
@@ -1159,6 +1190,97 @@
           }
         },
         {
+          "value": "set-industrial",
+          "label": {
+            "zh-CN": "整套 · 武陵工业三期",
+            "en": "Set · Wuling Industrial III"
+          },
+          "patch": {
+            "tokens": {
+              "radius": 8,
+              "radius-xs": 5,
+              "radius-sm": 8,
+              "radius-md": 8,
+              "radius-lg": 12,
+              "radius-tile": 10,
+              "radius-xl": 14,
+              "radius-2xl": 16,
+              "composer-radius": 16,
+              "radius-card": 14,
+              "radius-modal": 20,
+              "radius-dialog": 20,
+              "radius-segments": 10,
+              "radius-segment": 8,
+              "radius-pill": 9999,
+              "blur-strong": 12.02
+            },
+            "light": {
+              "colors": {
+                "primary-from": "#007C78",
+                "primary-to": "#009B91",
+                "primary-hover-from": "#00645F",
+                "primary-hover-to": "#007C78",
+                "primary-foreground": "#FCFCF9",
+                "primary-ring": "#007C78",
+                "control-on": "#006F6A",
+                "bg-selected": "#D2EEE5",
+                "composer-send-bg": "#006F6A",
+                "composer-send-fg": "#FCFCF9",
+                "switch-on": "#007C78",
+                "switch-thumb": "#FCFCF9",
+                "focus": "#008F83",
+                "selection": "rgba(0, 143, 131, 0.22)",
+                "tab-indicator": "#007C78",
+                "send": "#006F6A",
+                "sidebar-item-active-bg": "#D2EEE5"
+              },
+              "backgrounds": {
+                "window": {
+                  "src": "assets/scene/industrial-phone-light.png",
+                  "fit": "contain",
+                  "position": "bottom",
+                  "opacity": 0.44
+                },
+                "composer": {
+                  "src": "assets/bg/composer-industrial-light.png"
+                }
+              }
+            },
+            "dark": {
+              "colors": {
+                "primary-from": "#43DFCF",
+                "primary-to": "#75E6D1",
+                "primary-hover-from": "#75E6D1",
+                "primary-hover-to": "#A0F4E4",
+                "primary-foreground": "#0E1418",
+                "primary-ring": "#43DFCF",
+                "control-on": "#43DFCF",
+                "bg-selected": "#153C35",
+                "composer-send-bg": "#43DFCF",
+                "composer-send-fg": "#0E1418",
+                "switch-on": "#43DFCF",
+                "switch-thumb": "#0E1418",
+                "focus": "#43DFCF",
+                "selection": "rgba(67, 223, 207, 0.24)",
+                "tab-indicator": "#43DFCF",
+                "send": "#43DFCF",
+                "sidebar-item-active-bg": "#153C35"
+              },
+              "backgrounds": {
+                "window": {
+                  "src": "assets/scene/industrial-phone-dark.png",
+                  "fit": "contain",
+                  "position": "bottom",
+                  "opacity": 0.44
+                },
+                "composer": {
+                  "src": "assets/bg/composer-industrial-dark.png"
+                }
+              }
+            }
+          }
+        },
+        {
           "value": "set-dijiang",
           "label": {
             "zh-CN": "整套 · 帝江号",
@@ -1174,6 +1296,7 @@
               "radius-tile": 6,
               "radius-xl": 8,
               "radius-2xl": 10,
+              "composer-radius": 10,
               "radius-card": 8,
               "radius-modal": 12,
               "radius-dialog": 12,
@@ -1319,6 +1442,31 @@
                 "thread": {
                   "src": "assets/bg/hazard-dark.png",
                   "overlayOpacity": 0.88
+                }
+              }
+            }
+          }
+        },
+        {
+          "value": "contours",
+          "label": {
+            "zh-CN": "纸面等高线",
+            "en": "Paper Contours"
+          },
+          "patch": {
+            "light": {
+              "backgrounds": {
+                "thread": {
+                  "src": "assets/bg/contours-light.png",
+                  "overlayOpacity": 0.93
+                }
+              }
+            },
+            "dark": {
+              "backgrounds": {
+                "thread": {
+                  "src": "assets/bg/contours-dark.png",
+                  "overlayOpacity": 0.9
                 }
               }
             }
@@ -1477,8 +1625,8 @@
         "en": "Grid Motion"
       },
       "description": {
-        "zh-CN": "桌面动效。节能档使用静态指示器，保留低速输送。静止档关闭主题动画。",
-        "en": "Desktop motion. Calm keeps slow transport with still indicators. Still disables theme animations."
+        "zh-CN": "桌面动效。节能档使用静态指示器、静态母线与低亮慢速载波。静止档关闭主题动画。",
+        "en": "Desktop motion. Calm uses still indicators, a static bus and a dim slow carrier. Still disables theme animations."
       },
       "default": "active",
       "choices": [
@@ -1940,7 +2088,7 @@
   "locales": {
     "zh-CN": {
       "name": "终末地工业 · Endfield AIC Grid",
-      "description": "终末地非官方主题，含区域预设、工业材质与多智能体状态。"
+      "description": "终末地非官方主题，含武陵三期、总控中枢、纸墨变体与等高线。"
     }
   }
 }

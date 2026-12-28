@@ -1,0 +1,26 @@
+:scope { position: relative; }
+.activity { position: relative; display: grid; place-items: center; }
+.count {
+  position: absolute;
+  top: calc(-9px * var(--ui-scale));
+  right: calc(-13px * var(--ui-scale));
+  min-width: calc(16px * var(--ui-scale));
+  height: calc(15px * var(--ui-scale));
+  padding: 0 4px;
+  border: 1px solid var(--bg-app);
+  border-radius: var(--radius-xs);
+  background: var(--primary-from);
+  color: var(--primary-foreground);
+  font-size: calc(9px * var(--ui-scale));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: calc(13px * var(--ui-scale));
+  text-align: center;
+}
+.dot { position: absolute; right: -5px; bottom: -3px; width: 6px; height: 6px; background: var(--text-tertiary); transform: rotate(45deg); }
+.dot[data-tone='danger'] { background: var(--danger); }
+.dot[data-tone='ring'] { background: var(--attention); }
+.dot[data-tone='green'], .dot[data-tone='fox'] { background: var(--success); }
+.dot[data-tone='blue'] { background: var(--info); }
+:scope[data-current] .activity { color: var(--primary-from); }
+:scope[data-open] .activity { color: var(--primary-from); }

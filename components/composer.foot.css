@@ -1,0 +1,21 @@
+:scope { display: block; min-width: 0; }
+.row { display: flex; align-items: center; gap: 7px; min-width: 0; min-height: calc(24px * var(--ui-scale)); color: var(--text-tertiary); font-size: var(--text-small); }
+.link { display: inline-flex; align-items: center; gap: 4px; min-width: 0; padding: 2px 4px; border: 0; border-radius: var(--radius-xs); background: none; color: inherit; font: inherit; }
+.link:hover { background: var(--bg-hover); color: var(--text-primary); }
+.link:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.link small { font-size: 0.9em; }
+.link[data-state='warm'] { color: var(--success); }
+.link[data-state='ending'] { color: var(--attention); }
+.link[data-state='expired'] { color: var(--text-disabled); }
+.error { max-width: 34%; overflow: hidden; color: var(--danger); text-overflow: ellipsis; white-space: nowrap; }
+.hit, .limit, .context, .accounts, .account { display: inline-flex; align-items: center; gap: 4px; }
+.limit[data-level='mid'], .context[data-level='mid'] { color: var(--attention); }
+:is(.limit, .context)[data-level='high'] { color: var(--attention); }
+:is(.limit, .context)[data-level='full'] { color: var(--danger); }
+.accounts { gap: 5px; }
+.account { max-width: 96px; color: var(--text-tertiary); }
+.account .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account[data-current='true'] { color: var(--text-primary); font-weight: 700; }
+.account i { width: 5px; height: 5px; background: var(--success); transform: rotate(45deg); }
+.account[data-level='mid'] i, .account[data-level='high'] i { background: var(--attention); }
+.account[data-level='full'] i { background: var(--danger); }
