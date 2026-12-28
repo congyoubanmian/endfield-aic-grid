@@ -1,4 +1,4 @@
-/* 协议推演链路 */
+/* 协议推演链路：虚线解析轨与实体加工工位区分 */
 :scope { position: relative; min-width: 0; }
 .step { display: flex; align-items: center; min-width: 0; color: var(--thread-muted); font-size: var(--ui-size); }
 .head {
@@ -21,8 +21,8 @@
   place-items: center;
   width: calc(24px * var(--ui-scale));
   height: calc(24px * var(--ui-scale));
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
+  border: 1px dashed var(--ef-cyan, #38d4e6);
+  border-radius: 50%;
   background: var(--bg-surface);
 }
 .step[data-rail='true'] .stop::before {
@@ -33,7 +33,7 @@
   left: calc(50% - 1px);
   width: 2px;
   height: calc(12px * var(--ui-scale));
-  background: var(--border-strong);
+  background: var(--ef-thought-rail, repeating-linear-gradient(to bottom, var(--ef-cyan, #38d4e6) 0 3px, transparent 3px 6px));
 }
 :scope:first-child .stop::before { display: none; }
 .name { flex: none; color: var(--thread-ink); font-weight: 700; }
@@ -44,6 +44,7 @@
   background: color-mix(in srgb, var(--bg-selected) 58%, var(--bg-surface));
   box-shadow: inset 2px 0 0 var(--ef-cyan, #38d4e6);
 }
+[data-status='running'] .stop { animation: var(--ef-quiet, ef-protocol-online 480ms var(--ef-ease)); }
 .body {
   margin: 3px 6px 8px calc(6px + 33px * var(--ui-scale));
   padding: 10px 14px;
@@ -51,4 +52,8 @@
   border-left: 2px solid var(--ef-cyan, #38d4e6);
   border-radius: var(--radius-sm, 3px);
   background: var(--bg-subtle);
+}
+@keyframes ef-protocol-online {
+  from { box-shadow: 0 0 0 5px color-mix(in srgb, var(--ef-cyan, #38d4e6) 24%, transparent); }
+  to { box-shadow: 0 0 0 0 transparent; }
 }

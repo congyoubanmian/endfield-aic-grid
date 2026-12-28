@@ -1,6 +1,6 @@
 # Endfield AIC Grid
 
-[简体中文](README.zh-CN.md) · [Download v2.2.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.2.0)
+[简体中文](README.zh-CN.md) · [Download v2.4.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.4.0)
 
 An unofficial Kettu theme inspired by the power network and landscapes of *Arknights: Endfield*. A task in progress sends a carrier along the composer rail. A pending permission stops the flow and lights the gate.
 
@@ -18,11 +18,27 @@ Open **Sector & Presets** and choose **Set · Wuling** to try the look above. Ch
 | Wuling | Xiranite cyan | Soft corners | Water and resonance rings |
 | Dijiang | Orbital blue | Precision corners | Orbital scan |
 
+## Materials and typography in v2.4
+
+- **Swiss grid typography**: section labels, technical tags and usage figures share a measured grid with tabular numerals.
+- **Industrial materials**: lightweight enamel cards and metallic control highlights add depth without new bitmap assets.
+- **Mechanical controls**: primary actions, switches, sliders, notifications and focus rings share consistent tactile feedback.
+- **Cross-client fallback**: desktop renders the full material layer; Android keeps native colors, radii, landscapes and composer trim.
+
+## Production dispatch in v2.3
+
+- **Production blueprint**: plan steps, protocol reasoning, tool stations and change manifests share one route language driven by actual states.
+- **Cache return flow**: input, cache reads, cache writes and output connect around the protocol core. Route strength follows real token shares; context compaction becomes blueprint archiving.
+- **Parallel agent grid**: each subagent connects to a continuous bus through its own branch, with running, waiting, done, failed and stopped states.
+- **Sector operations**: Valley IV uses power rails, Wuling uses circular water-network nodes and Dijiang uses intermittent telemetry tracks.
+
+State decorations do not report synthetic progress, actual power or token throughput. **Grid Motion** offers full power, low frequency and still modes; still mode retains complete static routes.
+
 ## Desktop and Android
 
-The desktop theme includes 15 component templates for reasoning effort, conversation steps, subagents, change summaries, usage, the overview, dialogs and notifications. The file tree has custom file and folder icons. Code syntax, density and motion are separate choices. Use **Grid Motion** to slow the conveyor or turn off theme animations.
+The desktop theme includes 15 component templates for reasoning effort, conversation steps, subagents, change summaries, usage, the overview, dialogs and notifications. The file tree has custom file and folder icons. Code syntax, density and motion are separate choices.
 
-Android uses the native Kettu controls with matching colors, landscapes and composer trim. Desktop CSS effects and custom HTML components are desktop only. The cover illustrations show a sample layout. Effort labels and power figures are decorative and do not measure energy consumption.
+Android uses the native Kettu controls with matching colors, landscapes and composer trim. Subagent and session states use the theme's semantic colors. Desktop CSS effects and custom HTML components are desktop only. The cover illustrations show a sample layout. Effort labels and power figures are decorative and do not measure energy consumption.
 
 ![Wuling in dark mode](assets/preview-dark.png)
 

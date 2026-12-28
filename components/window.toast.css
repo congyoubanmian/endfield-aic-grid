@@ -9,8 +9,8 @@
   border: 1px solid var(--border-strong);
   border-left: 3px solid var(--primary-from);
   border-radius: var(--radius-card, 6px);
-  background: var(--toast);
-  box-shadow: var(--elevation-toast);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--toast-foreground) 4%, var(--toast)), var(--toast));
+  box-shadow: var(--elevation-toast), inset 0 1px 0 color-mix(in srgb, var(--toast-foreground) 10%, transparent);
   color: var(--toast-foreground);
   clip-path: var(--ef-card-cut, none);
 }
@@ -25,7 +25,7 @@
   mask: url('assets/scene/unread-mask.svg') center / contain no-repeat;
 }
 .text { flex: 1; min-width: 0; }
-.title { font-size: calc(13px * var(--ui-scale)); font-weight: 700; line-height: calc(18px * var(--ui-scale)); overflow-wrap: anywhere; }
+.title { font-size: calc(13px * var(--ui-scale)); font-weight: 700; font-feature-settings: 'tnum' 1, 'zero' 1; letter-spacing: 0.025em; line-height: calc(18px * var(--ui-scale)); overflow-wrap: anywhere; }
 .more { margin-top: 2px; color: var(--toast-muted); font-size: var(--text-caption); line-height: 1.45; overflow-wrap: anywhere; }
 .do {
   flex: none;
@@ -33,7 +33,8 @@
   padding: 0 12px;
   border: 0;
   border-radius: var(--radius-xs);
-  background: var(--primary-from);
+  background: linear-gradient(to bottom, var(--primary-to), var(--primary-from));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--primary-highlight) 72%, transparent);
   color: var(--primary-foreground);
   font: inherit;
   font-size: var(--text-small);

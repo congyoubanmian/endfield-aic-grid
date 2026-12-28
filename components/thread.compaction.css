@@ -1,4 +1,4 @@
-/* 仓储巴士归档 / 电网切负荷分界线 */
+/* 蓝图归档：轨道收拢、封装完成与失败断路 */
 .line { display: flex; align-items: center; gap: 10px; color: var(--thread-muted); font-size: var(--text-small); }
 .line i {
   flex: 1;

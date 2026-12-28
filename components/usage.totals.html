@@ -26,6 +26,12 @@
           <span data-kind="{part.id}" title="{part.label} · {part.value}"><i></i>{part.label}</span>
         </k-each>
       </div>
+      <div class="flow" aria-hidden="true">
+        <span class="core"></span>
+        <k-each of="kinds" as="part">
+          <i class="route" k-if="part.percent > 0" data-kind="{part.id}" style="--share: {part.percent}"></i>
+        </k-each>
+      </div>
       <div class="mix">
         <k-each of="kinds" as="part">
           <i k-if="part.percent > 0" data-kind="{part.id}" style="flex-grow: {part.percent}"></i>

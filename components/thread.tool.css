@@ -1,6 +1,14 @@
-/* AIC 自动化产线工具步骤轨：纵向高压输电母线串联每个中继节点 */
-:scope { position: relative; min-width: 0; }
+/* AIC 自动化产线工具步骤轨：纵向母线串联加工工位 */
+:scope {
+  position: relative;
+  min-width: 0;
+  --station: var(--border-strong);
+}
 .step { display: flex; align-items: center; min-width: 0; color: var(--thread-muted); font-size: var(--ui-size); }
+.step[data-status='running'] { --station: var(--primary-from); }
+.step[data-status='success'] { --station: var(--success); }
+.step[data-status='error'] { --station: var(--danger); }
+.step[data-status='cancelled'] { --station: var(--thread-faint); }
 .head {
   position: relative;
   display: flex;
@@ -22,9 +30,21 @@
   place-items: center;
   width: calc(24px * var(--ui-scale));
   height: calc(24px * var(--ui-scale));
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--station);
+  border-radius: var(--ef-station-radius, var(--radius-sm));
+  background: var(--ef-control, var(--bg-surface));
+  box-shadow: var(--ef-control-inset, none);
+}
+.stop::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  bottom: 3px;
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--station);
   background: var(--bg-surface);
+  transform: var(--ef-port-transform, rotate(45deg));
 }
 .step[data-rail='true'] .stop::before {
   content: '';
@@ -34,14 +54,15 @@
   left: calc(50% - 1px);
   width: 2px;
   height: calc(12px * var(--ui-scale));
-  background: var(--border-strong);
+  background: var(--ef-tool-rail, var(--border-strong));
 }
 :scope:first-child .stop::before { display: none; }
+.step[data-kind='search'] .stop { border-style: dashed; }
 .stop img { width: 100%; height: 100%; }
 .name { flex: none; max-width: 60%; overflow: hidden; color: var(--thread-ink); font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
 .summary { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .time, .said { flex: none; font-size: var(--text-small); font-variant-numeric: tabular-nums; }
-.time { margin-left: auto; color: var(--thread-muted); }
+.time { margin-left: auto; padding: 1px 5px; border: 1px solid var(--border-subtle); color: var(--thread-muted); }
 .said + .time { margin-left: 0; }
 .said { margin-left: auto; padding: 1px 7px; border-radius: var(--radius-xs); background: var(--bg-subtle); font-weight: 700; }
 .chevron { flex: none; color: var(--thread-faint); }
@@ -50,9 +71,14 @@
   box-shadow: inset 2px 0 0 var(--primary-from);
   color: var(--text-primary);
 }
-[data-status='running'] .stop { border-color: var(--primary-from); }
+[data-status='running'] .stop::after {
+  background: var(--station);
+  animation: var(--ef-quiet, ef-station-online 420ms var(--ef-ease));
+}
+[data-status='success'] .stop::after { background: var(--success); }
 [data-status='error'] .said { background: var(--danger-tint); color: var(--danger); }
-[data-status='error'] .stop { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+[data-status='error'] .stop { box-shadow: 0 0 0 1px var(--danger); }
+[data-status='error'] .stop::after { width: 7px; height: 2px; border: 0; background: var(--danger); transform: none; }
 [data-status='cancelled'] .stop { opacity: 0.6; }
 .pictures { flex: none; margin-left: 4px; }
 .body {
@@ -61,4 +87,8 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm, 3px);
   background: var(--bg-code-block);
+}
+@keyframes ef-station-online {
+  from { opacity: 0.2; transform: var(--ef-port-transform, rotate(45deg)) scale(0.4); }
+  to { opacity: 1; transform: var(--ef-port-transform, rotate(45deg)) scale(1); }
 }

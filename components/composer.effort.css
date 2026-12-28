@@ -18,7 +18,7 @@
   background:
     linear-gradient(90deg, color-mix(in srgb, var(--border-subtle) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
     linear-gradient(color-mix(in srgb, var(--border-subtle) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
-    var(--bg-subtle);
+    var(--ef-panel, var(--bg-subtle));
 }
 
 .grid:where([data-tier='0']) {
@@ -149,14 +149,16 @@
   padding: 2px;
   border: 1px solid var(--border-default);
   border-radius: var(--radius-sm, 3px);
-  background: var(--tab-track-bg);
+  background: var(--ef-control, var(--tab-track-bg));
+  box-shadow: var(--ef-control-inset, none);
 }
 .thumb {
   position: absolute;
   inset: 2px auto 2px 2px;
   width: calc((100% - 4px) / var(--count));
   border-radius: var(--radius-xs);
-  background: var(--primary-from);
+  background: linear-gradient(to bottom, var(--primary-to), var(--primary-from));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--primary-highlight) 72%, transparent);
   transform: translateX(calc(var(--index) * 100%));
   transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }

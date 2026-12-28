@@ -2,9 +2,9 @@
   "kettuTheme": 2,
   "name": "Endfield AIC Grid",
   "author": "Endfield AIC Community",
-  "version": "2.2.0",
+  "version": "2.4.0",
   "license": "MIT",
-  "description": "Unofficial Endfield theme with three sector presets.",
+  "description": "Endfield sector presets, industrial materials and agent grid states.",
   "preview": "assets/preview.png",
   "previews": {
     "light": "assets/preview.png",
@@ -1940,7 +1940,7 @@
   "locales": {
     "zh-CN": {
       "name": "终末地工业 · Endfield AIC Grid",
-      "description": "终末地非官方主题，三套区域预设联动桌面与安卓。"
+      "description": "终末地非官方主题，含区域预设、工业材质与多智能体状态。"
     }
   }
 }

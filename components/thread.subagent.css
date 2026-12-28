@@ -1,26 +1,65 @@
-/* 外派勘探节点 / 子智能体调度行 */
-:scope { min-width: 0; }
+/* 外派勘探节点：子智能体通过独立支路接入连续母线 */
+:scope { position: relative; display: block; min-width: 0; }
+:scope::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  left: 0;
+  width: 2px;
+  background: var(--ef-agent-bus, var(--border-strong));
+  opacity: 0.65;
+}
+:scope:first-child::before { top: 50%; }
+:scope:last-child::before { bottom: 50%; }
+:scope:only-child::before { display: none; }
 .row {
+  --branch: var(--border-strong);
+  box-sizing: border-box;
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
-  width: 100%;
+  width: calc(100% - 8px);
   min-height: calc(42px * var(--ui-scale));
+  margin-left: 8px;
   padding: 5px 12px;
   border: 1px solid var(--subagent-border, var(--border-default));
-  border-left: 3px solid var(--border-strong);
+  border-left: 3px solid var(--branch);
   border-radius: var(--radius-card, 6px);
-  background: var(--subagent-bg, var(--bg-surface));
+  background: var(--subagent-bg, var(--ef-panel, var(--bg-surface)));
+  box-shadow: var(--ef-control-inset, none);
   color: var(--text-primary);
   font: inherit;
   text-align: left;
   transition: border-color 0.16s, background-color 0.16s;
 }
-.row:hover { border-color: var(--border-strong); background: var(--bg-hover); }
-.row[data-state='running'] { border-left-color: var(--primary-from); }
-.row[data-state='done'] { border-left-color: var(--subagent-done, var(--success)); }
-.row[data-state='failed'] { border-left-color: var(--subagent-failed, var(--danger)); background: var(--subagent-failed-bg); }
-.row[data-state='waiting'] { border-left-color: var(--attention); }
+.row::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 1px);
+  left: -9px;
+  width: 7px;
+  height: 2px;
+  background: var(--branch);
+}
+.row:hover { border-color: var(--branch); background: var(--bg-hover); }
+.row[data-state='running'] { --branch: var(--primary-from); }
+.row[data-state='done'] { --branch: var(--subagent-done, var(--success)); background: var(--subagent-done-bg); }
+.row[data-state='failed'] { --branch: var(--subagent-failed, var(--danger)); background: var(--subagent-failed-bg); }
+.row[data-state='waiting'] { --branch: var(--attention); }
+.row[data-state='stopped'] { --branch: var(--subagent-stopped, var(--text-tertiary)); background: var(--subagent-stopped-bg); }
+.row[data-state='waiting']::before { background: repeating-linear-gradient(90deg, var(--branch) 0 2px, transparent 2px 4px); }
+.row[data-state='failed']::after {
+  content: '';
+  position: absolute;
+  right: 9px;
+  bottom: 0;
+  left: 9px;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--danger) 0 42%, transparent 42% 58%, var(--danger) 58% 100%);
+}
 .who { display: grid; flex: none; place-items: center; }
 .words { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; }
 .words b { overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
