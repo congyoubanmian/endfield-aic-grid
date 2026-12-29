@@ -1,6 +1,6 @@
 # 终末地工业 · Endfield AIC Grid
 
-[English](README.md) · [下载 v4.1.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v4.1.0) · [SCADA 插件](https://github.com/congyoubanmian/endfield-aic-scada) · [干员头像包](https://github.com/congyoubanmian/endfield-aic-avatars) · [遥测卡片](https://github.com/congyoubanmian/endfield-aic-telemetry)
+[English](README.md) · [下载 v4.1.1](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v4.1.1) · [SCADA 插件](https://github.com/congyoubanmian/endfield-aic-scada) · [干员头像包](https://github.com/congyoubanmian/endfield-aic-avatars) · [遥测卡片](https://github.com/congyoubanmian/endfield-aic-telemetry)
 
 这是一款受《明日方舟：终末地》启发的非官方 Kettu 主题。桌面端执行任务时，输入框上方会出现输电载具、水滴或轨道信号。等待授权时，传送带停下，闸门亮起。
 
@@ -25,10 +25,15 @@
 
 | 扩展 | 类型 | 核心亮点 |
 | --- | --- | --- |
-| **[Endfield AIC Grid](https://github.com/congyoubanmian/endfield-aic-grid)** | 主题（`v4.0.0`） | 70/70 全槽位原生组件、8 套微动实景全景、48kHz 立体声效（本仓库） |
-| **[Endfield AIC Grid SCADA](https://github.com/congyoubanmian/endfield-aic-scada)** | 插件（`v1.0.0`） | 实时 `kW` 电网调度中枢、待批闸门告警、订阅额度与 24h Token 通量 |
-| **[Endfield AIC Operators & Facilities](https://github.com/congyoubanmian/endfield-aic-avatars)** | 头像包（`v1.0.0`） | 16 款塔卫二干员、等轴测硬件与战区 Bot 头像 × 5 态实时切换 |
-| **[Endfield AIC Grid Telemetry](https://github.com/congyoubanmian/endfield-aic-telemetry)** | 回复卡片（`v1.0.0`） | 对话内可交互 AIC 晶格电表遥测面板，支持战区配色、状态筛选与节点下钻 |
+| **[Endfield AIC Grid](https://github.com/congyoubanmian/endfield-aic-grid)** | 主题（`v4.1.1`） | 70/70 全槽位原生组件、8 套 20fps 微动实景全景 + 对话区沉浸透景、48kHz 立体声效（本仓库） |
+| **[Endfield AIC Grid SCADA](https://github.com/congyoubanmian/endfield-aic-scada)** | 插件（`v1.1.0`） | 实时 `kW` 电网调度中枢、可配功率与预算阈值、24h Token 潮汐与滞留巡检 |
+| **[Endfield AIC Operators & Facilities](https://github.com/congyoubanmian/endfield-aic-avatars)** | 头像包（`v2.0.0`） | 20 款塔卫二 Bot 头像 × 60fps 原生 Rig 动态骨骼 × 5 态实时切换 |
+| **[Endfield AIC Grid Telemetry](https://github.com/congyoubanmian/endfield-aic-telemetry)** | 回复卡片（`v1.1.0`） | 对话内可交互 AIC 晶格电表遥测面板，支持容量护栏、排序筛选与节点下钻 |
+
+## v4.1.1 全屏实景修复 & 对话区沉浸透景版
+
+- **彻底修复桌面端全景原画被裁切的问题**：将 1600×900 20fps 微动全景从 `.ui-as-app::before`（与 Kettu 内置 `width: var(--side-col); height: var(--title-row)` 拖拽条宽高冲突）迁移至原生全屏背景层 `.kettu-theme-bg[data-theme-bg-region="window"]::before`，新建会话首页完整呈现全屏动态实景，且不干扰窗口拖拽。
+- **新增对话区底部沉浸透景**：在聊天对话区底部轻透一层 18%（暗色 22%）同区域微动实景并做顶部渐变羽化，保证阅读清晰度；切到「无底纹（纯净）」或系统「降低透明度」时自动关闭。
 
 ## v4.1.0 20fps 流体实景 & 14 套新组件深度精修版
 

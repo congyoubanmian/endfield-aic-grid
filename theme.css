@@ -1,5 +1,5 @@
-/* 终末地工业 · Endfield AIC Grid v4.0.0
- * 明日方舟：终末地协议核心活态满贯版（70/70 全槽位 100% 覆盖 + 8 套微动实景原画 + 侧栏/空状态 3A 原画 + 48kHz 立体声效 + GPU 零卡顿）
+/* 终末地工业 · Endfield AIC Grid v4.1.1
+ * 明日方舟：终末地协议核心活态满贯版（70/70 全槽位 100% 覆盖 + 8 套 20fps 微动实景原画 + 对话区沉浸透景 + 侧栏/空状态 3A 原画 + 48kHz 立体声效 + GPU 零卡顿）
  * 字体 Chakra Petch (SIL OFL 1.1) 已在 theme.json 注册，中文字体自动回退系统黑体。
  */
 
@@ -104,63 +104,87 @@
 }
 :root { --ef-cache: #7055a6; }
 :root[data-theme='dark'] { --ef-cache: #bdabff; }
-/* ===== 2. 塔卫二四大区域电影级全景原画（桌面 1080p 羽化 WebP 接管 + 隐藏手机位图） ===== */
-:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/valley-']) ~ * .ui-as-app {
+/* ===== 2. 塔卫二四大区域电影级全景原画（桌面 1080p 20fps 微动 WebP 全屏接管 + 对话区沉浸透景 + 隐藏手机位图） ===== */
+:root:root [data-kettu-region='app']:has(> .kettu-theme-bg[data-theme-bg-region='window'] > img[src*='scene/valley-']) {
   --ef-land: url('assets/scene/valley-light.webp');
   --ef-side: url('assets/scene/valley-side-light.webp');
   --ef-sky: linear-gradient(to bottom, #f3f3ee 0%, #eaeae2 68%, #dfe1d8 100%);
 }
-:root:root[data-theme='dark'] .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/valley-']) ~ * .ui-as-app {
+:root:root[data-theme='dark'] [data-kettu-region='app']:has(> .kettu-theme-bg[data-theme-bg-region='window'] > img[src*='scene/valley-']) {
   --ef-land: url('assets/scene/valley-dark.webp');
   --ef-side: url('assets/scene/valley-side-dark.webp');
   --ef-sky: linear-gradient(to bottom, #121417 0%, #151920 68%, #101318 100%);
 }
-:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/wuling-']) ~ * .ui-as-app {
+:root:root [data-kettu-region='app']:has(> .kettu-theme-bg[data-theme-bg-region='window'] > img[src*='scene/wuling-']) {
   --ef-land: url('assets/scene/wuling-light.webp');
   --ef-side: url('assets/scene/wuling-side-light.webp');
   --ef-sky: linear-gradient(to bottom, #eef3f2 0%, #e1ecea 68%, #d2e3e1 100%);
 }
-:root:root[data-theme='dark'] .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/wuling-']) ~ * .ui-as-app {
+:root:root[data-theme='dark'] [data-kettu-region='app']:has(> .kettu-theme-bg[data-theme-bg-region='window'] > img[src*='scene/wuling-']) {
   --ef-land: url('assets/scene/wuling-dark.webp');
   --ef-side: url('assets/scene/wuling-side-dark.webp');
   --ef-sky: linear-gradient(to bottom, #10171a 0%, #122026 68%, #0e181c 100%);
 }
-:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/dijiang-']) ~ * .ui-as-app {
+:root:root [data-kettu-region='app']:has(> .kettu-theme-bg[data-theme-bg-region='window'] > img[src*='scene/dijiang-']) {
   --ef-land: url('assets/scene/dijiang-light.webp');
   --ef-side: url('assets/scene/dijiang-side-light.webp');
   --ef-sky: linear-gradient(to bottom, #f0f1f3 0%, #e5e7eb 70%, #d8dce2 100%);
 }
-:root:root[data-theme='dark'] .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/dijiang-']) ~ * .ui-as-app {
+:root:root[data-theme='dark'] [data-kettu-region='app']:has(> .kettu-theme-bg[data-theme-bg-region='window'] > img[src*='scene/dijiang-']) {
   --ef-land: url('assets/scene/dijiang-dark.webp');
   --ef-side: url('assets/scene/dijiang-side-dark.webp');
   --ef-sky: linear-gradient(to bottom, #101216 0%, #161a22 70%, #11151d 100%);
 }
-
-:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/industrial-']) ~ * .ui-as-app {
+:root:root [data-kettu-region='app']:has(> .kettu-theme-bg[data-theme-bg-region='window'] > img[src*='scene/industrial-']) {
   --ef-land: url('assets/scene/industrial-light.webp');
   --ef-side: url('assets/scene/wuling-side-light.webp');
   --ef-sky: linear-gradient(to bottom, #eff5ef 0%, #e2eee7 68%, #d1e4dc 100%);
 }
-:root:root[data-theme='dark'] .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/industrial-']) ~ * .ui-as-app {
+:root:root[data-theme='dark'] [data-kettu-region='app']:has(> .kettu-theme-bg[data-theme-bg-region='window'] > img[src*='scene/industrial-']) {
   --ef-land: url('assets/scene/industrial-dark.webp');
   --ef-side: url('assets/scene/wuling-side-dark.webp');
   --ef-sky: linear-gradient(to bottom, #101816 0%, #12231f 68%, #0e1c19 100%);
 }
 
-:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='assets/scene/']) ~ * .ui-as-app::before {
+/* 全窗口 1080p 微动全景：挂在原生 .kettu-theme-bg[window]::before，避免与 .kettu-frame.ui-as-app::before 拖拽条宽高冲突 */
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='assets/scene/'])::before {
   content: '';
   position: absolute;
-  z-index: -1;
   inset: 0;
+  width: 100%;
+  height: 100%;
   contain: strict;
   background:
     var(--ef-land) no-repeat right bottom / max(100%, 1180px) auto,
     var(--ef-sky);
-  opacity: 0.88;
+  opacity: 0.92;
   pointer-events: none;
 }
 
-:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='assets/scene/']) ~ * .ui-as-app [data-kettu-region='sidebar'] {
+/* 对话区沉浸透景：底部轻透一层 18%（暗色 22%）同区域微动全景，顶部阅读区完全羽化通透；纯净模式与降低透明度下自动隐藏 */
+:root:root [data-kettu-region='app']:has(> .kettu-theme-bg[data-theme-bg-region='window'] > img[src*='assets/scene/']) [data-kettu-region='thread'] > .kettu-theme-bg[data-theme-bg-region='thread']:not(:has(> .kettu-theme-bg__media[style*='opacity: 0']), :has(> .kettu-theme-bg__media[style*='opacity:0']))::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  contain: strict;
+  background: var(--ef-land) no-repeat right bottom / max(100%, 1180px) auto;
+  opacity: 0.18;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, rgba(0, 0, 0, 0.55) 54%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, rgba(0, 0, 0, 0.55) 54%, #000 100%);
+  pointer-events: none;
+}
+:root:root[data-theme='dark'] [data-kettu-region='app']:has(> .kettu-theme-bg[data-theme-bg-region='window'] > img[src*='assets/scene/']) [data-kettu-region='thread'] > .kettu-theme-bg[data-theme-bg-region='thread']:not(:has(> .kettu-theme-bg__media[style*='opacity: 0']), :has(> .kettu-theme-bg__media[style*='opacity:0']))::after {
+  opacity: 0.22;
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root:root [data-kettu-region='thread'] > .kettu-theme-bg[data-theme-bg-region='thread']::after {
+    display: none;
+  }
+}
+
+:root:root [data-kettu-region='app']:has(> .kettu-theme-bg[data-theme-bg-region='window'] > img[src*='assets/scene/']) [data-kettu-region='sidebar'] {
   background:
     linear-gradient(
       to bottom,

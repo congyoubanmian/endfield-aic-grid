@@ -1,6 +1,6 @@
 # Endfield AIC Grid
 
-[简体中文](README.zh-CN.md) · [Download v4.1.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v4.1.0) · [SCADA Plugin](https://github.com/congyoubanmian/endfield-aic-scada) · [Avatar Pack](https://github.com/congyoubanmian/endfield-aic-avatars) · [Telemetry Card](https://github.com/congyoubanmian/endfield-aic-telemetry)
+[简体中文](README.zh-CN.md) · [Download v4.1.1](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v4.1.1) · [SCADA Plugin](https://github.com/congyoubanmian/endfield-aic-scada) · [Avatar Pack](https://github.com/congyoubanmian/endfield-aic-avatars) · [Telemetry Card](https://github.com/congyoubanmian/endfield-aic-telemetry)
 
 An unofficial Kettu theme inspired by the power network and landscapes of *Arknights: Endfield*. A task in progress sends a carrier along the composer rail. A pending permission stops the flow and lights the gate.
 
@@ -25,10 +25,15 @@ Pair this theme with the companion plugin and Bot avatar pack for the complete T
 
 | Extension | Kind | Highlights |
 | --- | --- | --- |
-| **[Endfield AIC Grid](https://github.com/congyoubanmian/endfield-aic-grid)** | Theme (`v4.0.0`) | 70/70 native component slots, 8 animated Talos-II panoramas, 48kHz stereo audio *(this repo)* |
-| **[Endfield AIC Grid SCADA](https://github.com/congyoubanmian/endfield-aic-scada)** | Plugin (`v1.0.0`) | Live `kW` power-grid SCADA console, approval gate monitor, subscription quotas & 24h token flux |
-| **[Endfield AIC Operators & Facilities](https://github.com/congyoubanmian/endfield-aic-avatars)** | Avatar Pack (`v1.0.0`) | 16 Talos-II Bot avatars (isometric hardware, operator crests & sectors) × 5 live states |
-| **[Endfield AIC Grid Telemetry](https://github.com/congyoubanmian/endfield-aic-telemetry)** | Reply Card (`v1.0.0`) | Interactive Talos-II segmented power-grid telemetry reply card with filters & drill-down |
+| **[Endfield AIC Grid](https://github.com/congyoubanmian/endfield-aic-grid)** | Theme (`v4.1.1`) | 70/70 native component slots, 8 20fps animated Talos-II panoramas + immersive thread horizon, 48kHz stereo audio *(this repo)* |
+| **[Endfield AIC Grid SCADA](https://github.com/congyoubanmian/endfield-aic-scada)** | Plugin (`v1.1.0`) | Live `kW` power-grid SCADA console, configurable limits, 24h token tide, stale-turn & budget alerts |
+| **[Endfield AIC Operators & Facilities](https://github.com/congyoubanmian/endfield-aic-avatars)** | Avatar Pack (`v2.0.0`) | 20 Talos-II Bot avatars with 60fps native Rigs × 5 live states |
+| **[Endfield AIC Grid Telemetry](https://github.com/congyoubanmian/endfield-aic-telemetry)** | Reply Card (`v1.1.0`) | Interactive Talos-II segmented power-grid telemetry reply card with capacity guardrail, sorting & drill-down |
+
+## Immersive Panorama Fix v4.1.1
+
+- **Fixes desktop full-window panorama clipping**: Moves the 1600×900 20fps animated Talos-II panorama from `.ui-as-app::before` (which collided with Kettu's fixed `width: var(--side-col); height: var(--title-row)` window drag strip) to Kettu's native full-window background container `.kettu-theme-bg[data-theme-bg-region="window"]::before`, restoring full-bleed animated scenery on New Chat / Home without interfering with window dragging.
+- **Immersive active-thread horizon**: Gently reveals an 18% light / 22% dark masked glimpse of the active sector's animated panorama at the lower edge of active chat threads while keeping the reading area crisp and automatically disabling in **Plain** blueprint mode or `prefers-reduced-transparency`.
 
 ## Fluid Panorama & Component Polish v4.1.0
 
