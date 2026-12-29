@@ -1,4 +1,4 @@
-/* 终末地工业 · Endfield AIC Grid v2.8.2
+/* 终末地工业 · Endfield AIC Grid v2.8.3
  * 明日方舟：终末地风格集成工业满配主题（桌面深度增强层；手机端完全由 theme.json 独立驱动）
  * 字体 Chakra Petch (SIL OFL 1.1) 已在 theme.json 注册，中文字体自动回退系统黑体。
  */
@@ -225,10 +225,11 @@
     linear-gradient(var(--border-strong), var(--border-strong)) right bottom / 2px 10px no-repeat;
 }
 
-:root:root .kettu-start .ui-as-start__title:has(.ef-hero) {
+:root:root .kettu-start :is(.ui-as-start__title, [data-kc='thread.empty']):has(.ef-hero) {
   align-self: stretch;
   width: 100%;
-  max-width: 100%;
+  max-width: 672px;
+  margin: 0 auto;
   padding: 0;
   background: none;
   text-align: left;

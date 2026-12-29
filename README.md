@@ -1,6 +1,6 @@
 # Endfield AIC Grid
 
-[简体中文](README.zh-CN.md) · [Download v2.8.2](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.8.2)
+[简体中文](README.zh-CN.md) · [Download v2.8.3](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.8.3)
 
 An unofficial Kettu theme inspired by the power network and landscapes of *Arknights: Endfield*. A task in progress sends a carrier along the composer rail. A pending permission stops the flow and lights the gate.
 
@@ -18,6 +18,11 @@ Open **Sector & Presets** and choose **Set · Wuling** to try the look above. Ch
 | Wuling | Xiranite cyan | Soft corners | Water and resonance rings |
 | Wuling Industrial III | Purification teal | Soft corners | Multi-port conduits |
 | Dijiang | Orbital blue | Precision corners | Orbital scan |
+
+## New session hero alignment fix in v2.8.3
+
+- Fixes `thread.empty` (`AIC / GRID` wordmark and greeting) collapsing to `0px` centered width under `container-type: inline-size` inside `.ui-as-start` by giving `:scope` explicit `align-self: stretch; width: 100%; max-width: 672px; margin: 0 auto;`, aligning flush with the composer and keeping greetings on a normal horizontal line.
+- Scales the `AIC / GRID` wordmark with container inline width (`clamp(42px, 14cqi, 104px)`) so narrow split panes stay cleanly proportioned, and extends the `theme.css` selector to match `[data-kc='thread.empty']`.
 
 ## Layout, dialog & component contract fixes in v2.8.2
 

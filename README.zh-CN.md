@@ -1,6 +1,6 @@
 # 终末地工业 · Endfield AIC Grid
 
-[English](README.md) · [下载 v2.8.2](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.8.2)
+[English](README.md) · [下载 v2.8.3](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.8.3)
 
 这是一款受《明日方舟：终末地》启发的非官方 Kettu 主题。桌面端执行任务时，输入框上方会出现输电载具、水滴或轨道信号。等待授权时，传送带停下，闸门亮起。
 
@@ -18,6 +18,11 @@
 | 武陵城 | 武陵息壤青 | 武陵柔和 | 息壤水流与稳定环 |
 | 武陵工业三期 | 提纯息壤青 | 武陵柔和 | 多口暗管与提纯阵列 |
 | 帝江号 | 帝江轨道蓝 | 帝江精密 | 轨道扫描 |
+
+## v2.8.3 新会话页标题宽度与字标对齐修复
+
+- 修复自定义 `thread.empty` 节点缺少 `.ui-as-start__title` 且 `:scope` 启用 `container-type: inline-size` 导致宽度坍缩为 `0px`（`AIC / GRID` 右偏、问候语单字竖排）的问题，补齐 `align-self: stretch; width: 100%; max-width: 672px; margin: 0 auto;` 与下方输入框左对齐。
+- 将 `AIC / GRID` 字标字号改为基于容器宽度的 `clamp(42px, 14cqi, 104px)` 以适配分屏窄栏，并同步扩展 `theme.css` 匹配 `[data-kc='thread.empty']`。
 
 ## v2.8.2 弹窗定位、拓扑节点与组件契约巡检修复
 
