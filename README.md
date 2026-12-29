@@ -1,6 +1,6 @@
 # Endfield AIC Grid
 
-[简体中文](README.zh-CN.md) · [Download v4.0.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v4.0.0) · [Companion SCADA Plugin](https://github.com/congyoubanmian/endfield-aic-scada) · [Bot Avatar Pack](https://github.com/congyoubanmian/endfield-aic-avatars)
+[简体中文](README.zh-CN.md) · [Download v4.0.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v4.0.0) · [SCADA Plugin](https://github.com/congyoubanmian/endfield-aic-scada) · [Avatar Pack](https://github.com/congyoubanmian/endfield-aic-avatars) · [Telemetry Card](https://github.com/congyoubanmian/endfield-aic-telemetry)
 
 An unofficial Kettu theme inspired by the power network and landscapes of *Arknights: Endfield*. A task in progress sends a carrier along the composer rail. A pending permission stops the flow and lights the gate.
 
@@ -28,6 +28,7 @@ Pair this theme with the companion plugin and Bot avatar pack for the complete T
 | **[Endfield AIC Grid](https://github.com/congyoubanmian/endfield-aic-grid)** | Theme (`v4.0.0`) | 70/70 native component slots, 8 animated Talos-II panoramas, 48kHz stereo audio *(this repo)* |
 | **[Endfield AIC Grid SCADA](https://github.com/congyoubanmian/endfield-aic-scada)** | Plugin (`v1.0.0`) | Live `kW` power-grid SCADA console, approval gate monitor, subscription quotas & 24h token flux |
 | **[Endfield AIC Operators & Facilities](https://github.com/congyoubanmian/endfield-aic-avatars)** | Avatar Pack (`v1.0.0`) | 16 Talos-II Bot avatars (isometric hardware, operator crests & sectors) × 5 live states |
+| **[Endfield AIC Grid Telemetry](https://github.com/congyoubanmian/endfield-aic-telemetry)** | Reply Card (`v1.0.0`) | Interactive Talos-II segmented power-grid telemetry reply card with filters & drill-down |
 
 ## Live Talos-II & 70/70 Full Coverage Edition v4.0.0
 
