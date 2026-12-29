@@ -1,6 +1,6 @@
 # 终末地工业 · Endfield AIC Grid
 
-[English](README.md) · [下载 v2.8.3](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.8.3)
+[English](README.md) · [下载 v3.0.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v3.0.0)
 
 这是一款受《明日方舟：终末地》启发的非官方 Kettu 主题。桌面端执行任务时，输入框上方会出现输电载具、水滴或轨道信号。等待授权时，传送带停下，闸门亮起。
 
@@ -18,6 +18,16 @@
 | 武陵城 | 武陵息壤青 | 武陵柔和 | 息壤水流与稳定环 |
 | 武陵工业三期 | 提纯息壤青 | 武陵柔和 | 多口暗管与提纯阵列 |
 | 帝江号 | 帝江轨道蓝 | 帝江精密 | 轨道扫描 |
+
+## v3.0.0 协议核心电影级旗舰版（56 套原生组件 + 8 张概念全景原画 + 48kHz 立体声效 + GPU 零卡顿）
+
+- **8 张电影级塔卫二概念全景原画（桌面 1080p 羽化 WebP + 手机高清 PNG）**：为**四号谷地、武陵城、武陵工业三期、帝江号**量身定制日夜双版超精绘全景底景，顶部采用平滑 S 曲线透明羽化自然融入底色，正文区 100% 清晰无遮挡，底部地平线与新会话页直接拉满 3A 游戏终端质感。
+- **48kHz 立体声物理合成音效 & 30fps 超采样全息动态 WebP 徽章**：5 套跨端通知音效升级为带立体声混响与机械继电器触感的高解析 WAV；5 套运行徽章（供电桩、暗管、息壤波环、源石核心、警示三角）升级为 128→64px 超采样发光动态 WebP，浏览器原生硬件解码，零额外文件占用。
+- **一次补齐 32 套桌面原生组件（累计覆盖 56 / 70 官方槽位）**：
+  - **全局原子仪表**：`ui.ring`（12 分度校准协议能量环）、`ui.bar`（AIC 晶格分段电表条）、`ui.spinner`（双层源石菱形共振核心）、`ui.switch`（I/O 刻度机械拨片断路器）、`ui.checkbox`（切角协议自锁键）、`ui.badge`（菱形状态点等宽铭牌）、`ui.segmented`（凹槽机械分段器）。
+  - **输入终端与对话完全闭环**：`composer.queue`（仓储巴士编号货柜车厢）、`composer.model`（协议核心调度钮）、`composer.notice`（工业边条遥测横幅）、`thread.footer`（干员执行回执条）、`thread.latest`（塔卫二坐标归位切角信标）。
+  - **帝江号指挥台、设置中心、右键菜单、产物、定时任务、市场与系统托盘**：`bots.profile`、`bots.task`、`board.card`、`tray.widget`、`sidebar.host`、`sidebar.project`、`menu.frame`、`menu.item`、`popover.frame`、`tooltip.frame`、`artifacts.card`、`artifacts.bar`、`market.card`、`routines.card`、`plugins.item`、`settings.header`、`settings.group`、`settings.nav`、`panel.tab`、`search.result`。
+- **全链路 GPU 合成零卡顿重构 + 全球本地化**：全部动画迁移至纯 GPU `transform` + `opacity`（0 个主线程布局/重绘关键帧），背景图层 `contain: strict` 隔离，移除通用 `*` 滚动条选择器；同步新增日文（`ja`）与繁体中文（`zh-TW`）本地化。
 
 ## v2.8.3 新会话页标题宽度与字标对齐修复
 

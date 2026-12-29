@@ -1,0 +1,91 @@
+/* 帝江号干员档案铭牌：取景角标头像框 + 菱形在线遥测状态徽标 (v3.0.0) */
+:scope {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 24px 18px;
+  border-bottom: 1px dashed var(--border-subtle);
+  color: var(--text-tertiary);
+  font-size: var(--ui-size);
+  text-align: center;
+}
+.avatar-frame {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  padding: 5px;
+  background:
+    linear-gradient(var(--primary-from), var(--primary-from)) left top / 8px 2px no-repeat,
+    linear-gradient(var(--primary-from), var(--primary-from)) left top / 2px 8px no-repeat,
+    linear-gradient(var(--primary-from), var(--primary-from)) right top / 8px 2px no-repeat,
+    linear-gradient(var(--primary-from), var(--primary-from)) right top / 2px 8px no-repeat,
+    linear-gradient(var(--border-strong), var(--border-strong)) left bottom / 8px 2px no-repeat,
+    linear-gradient(var(--border-strong), var(--border-strong)) left bottom / 2px 8px no-repeat,
+    linear-gradient(var(--border-strong), var(--border-strong)) right bottom / 8px 2px no-repeat,
+    linear-gradient(var(--border-strong), var(--border-strong)) right bottom / 2px 8px no-repeat;
+}
+h2 {
+  max-width: 100%;
+  margin: 10px 0 0;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-family: var(--font-heading, var(--font-ui));
+  font-size: calc(18px * var(--ui-scale));
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: calc(24px * var(--ui-scale));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin-top: 6px;
+  padding: 2px 9px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xs, 2px);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-code);
+  font-size: calc(11px * var(--ui-scale));
+  font-weight: 600;
+  white-space: nowrap;
+}
+.status i {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: var(--border-strong);
+  transform: rotate(45deg);
+}
+.status i[data-state='idle'] {
+  background: var(--success);
+}
+.status i[data-state='working'],
+.status i[data-state='replying'],
+.status i[data-state='waiting'] {
+  background: var(--attention);
+}
+.host {
+  overflow: hidden;
+  color: var(--text-tertiary);
+  text-overflow: ellipsis;
+}
+.host::before {
+  content: '/';
+  margin-right: 6px;
+  color: var(--border-strong);
+}
+p {
+  display: -webkit-box;
+  max-width: 300px;
+  margin: 8px 0 0;
+  overflow: hidden;
+  color: var(--text-secondary);
+  line-height: calc(19px * var(--ui-scale));
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}

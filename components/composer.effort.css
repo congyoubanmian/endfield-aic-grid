@@ -182,8 +182,8 @@
 .level[data-chosen='true'] { color: var(--primary-foreground); font-weight: 700; }
 
 @keyframes ef-cable-march {
-  from { background-position: 0 0; }
-  to { background-position: 20px 0; }
+  0%, 100% { opacity: 0.55; transform: scaleX(0.96); }
+  50% { opacity: 1; transform: scaleX(1); }
 }
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :scope .cable.live {

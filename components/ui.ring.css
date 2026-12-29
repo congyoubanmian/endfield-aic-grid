@@ -1,0 +1,53 @@
+/* 协议源石刻度环：外圈 12 分度校准刻度 + 工业平头能量弧 + 菱形源石核心 (v3.0.0) */
+:scope {
+  display: inline-grid;
+  place-items: center;
+  line-height: 0;
+}
+.k-arc {
+  --k-color: var(--ring-fill, currentColor);
+  --k-track: var(--ring-track, color-mix(in srgb, currentColor 16%, transparent));
+}
+.dial {
+  display: block;
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+}
+.ticks {
+  fill: none;
+  stroke: var(--ring-track, color-mix(in srgb, currentColor 28%, transparent));
+  stroke-width: 1;
+  stroke-dasharray: 0.9 4.54;
+  opacity: 0.72;
+}
+.track {
+  fill: none;
+  stroke: var(--ring-track, color-mix(in srgb, currentColor 16%, transparent));
+}
+.arc {
+  fill: none;
+  stroke: var(--ring-fill, currentColor);
+  stroke-linecap: butt;
+  transition: stroke-dasharray 0.24s var(--ef-ease, cubic-bezier(0.16, 1, 0.3, 1));
+}
+.core {
+  fill: var(--ring-fill, currentColor);
+  opacity: 0.55;
+}
+.disc {
+  fill: currentColor;
+  opacity: 0.18;
+}
+.wedge {
+  fill: none;
+  stroke: var(--ring-fill, currentColor);
+  stroke-width: 7.2;
+}
+.rim {
+  fill: none;
+  stroke: color-mix(in srgb, currentColor 32%, transparent);
+  stroke-width: 0.8;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arc { transition: none; }
+}

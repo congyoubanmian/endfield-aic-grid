@@ -1,0 +1,29 @@
+<svg k-if="look == 'ring'" class="dial" viewBox="0 0 24 24" width="{size}" height="{size}">
+  <circle class="ticks" cx="12" cy="12" r="10.4" />
+  <circle class="track" cx="12" cy="12" r="8.2" stroke-width="{width}" />
+  <circle
+    class="arc"
+    cx="12"
+    cy="12"
+    r="8.2"
+    stroke-width="{width}"
+    pathLength="100"
+    stroke-dasharray="{value * 100} 100"
+    transform="rotate(-90 12 12)"
+  />
+  <rect class="core" x="10.75" y="10.75" width="2.5" height="2.5" transform="rotate(45 12 12)" />
+</svg>
+<k-arc k-if="look == 'arc'" value="{value}" size="{size}" width="{width}" />
+<svg k-if="look == 'pie'" class="dial" viewBox="0 0 16 16" width="{size}" height="{size}">
+  <circle class="disc" cx="8" cy="8" r="7.2" />
+  <circle
+    class="wedge"
+    cx="8"
+    cy="8"
+    r="3.6"
+    pathLength="100"
+    stroke-dasharray="{value * 100} 100"
+    transform="rotate(-90 8 8)"
+  />
+  <circle class="rim" cx="8" cy="8" r="7.2" />
+</svg>

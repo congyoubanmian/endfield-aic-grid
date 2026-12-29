@@ -1,6 +1,6 @@
 # Endfield AIC Grid
 
-[简体中文](README.zh-CN.md) · [Download v2.8.3](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.8.3)
+[简体中文](README.zh-CN.md) · [Download v3.0.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v3.0.0)
 
 An unofficial Kettu theme inspired by the power network and landscapes of *Arknights: Endfield*. A task in progress sends a carrier along the composer rail. A pending permission stops the flow and lights the gate.
 
@@ -18,6 +18,18 @@ Open **Sector & Presets** and choose **Set · Wuling** to try the look above. Ch
 | Wuling | Xiranite cyan | Soft corners | Water and resonance rings |
 | Wuling Industrial III | Purification teal | Soft corners | Multi-port conduits |
 | Dijiang | Orbital blue | Precision corners | Orbital scan |
+
+## Protocol Core Cinematic Edition v3.0.0 (56 Native Components + 8 AAA Concept-Art Vistas + Studio Audio + Zero-Jank GPU)
+
+- **8 AAA panoramic *Arknights: Endfield* concept-art landscapes (Desktop 1080p feathered WebP + Mobile HD PNG)**: Bespoke daylight and nocturnal illustrations for **Valley IV**, **Wuling City**, **Wuling Industrial Phase III**, and **Dijiang Orbital Carrier**, smoothly feathered into each theme sky so foreground conversation text stays razor-sharp while the lower horizon & New Session view feel like an official AAA game client.
+- **Studio-mastered 48 kHz stereo audio & 30fps holographic WebP badges**: Replaces simple beeps with acoustic-modeled stereo WAV soundscapes (`done`, `approval`, `bot`, `subtask`, `error`) and supersampled 64×64 @ 30fps holographic WebP running badges (`pylon`, `conduit`, `xiranite`, `core`, `alert`) — zero extra file slots, hardware-decoded on GPU.
+- **32 new native desktop components (56 / 70 Kettu slots themed)**:
+  - **Global industrial instruments**: `ui.ring` (12-notch calibrated Originium power dial), `ui.bar` (micro-segmented AIC energy cell bar with GPU scan pulse), `ui.spinner` (dual counter-rotating Originium diamond core), `ui.switch` (recessed I/O mechanical rocker breaker), `ui.checkbox` (chamfered protocol latch), `ui.badge` (tabular tactical tag), and `ui.segmented` (recessed mechanical selector).
+  - **Complete composer & thread loop**: `composer.queue` (numbered Depot Bus freight pods), `composer.model` (instrument console readout), `composer.notice` (hazard-trimmed telemetry banners), `thread.footer` (monospaced receipt bar), and `thread.latest` (chamfered Talos-II return beacon).
+  - **Dijiang Command Deck, Settings, Menus, Artifacts, Routines, Market & System Tray**: `bots.profile`, `bots.task`, `board.card`, `tray.widget`, `sidebar.host`, `sidebar.project`, `menu.frame`, `menu.item`, `popover.frame`, `tooltip.frame`, `artifacts.card`, `artifacts.bar`, `market.card`, `routines.card`, `plugins.item`, `settings.header`, `settings.group`, `settings.nav`, `panel.tab`, and `search.result`.
+- **Zero-jank GPU-composited performance overhaul**:
+  - Eliminated 60fps CPU layout & paint thrashing across the entire theme: conveyor belt carriers (`ef-belt-run` / `ef-calm-belt`) run strictly on the GPU compositor via `transform: translate3d` using Kettu's native `ui-as-main` / `kettu-queue` containers; converted all infinite/event animations (`ef-bus-flow`, `ef-feed`, `ef-current`, `ef-cable-march`, `ef-done`, `ef-press`, `ef-lock`, `ef-protocol-online`) to pure GPU `transform` + `opacity`.
+  - Isolated panoramic backdrops & tower beacons with `contain: strict`, added `contain: layout style` on static cards, removed the universal `:root:root *` scrollbar selector, and added Japanese (`ja`) & Traditional Chinese (`zh-TW`) localization.
 
 ## New session hero alignment fix in v2.8.3
 

@@ -1,0 +1,180 @@
+/* 战术态势看板卡片：顶部信号条 + 工业大写栏头 + 菱形态势灯 (v3.0.0) */
+:scope {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 8px 0;
+  border: 1px solid var(--border-default);
+  border-top: 2px solid var(--primary-from);
+  border-radius: var(--radius-card, 6px);
+  background: var(--ef-panel, var(--shell-card));
+  box-shadow: var(--ef-control-inset, var(--shell-card-shadow));
+  transition: border-color 0.14s var(--ef-ease);
+}
+:scope:hover {
+  border-color: var(--border-strong);
+  border-top-color: var(--primary-from);
+}
+:scope:not([data-open]) {
+  padding: 6px 0;
+}
+:scope:has(> [data-place='over']),
+:scope:has(> [data-place='over']):hover {
+  box-shadow: var(--thread-float-shadow);
+}
+:scope:has(> [data-place='panel']),
+:scope:has(> [data-place='panel']):hover {
+  overflow: visible;
+  padding: 9px 0 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+:scope:not([data-open]):has(> [data-place='panel']) {
+  padding-bottom: 9px;
+}
+:scope:not([data-first]):has(> [data-place='panel'])::before {
+  position: absolute;
+  top: 0;
+  right: 14px;
+  left: 14px;
+  height: var(--hairline);
+  background: var(--border-subtle);
+  content: '';
+}
+.top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  min-height: calc(26px * var(--ui-scale));
+  padding: 0 10px 0 14px;
+}
+.grip {
+  position: absolute;
+  top: 50%;
+  left: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: calc(22px * var(--ui-scale));
+  border-radius: var(--radius-xs, 2px);
+  color: var(--text-tertiary);
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 0.14s ease;
+}
+.top:hover .grip,
+.top:has(:focus-visible) .grip {
+  opacity: 1;
+}
+.grip:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+.head {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: calc(6px * var(--spacing-scale));
+  min-width: 0;
+  min-height: calc(26px * var(--ui-scale));
+  padding: 0 6px 0 0;
+  border: 0;
+  border-radius: var(--radius-xs, 2px);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.head:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.rail {
+  flex: none;
+  width: 3px;
+  height: 11px;
+  background: var(--border-strong);
+  transition: background-color 0.14s;
+}
+:scope[data-open] .rail {
+  background: var(--primary-from);
+}
+.title {
+  flex: none;
+  color: var(--text-secondary);
+  font-size: calc(11px * var(--ui-scale));
+  font-weight: 700;
+  line-height: calc(16px * var(--ui-scale));
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+:scope[data-open] .title {
+  color: var(--text-primary);
+}
+.caret {
+  flex: none;
+  color: var(--text-tertiary);
+  transition: transform 0.18s var(--ef-ease);
+}
+:scope[data-open] .caret {
+  opacity: 0.65;
+  transform: rotate(90deg);
+}
+.top:hover .caret {
+  opacity: 1;
+}
+.summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(6px * var(--spacing-scale));
+  min-width: 0;
+  margin-left: auto;
+  padding-left: 8px;
+  overflow: hidden;
+  color: var(--text-tertiary);
+  font-family: var(--font-code);
+  font-size: calc(11px * var(--ui-scale));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+:scope[data-open] .summary {
+  opacity: 0;
+  transform: translate3d(6px, 0, 0);
+}
+.head:is(:hover, :focus-visible) .title {
+  color: var(--text-primary);
+}
+.head:is(:hover, :focus-visible) :is(.caret, .summary) {
+  color: var(--text-secondary);
+}
+.words {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: var(--success);
+  transform: rotate(45deg);
+}
+.dot[data-tone='live'] {
+  background: var(--attention);
+}
+.dot[data-tone='danger'] {
+  background: var(--danger);
+}
+.body {
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  :scope, .caret, .summary { transition: none; }
+}

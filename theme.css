@@ -1,5 +1,5 @@
-/* 终末地工业 · Endfield AIC Grid v2.8.3
- * 明日方舟：终末地风格集成工业满配主题（桌面深度增强层；手机端完全由 theme.json 独立驱动）
+/* 终末地工业 · Endfield AIC Grid v3.0.0
+ * 明日方舟：终末地风格协议核心电影级旗舰版（56 套原生组件 + 8 张 1080p 概念全景原画 + 48kHz 立体声效 + GPU 零卡顿架构）
  * 字体 Chakra Petch (SIL OFL 1.1) 已在 theme.json 注册，中文字体自动回退系统黑体。
  */
 
@@ -104,45 +104,45 @@
 }
 :root { --ef-cache: #7055a6; }
 :root[data-theme='dark'] { --ef-cache: #bdabff; }
-/* ===== 2. 塔卫二三大区域风景（桌面高清矢量接管 + 隐藏手机位图） ===== */
+/* ===== 2. 塔卫二四大区域电影级全景原画（桌面 1080p 羽化 WebP 接管 + 隐藏手机位图） ===== */
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/valley-']) ~ * .ui-as-app {
-  --ef-land: url('assets/scene/valley-light.svg');
+  --ef-land: url('assets/scene/valley-light.webp');
   --ef-side: url('assets/scene/valley-side-light.svg');
   --ef-sky: linear-gradient(to bottom, #f3f3ee 0%, #eaeae2 68%, #dfe1d8 100%);
 }
 :root:root[data-theme='dark'] .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/valley-']) ~ * .ui-as-app {
-  --ef-land: url('assets/scene/valley-dark.svg');
+  --ef-land: url('assets/scene/valley-dark.webp');
   --ef-side: url('assets/scene/valley-side-dark.svg');
   --ef-sky: linear-gradient(to bottom, #121417 0%, #151920 68%, #101318 100%);
 }
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/wuling-']) ~ * .ui-as-app {
-  --ef-land: url('assets/scene/wuling-light.svg');
+  --ef-land: url('assets/scene/wuling-light.webp');
   --ef-side: url('assets/scene/wuling-side-light.svg');
   --ef-sky: linear-gradient(to bottom, #eef3f2 0%, #e1ecea 68%, #d2e3e1 100%);
 }
 :root:root[data-theme='dark'] .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/wuling-']) ~ * .ui-as-app {
-  --ef-land: url('assets/scene/wuling-dark.svg');
+  --ef-land: url('assets/scene/wuling-dark.webp');
   --ef-side: url('assets/scene/wuling-side-dark.svg');
   --ef-sky: linear-gradient(to bottom, #10171a 0%, #122026 68%, #0e181c 100%);
 }
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/dijiang-']) ~ * .ui-as-app {
-  --ef-land: url('assets/scene/dijiang-light.svg');
+  --ef-land: url('assets/scene/dijiang-light.webp');
   --ef-side: url('assets/scene/dijiang-side-light.svg');
   --ef-sky: linear-gradient(to bottom, #f0f1f3 0%, #e5e7eb 70%, #d8dce2 100%);
 }
 :root:root[data-theme='dark'] .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/dijiang-']) ~ * .ui-as-app {
-  --ef-land: url('assets/scene/dijiang-dark.svg');
+  --ef-land: url('assets/scene/dijiang-dark.webp');
   --ef-side: url('assets/scene/dijiang-side-dark.svg');
   --ef-sky: linear-gradient(to bottom, #101216 0%, #161a22 70%, #11151d 100%);
 }
 
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/industrial-']) ~ * .ui-as-app {
-  --ef-land: url('assets/scene/industrial-light.svg');
+  --ef-land: url('assets/scene/industrial-light.webp');
   --ef-side: url('assets/scene/wuling-side-light.svg');
   --ef-sky: linear-gradient(to bottom, #eff5ef 0%, #e2eee7 68%, #d1e4dc 100%);
 }
 :root:root[data-theme='dark'] .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/industrial-']) ~ * .ui-as-app {
-  --ef-land: url('assets/scene/industrial-dark.svg');
+  --ef-land: url('assets/scene/industrial-dark.webp');
   --ef-side: url('assets/scene/wuling-side-dark.svg');
   --ef-sky: linear-gradient(to bottom, #101816 0%, #12231f 68%, #0e1c19 100%);
 }
@@ -152,10 +152,11 @@
   position: absolute;
   z-index: -1;
   inset: 0;
+  contain: strict;
   background:
-    var(--ef-land) no-repeat right bottom / min(100vw, 1280px) auto,
+    var(--ef-land) no-repeat right bottom / max(100%, 1180px) auto,
     var(--ef-sky);
-  opacity: 0.74;
+  opacity: 0.88;
   pointer-events: none;
 }
 
@@ -174,7 +175,7 @@
 
 /* 桌面端隐藏手机位图风景，平铺 PNG 升级为矢量 SVG */
 :root:root .kettu-theme-bg[data-theme-bg-region='window'] > img[src*='assets/scene/'],
-:root:root .kettu-theme-bg[data-theme-bg-region='window'] > img[src^='blob:'][style*='opacity: 0.44'] {
+:root:root .kettu-theme-bg[data-theme-bg-region='window'] > img[src^='blob:'] {
   opacity: 0 !important;
 }
 :root:root .kettu-theme-bg > .kettu-theme-bg__media[style*='assets/bg/blueprint-light.png'] {
@@ -427,9 +428,11 @@
   background: repeating-linear-gradient(90deg, var(--switch-thumb) 0 3px, color-mix(in srgb, var(--switch-thumb) 72%, var(--text-primary)) 3px 4px);
   box-shadow: 0 1px 2px color-mix(in srgb, var(--text-primary) 32%, transparent);
 }
-:root:root * {
-  scrollbar-width: thin;
+:root:root {
   scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+:root:root :where(.kbs-scroll, .kbn-scroll, .k-mkt-scroll, .kettu-settings__page, [data-kettu-region], pre, textarea, .body) {
+  scrollbar-width: thin;
 }
 :root:root ::-webkit-scrollbar-thumb {
   border: 2px solid transparent;
@@ -515,9 +518,13 @@
 :root:root .ksw-card,
 :root:root .kb-project-card,
 :root:root .ks-plan {
+  contain: layout style;
   border: 1px solid var(--border-default) !important;
   border-top: 3px solid var(--primary-from) !important;
   border-radius: var(--radius-card) !important;
+}
+:root:root :is([data-kc='usage.totals'], [data-kc='usage.limits'], [data-kc='usage.chart']) {
+  contain: layout style;
 }
 :root:root .ks-plan {
   background-image:
@@ -631,10 +638,11 @@
   -webkit-mask: var(--ef-cargo, var(--ef-carrier-mask)) no-repeat center / 100% 100%;
   mask: var(--ef-cargo, var(--ef-carrier-mask)) no-repeat center / 100% 100%;
   pointer-events: none;
+  will-change: transform, opacity;
   animation: var(--ef-still, var(--ef-belt-motion, ef-belt-run calc(var(--ef-carrier-t) * var(--ef-speed-mul, 1)) linear infinite));
 }
 
-/* 输电导轨流光母线 */
+/* 输电导轨流光母线（100% GPU transform + opacity，零 CPU 重绘） */
 :root:root :is(
   .ks-session:has(.ks-status[role='status']) [data-kettu-region='composer'],
   [data-kettu-region='composer']:has([data-kettu-slot='composer-send'][data-stop])
@@ -654,12 +662,13 @@
     var(--primary-from) 78%,
     transparent 100%
   );
-  background-size: 200% 100%;
+  transform-origin: center;
   pointer-events: none;
-  animation: var(--ef-still, var(--ef-bus-motion, ef-bus-flow calc(1.8s * var(--ef-speed-mul, 1)) linear infinite));
+  will-change: transform, opacity;
+  animation: var(--ef-still, var(--ef-bus-motion, ef-bus-flow calc(1.8s * var(--ef-speed-mul, 1)) ease-in-out infinite));
 }
 
-/* 排队消息（仓储巴士 Depot Bus）顶部同样运行载波 */
+/* 排队消息（仓储巴士 Depot Bus）顶部同样运行载波（复用原生 kettu-queue 容器，纯 GPU 位移） */
 :root:root .kettu-composer .kettu-queue__card {
   border-radius: var(--composer-radius, var(--radius-2xl)) var(--composer-radius, var(--radius-2xl)) 0 0;
 }
@@ -678,28 +687,44 @@
   -webkit-mask: var(--ef-cargo, var(--ef-carrier-mask)) no-repeat center / 100% 100%;
   mask: var(--ef-cargo, var(--ef-carrier-mask)) no-repeat center / 100% 100%;
   pointer-events: none;
+  will-change: transform, opacity;
   transition: top 260ms var(--ef-ease);
-  animation: var(--ef-still, var(--ef-belt-motion, ef-belt-run calc(var(--ef-carrier-t) * var(--ef-speed-mul, 1)) linear infinite));
+  animation: var(--ef-still, var(--ef-queue-belt-motion, ef-queue-belt-run calc(var(--ef-carrier-t) * var(--ef-speed-mul, 1)) linear infinite));
 }
 
 @keyframes ef-belt-run {
-  0% { left: 16px; opacity: 0; }
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
   6%, 94% { opacity: 1; }
-  100% { left: max(16px, calc(100% - 16px - var(--ef-carrier-w))); opacity: 0; }
+  100% { transform: translate3d(max(0px, calc(min(672px, 100cqw - 48px) - 32px - var(--ef-carrier-w))), 0, 0); opacity: 0; }
+}
+
+@keyframes ef-queue-belt-run {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  6%, 94% { opacity: 1; }
+  100% { transform: translate3d(max(0px, calc(100cqw - 32px - var(--ef-carrier-w))), 0, 0); opacity: 0; }
 }
 
 @keyframes ef-calm-belt {
-  0%, 12% { left: 16px; opacity: 0; }
+  0%, 12% { transform: translate3d(0, 0, 0); opacity: 0; }
   22%, 78% { opacity: 0.42; }
   90%, 100% {
-    left: max(16px, calc(100% - 16px - var(--ef-carrier-w)));
+    transform: translate3d(max(0px, calc(min(672px, 100cqw - 48px) - 32px - var(--ef-carrier-w))), 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes ef-calm-queue-belt {
+  0%, 12% { transform: translate3d(0, 0, 0); opacity: 0; }
+  22%, 78% { opacity: 0.42; }
+  90%, 100% {
+    transform: translate3d(max(0px, calc(100cqw - 32px - var(--ef-carrier-w))), 0, 0);
     opacity: 0;
   }
 }
 
 @keyframes ef-bus-flow {
-  0% { background-position: 200% 0; }
-  100% { background-position: 0% 0; }
+  0%, 100% { transform: scaleX(0.72); opacity: 0.48; }
+  50% { transform: scaleX(1); opacity: 1; }
 }
 
 /* ===== 7. 侧栏与会话运行小动画 WebP + 动效三档精准联动 ===== */
@@ -731,6 +756,7 @@ body {
     --ef-quiet: none;
     --ef-speed-mul: 1.85;
     --ef-belt-motion: ef-calm-belt 12s ease-in-out infinite;
+    --ef-queue-belt-motion: ef-calm-queue-belt 12s ease-in-out infinite;
     --ef-bus-motion: none;
   }
 }
@@ -870,6 +896,7 @@ body {
 .ui-as-app:has(.ks-session .ks-permission) { --ef-light: var(--attention); }
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/']) ~ * .ui-as-app::after {
   content:'';position:absolute;pointer-events:none;z-index:-1;
+  contain: strict;
   --beam: var(--ef-light);
   width: min(100vw, 1280px);
   max-width: 100%;
@@ -939,6 +966,7 @@ body {
   --ef-cache-route: repeating-linear-gradient(90deg, var(--kind) 0 3px, transparent 3px 7px);
 }
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/']) ~ * .ui-as-app:has(.ks-session :is(.ks-status[role='status'],[data-stop]), [data-kettu-slot='status-dot'][data-status='running'])::after {
+  will-change: transform, opacity;
   animation: var(--ef-quiet, var(--ef-weather) var(--ef-cycle) ease-in-out infinite);
 }
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/']) ~ * .ui-as-app:has(.ks-session .ks-permission.ks-permission)::after {
@@ -1004,12 +1032,12 @@ body {
 }
 :root:root .ks-permission { position: relative; }
 
-/* Compact, change scan and tool assembly. Only the trim animates. */
+/* Compact, change scan and tool assembly. Strictly GPU transform/opacity only. */
 [data-kc='thread.compaction'] .line:has([data-state='in_progress']) i {
-  background-size: 16px 100%;
-  animation: var(--ef-quiet, ef-current 1.2s linear infinite);
+  will-change: opacity, transform;
+  animation: var(--ef-quiet, ef-current 1.2s ease-in-out infinite);
 }
-[data-kc='thread.compaction'] .line:has([data-state='in_progress']) i:last-child { animation-direction: reverse; }
+[data-kc='thread.compaction'] .line:has([data-state='in_progress']) i:last-child { animation-delay: -0.6s; }
 [data-kc='thread.compaction'] .line:has([data-state='completed']) i {
   animation: var(--ef-quiet, ef-ebb 670ms var(--ef-ease));
   transform-origin: right center;
@@ -1020,16 +1048,11 @@ body {
   animation: var(--ef-quiet, ef-package 620ms var(--ef-ease));
 }
 [data-kc='thread.compaction'] .line:has([data-state='failed']) i {background:var(--danger);}
-@keyframes ef-current { to { background-position: 16px 0; } }
+@keyframes ef-current { 0%, 100% { opacity: 0.45; transform: scaleX(0.92); } 50% { opacity: 1; transform: scaleX(1); } }
 @keyframes ef-ebb { 0% {transform:scaleY(2.5)} 55% {transform:scaleX(.08);opacity:.28} 100% {transform:none} }
 @keyframes ef-package { 0% {transform:scale(.5) rotate(-45deg)} 60% {transform:scale(1.16)} }
 [data-kc='thread.changes'] .card[data-undone='false'] .list:not(:empty) {
   position: relative;
-  background-image:linear-gradient(90deg,transparent,color-mix(in srgb,var(--primary-from) 50%,transparent),transparent);
-  background-repeat:no-repeat;
-  background-size:100% 2px;
-  background-position:0 -3px;
-  animation:var(--ef-quiet, ef-reveal 570ms ease-out);
 }
 [data-kc='thread.changes'] [data-undone='false'] .grow i {
   transform-origin:left;
@@ -1038,7 +1061,6 @@ body {
 [data-kc='thread.changes'] [data-undone='false'] .removed { animation:var(--ef-quiet, ef-number 380ms 80ms ease-out); }
 [data-kc='thread.changes'] [data-undone='false'] .added { animation:var(--ef-quiet, ef-number 320ms ease-out); }
 @keyframes ef-number { from {transform:translateY(2px)} }
-@keyframes ef-reveal { from {background-position:0 0} to {background-position:0 100%} }
 @keyframes ef-build { from {transform:scaleX(.08)} to {transform:scaleX(1)} }
 [data-kc='thread.tool'] [data-status='running'] .head::after,
 [data-kc='thread.thought'] [data-status='running'] .head::after {
@@ -1049,22 +1071,23 @@ body {
 [data-kc='thread.tool'] [data-status='success'] .stop {border-color:var(--success)}
 [data-kc='thread.tool'] [data-status='error'] .stop {animation:var(--ef-quiet, ef-trip 260ms ease-out);}
 @keyframes ef-trip { 40% {transform:translateY(2px) rotate(-8deg)} }
-@keyframes ef-fit { from {clip-path:inset(0 98% 0 0);opacity:.9} to {clip-path:inset(0);opacity:.32} }
+@keyframes ef-fit { from {transform:scaleX(0.06);transform-origin:left;opacity:.9} to {transform:scaleX(1);transform-origin:left;opacity:.32} }
 
-/* Distinct feeds for concurrent agents and a single pulse for a real success. */
-[data-kc='thread.subagent'] .row { position:relative; }
+/* Distinct GPU feeds for concurrent agents and a single pulse for a real success. */
+[data-kc='thread.subagent'] .row { position:relative; overflow:hidden; }
 [data-kc='thread.subagent'] .row[data-state='running']::after {
-  content:''; position:absolute; bottom:0; left:9px; right:9px; height:2px;pointer-events:none;
-  background:var(--ef-agent-feed, linear-gradient(90deg,transparent 20%,var(--primary-from),transparent 80%)) 0 0/50% 100% no-repeat;
-  animation:var(--ef-quiet, ef-feed 2s linear infinite);
+  content:''; position:absolute; bottom:0; left:0; width:44%; height:2px; pointer-events:none;
+  background:var(--ef-agent-feed, linear-gradient(90deg,transparent 10%,var(--primary-from),transparent 90%));
+  will-change: transform;
+  animation:var(--ef-quiet, ef-feed 1.8s linear infinite);
 }
-[data-kc='thread.subagent']:nth-child(even) .row[data-state='running']::after { animation-delay:-.8s; }
-[data-kc='thread.subagent']:nth-child(3n) .row[data-state='running']::after { animation-delay:-1.5s; }
+[data-kc='thread.subagent']:nth-child(even) .row[data-state='running']::after { animation-delay:-.7s; }
+[data-kc='thread.subagent']:nth-child(3n) .row[data-state='running']::after { animation-delay:-1.3s; }
 [data-kc='thread.subagent'] [data-state='done'] .mark,
 [data-kc='thread.tool'] [data-status='success'] .stop,
-[data-kc='overview.row'] .state img[src*='state-ok'] { animation:var(--ef-quiet, ef-done 560ms ease-out); }
-@keyframes ef-feed { from {background-position:-100% 0} to {background-position:200% 0} }
-@keyframes ef-done { from {box-shadow:0 0 0 0 color-mix(in srgb,var(--success) 62%,transparent)} to {box-shadow:0 0 0 8px transparent} }
+[data-kc='overview.row'] .state img[src*='state-ok'] { animation:var(--ef-quiet, ef-done 420ms var(--ef-ease)); }
+@keyframes ef-feed { from {transform:translate3d(-100%, 0, 0)} to {transform:translate3d(260%, 0, 0)} }
+@keyframes ef-done { 0% {transform:scale(0.86);opacity:0.65} 55% {transform:scale(1.12);opacity:1} 100% {transform:scale(1);opacity:1} }
 [data-kc='usage.limits'] .gauge .fill:is([data-level='high'],[data-level='full']) {
   background-image:repeating-linear-gradient(-45deg,transparent 0 5px,#15181d77 5px 8px);
 }
@@ -1093,14 +1116,14 @@ body {
 }
 @keyframes ef-packet { 0% {transform:translateX(0);opacity:.3} 55% {opacity:1} 100% {transform:translateX(68px);opacity:0} }
 :root:root :is(.ui-buttonc,[data-kettu-slot='composer-send'],[data-kc] .button,.ui-prc__btn):active:not(:disabled) {
-  animation:var(--ef-quiet,ef-press 240ms ease-out);
+  animation:var(--ef-quiet,ef-press 160ms var(--ef-ease));
 }
-@keyframes ef-press { from {box-shadow:inset 0 0 0 1px currentColor} to {box-shadow:inset 0 0 0 18px transparent} }
+@keyframes ef-press { 50% {transform:scale(0.97)} }
 [data-archive-pending] > :first-child {animation:var(--ef-quiet,ef-store 510ms var(--ef-ease));}
 @keyframes ef-store { 0% {transform:translateX(-9px) scale(1.14)} 75% {transform:translateX(2px) scale(.72)} }
 [data-kettu-slot='file-tree-row'][aria-expanded='true'],
-[data-folder-row] [role='treeitem'][aria-expanded='true'] {animation:var(--ef-quiet,ef-prospect 480ms ease-out);}
-@keyframes ef-prospect { 0% {box-shadow:inset 0 -2px var(--primary-from)} 100% {box-shadow:inset 0 -1px transparent} }
+[data-folder-row] [role='treeitem'][aria-expanded='true'] {animation:var(--ef-quiet,ef-prospect 320ms var(--ef-ease));}
+@keyframes ef-prospect { 0% {opacity:0.72;transform:translateX(2px)} 100% {opacity:1;transform:none} }
 .ks-family-trigger .ks-crumb__back, .ks-family-chip[aria-expanded='true'] > :first-child,
 .ui-atrc__step[data-after-branch] .ui-atrc__row > :first-child {
  animation:var(--ef-quiet,ef-fork 470ms ease-out);
@@ -1108,9 +1131,9 @@ body {
 @keyframes ef-fork { 0% {transform:translateX(5px)} 45% {transform:translate(-3px,0);color:var(--primary-from)} 70% {transform:translate(0,-2px)} }
 .topo-node[data-hot]:not([data-state]) .topo-node__icon,
 .topo-node[data-selected]:not([data-state]) .topo-node__icon {
- animation:var(--ef-quiet,ef-lock 420ms ease-out);
+ animation:var(--ef-quiet,ef-lock 320ms var(--ef-ease));
 }
-@keyframes ef-lock { from {box-shadow:8px 0 var(--primary-from),-8px 0 var(--primary-from)} to {box-shadow:0 0 transparent,0 0 transparent} }
+@keyframes ef-lock { 0% {transform:scale(0.88)} 60% {transform:scale(1.08)} 100% {transform:scale(1)} }
 .topo-node:is([data-state='down'],[data-state='offline']) { --topo-ring: var(--danger); }
 
 .ui-as-side__item[aria-current='page'] svg[data-kettu-theme-icon] { color:var(--sidebar-item-active-fg); }

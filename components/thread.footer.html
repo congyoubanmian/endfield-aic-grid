@@ -1,0 +1,15 @@
+<div class="ended" k-if="ended">{ended}</div>
+<div class="row" data-shown="{shown}">
+  <button class="act" data-copied="{copied}" k-action="copy"><k-icon name="{copied ? 'Tick02' : 'Copy01'}" size="14" /></button>
+  <button class="act" k-if="canFork" k-action="fork"><k-icon name="GitFork" size="14" /></button>
+  <k-part name="plugins" />
+  <span class="meta">
+    <i class="tick" aria-hidden="true"></i>
+    <span class="at" k-if="at">{at | ago}</span>
+    <span class="sep" k-if="took">/</span>
+    <span k-if="took">{took}</span>
+    <span class="sep" k-if="cost">/</span>
+    <button class="cost" k-if="cost" k-action="cost">{cost}</button>
+  </span>
+  <span class="error" k-if="error" title="{error}">{error}</span>
+</div>

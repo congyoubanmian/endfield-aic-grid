@@ -1,0 +1,48 @@
+/* 源石菱形共振核心：双层几何旋转电枢，纯 GPU transform 零重排 (v3.0.0) */
+:scope {
+  display: inline-grid;
+  place-items: center;
+  line-height: 0;
+}
+.core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+.core[data-look='wait'] {
+  width: 78%;
+  height: 78%;
+}
+.frame {
+  box-sizing: border-box;
+  width: 74%;
+  height: 74%;
+  border: 1.5px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-top-color: currentColor;
+  border-right-color: currentColor;
+  will-change: transform;
+  animation: ef-core-spin 1.15s linear infinite;
+  animation-play-state: var(--ef-play, running);
+}
+.gem {
+  position: absolute;
+  width: 28%;
+  height: 28%;
+  background: currentColor;
+  will-change: transform, opacity;
+  animation: ef-gem-pulse 1.15s ease-in-out infinite;
+  animation-play-state: var(--ef-play, running);
+}
+@keyframes ef-core-spin {
+  0% { transform: rotate(45deg); }
+  100% { transform: rotate(405deg); }
+}
+@keyframes ef-gem-pulse {
+  0%, 100% { transform: rotate(45deg) scale(0.72); opacity: 0.48; }
+  50% { transform: rotate(45deg) scale(1.08); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame, .gem { animation: none; transform: rotate(45deg); will-change: auto; }
+}

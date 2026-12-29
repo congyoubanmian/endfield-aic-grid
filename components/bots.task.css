@@ -1,0 +1,204 @@
+/* 帝江号协议工单票据：工业切角状态章 + 待批左侧警示条 + 等宽分支徽标 (v3.0.0) */
+:scope {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-card, 6px);
+  color: var(--text-tertiary);
+  font-size: var(--text-caption);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s var(--ef-ease), border-color 0.14s var(--ef-ease);
+}
+:scope:is(:hover, :focus-within) {
+  border-color: var(--border-default);
+  background: var(--bg-hover);
+}
+:scope:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+:scope[data-full] {
+  align-items: flex-start;
+  margin: 2px 0 6px;
+  padding: 12px 10px;
+  border-color: var(--border-subtle);
+  background: var(--ef-panel, var(--bg-surface));
+}
+:scope[data-waiting] {
+  border-color: color-mix(in srgb, var(--attention) 55%, var(--border-default));
+  border-left: 3px solid var(--attention);
+  border-radius: var(--radius-card, 6px);
+  background: var(--ef-panel, var(--bg-surface));
+  box-shadow: var(--ef-control-inset, none);
+}
+:scope[data-waiting]:hover {
+  background: var(--bg-hover);
+}
+.mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(32px * var(--ui-scale));
+  height: calc(32px * var(--ui-scale));
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm, 4px);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  clip-path: var(--ef-btn-cut, none);
+}
+:scope:not([data-full]):is(:hover, :focus-within) .mark {
+  background: var(--bg-surface);
+}
+.mark[data-state='done'] {
+  border-color: color-mix(in srgb, var(--success) 45%, transparent);
+  background: var(--success-tint);
+  color: var(--success);
+}
+.mark[data-state='needs_you'] {
+  border-color: color-mix(in srgb, var(--attention) 55%, transparent);
+  background: var(--warning-tint);
+  color: var(--attention);
+}
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+b {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--fill-ink, var(--text-primary));
+  font-size: var(--ui-size);
+  font-weight: 700;
+  line-height: calc(20px * var(--ui-scale));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.end {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-code);
+  font-variant-numeric: tabular-nums;
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  background: var(--primary-from);
+  transform: rotate(45deg);
+}
+p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--ui-size);
+  line-height: calc(19px * var(--ui-scale));
+  overflow-wrap: anywhere;
+}
+.slot {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  min-height: calc(22px * var(--ui-scale));
+}
+.facts,
+.actions {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.facts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.facts > * {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.facts > * + span:not(.badge + span) {
+  position: relative;
+  padding-left: 9px;
+}
+.facts > * + span:not(.badge + span)::before {
+  position: absolute;
+  left: 0;
+  color: var(--border-strong);
+  content: '/';
+}
+.lead {
+  color: var(--text-secondary);
+}
+.badge {
+  flex: none;
+  padding: 1px 6px;
+  border: 1px solid color-mix(in srgb, var(--attention) 42%, transparent);
+  border-radius: var(--radius-xs, 2px);
+  background: var(--warning-tint);
+  color: var(--attention);
+  font-weight: 700;
+}
+code {
+  padding: 1px 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs, 2px);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-code);
+}
+.actions,
+.actions > * {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+:scope:not([data-full]) .actions {
+  flex-wrap: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+:scope:not([data-full]):is(:hover, :focus-within) .actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+:scope:not([data-full]):is(:hover, :focus-within) [data-offers='true'] .facts {
+  opacity: 0;
+  pointer-events: none;
+}
+:scope[data-full] .slot {
+  gap: 8px;
+}
+:scope[data-full] .facts {
+  flex-wrap: wrap;
+  font-size: var(--text-small);
+}
+:scope[data-full] .actions {
+  grid-area: 2 / 1;
+}
+@media (hover: none) {
+  :scope:not([data-full]) .actions {
+    grid-area: 2 / 1;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  :scope:not([data-full]):is(:hover, :focus-within) [data-offers='true'] .facts {
+    opacity: 1;
+  }
+}

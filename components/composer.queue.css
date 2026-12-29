@@ -1,0 +1,118 @@
+/* 仓储巴士待发车厢 (Depot Bus)：编号货柜牌 + 侧轨锁条，与顶部传送带载波形成进站闭环 (v3.0.0) */
+:scope {
+  padding: 0 10px 0 12px;
+  border-radius: var(--composer-radius, var(--radius-card, 6px)) var(--composer-radius, var(--radius-card, 6px)) 0 0;
+  background: var(--composer-queue);
+  box-shadow: inset 3px 0 0 var(--primary-from), inset 0 0 0 1px var(--composer-line);
+  outline: none;
+}
+:scope:focus-visible {
+  box-shadow: inset 3px 0 0 var(--primary-from), inset 0 0 0 2px var(--focus);
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  white-space: nowrap;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+:scope:hover .line {
+  opacity: 1 !important;
+}
+.number {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-width: calc(24px * var(--ui-scale));
+  height: calc(18px * var(--ui-scale));
+  padding: 0 5px;
+  border-radius: var(--radius-xs, 2px);
+  background: var(--primary-from);
+  color: var(--primary-foreground);
+  font-family: var(--font-code);
+  font-size: calc(10.5px * var(--ui-scale));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  clip-path: var(--ef-btn-cut, none);
+}
+.text {
+  flex: 1 1 0;
+  overflow: hidden;
+  color: var(--composer-text);
+  text-overflow: ellipsis;
+}
+.dim {
+  color: var(--composer-faint);
+}
+.dim,
+.count {
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+.count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border: 1px solid var(--composer-line);
+  border-radius: var(--radius-xs, 2px);
+  background: var(--composer-card);
+  color: var(--composer-muted);
+  font-weight: 600;
+}
+.actions {
+  display: none;
+  gap: 2px;
+}
+.actions[data-single='true'],
+:scope:hover .actions,
+:scope:focus-within .actions {
+  display: flex;
+}
+:scope:hover .count,
+:scope:focus-within .count {
+  display: none;
+}
+button {
+  border: 0;
+  background: none;
+  color: var(--composer-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.actions button {
+  display: grid;
+  place-items: center;
+  width: calc(26px * var(--ui-scale));
+  height: calc(26px * var(--ui-scale));
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs, 2px);
+}
+.actions button:hover {
+  border-color: var(--composer-line-strong);
+  background: var(--composer-hover-fill);
+  color: var(--composer-ink);
+}
+.actions button:focus-visible,
+.resume:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.paused {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--attention);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+.resume {
+  padding: 1px 6px;
+  border: 1px solid color-mix(in srgb, var(--primary-from) 60%, var(--border-strong));
+  border-radius: var(--radius-xs, 2px);
+  background: var(--primary-from);
+  color: var(--primary-foreground);
+  font-weight: 700;
+}

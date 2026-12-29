@@ -1,0 +1,12 @@
+/* 战术浮层容器：工业信号顶线 + 精密边框 (v3.0.0) */
+:scope {
+  border: 1px solid var(--border-strong);
+  border-top: 2px solid var(--primary-from);
+  border-radius: var(--radius-lg, 6px);
+  background: var(--popover);
+  box-shadow: var(--menu-ring), var(--elevation-popover);
+  color: var(--popover-foreground);
+}
+.k-part {
+  display: block;
+}

@@ -1,0 +1,64 @@
+/* 设置页工业标尺页头：左侧信号条 + 虚线工程底界 (v3.0.0) */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 14px -4px;
+  padding: 2px 7px 2px 4px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs, 2px);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: calc(12px * var(--ui-scale));
+  font-weight: 600;
+  line-height: calc(18px * var(--ui-scale));
+  cursor: pointer;
+}
+.back:hover {
+  border-color: var(--border-default);
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+.back:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--border-default);
+}
+.mark { flex: none; }
+.text {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--primary-from);
+}
+.text[data-thing='true'] { gap: 2px; }
+.title {
+  color: var(--strong);
+  font-family: var(--font-heading, var(--font-ui));
+  font-size: calc(24px * var(--ui-scale));
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: calc(32px * var(--ui-scale));
+}
+.description {
+  display: block;
+  color: var(--text);
+  font-size: calc(13px * var(--ui-scale));
+  line-height: calc(20px * var(--ui-scale));
+}
+.state {
+  color: var(--muted);
+  font-family: var(--font-code);
+  font-size: calc(12px * var(--ui-scale));
+  line-height: calc(18px * var(--ui-scale));
+}
+.actions { flex: none; gap: 8px; }

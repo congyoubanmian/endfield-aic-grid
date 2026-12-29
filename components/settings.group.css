@@ -1,0 +1,38 @@
+/* 设置分组仪表盘卡片：大写工程节头 + 工业机箱表面 (v3.0.0) */
+.head {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 32px;
+}
+.head[data-first='true'] { margin-top: 24px; }
+.text { flex: 1; min-width: 0; }
+.title {
+  color: var(--strong);
+  font-size: calc(12.5px * var(--ui-scale));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: calc(20px * var(--ui-scale));
+}
+.description {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: calc(12.5px * var(--ui-scale));
+  line-height: calc(19px * var(--ui-scale));
+}
+.card {
+  margin-top: 10px;
+  border: 1px solid var(--border-default);
+  border-top: 2px solid var(--border-strong);
+  border-radius: var(--radius-card, 6px);
+  background: var(--ef-panel, var(--card));
+  box-shadow: var(--ef-control-inset, var(--card-shadow));
+}
+.card[data-first='true'] { margin-top: 20px; }
+.rows, .note { display: flex; flex-direction: column; }
+@container ui-as-main (max-width: 600px) {
+  .head { flex-wrap: wrap; }
+  .text { flex-basis: 100%; }
+}

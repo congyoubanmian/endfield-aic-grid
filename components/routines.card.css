@@ -1,0 +1,116 @@
+/* 自动化巡检调度卡片：工业切角工单 + 等宽倒计时 + 菱形运行回执 (v3.0.0) */
+:scope {
+  position: relative;
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 8px;
+  min-width: 0;
+  margin-bottom: 12px;
+  padding: 13px 14px 12px;
+  border: 1px solid var(--border-default);
+  border-top: 3px solid var(--primary-from);
+  border-radius: var(--radius-card, 6px);
+  background: var(--ef-panel, var(--card));
+  box-shadow: var(--ef-control-inset, var(--card-shadow));
+  color: var(--text-tertiary);
+  font-size: calc(12px * var(--ui-scale));
+  clip-path: var(--ef-card-cut, none);
+  cursor: pointer;
+  transition: border-color 0.14s var(--ef-ease);
+}
+:scope:hover {
+  border-color: var(--border-strong);
+  border-top-color: var(--primary-from);
+}
+:scope:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--focus);
+}
+:scope > * { min-width: 0; }
+.top { display: flex; align-items: center; gap: 7px; height: calc(22px * var(--ui-scale)); }
+.who { display: flex; flex: 1; gap: 4px; min-width: 0; overflow: hidden; white-space: nowrap; }
+.who > * { overflow: hidden; text-overflow: ellipsis; }
+.who b { color: var(--text-secondary); font-weight: 700; }
+.who > span::before { content: '/'; margin-right: 4px; color: var(--border-strong); }
+.host { flex: none; max-width: 60%; }
+.host[data-away='true'] { opacity: 0.6; }
+h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: calc(14px * var(--ui-scale));
+  font-weight: 700;
+  line-height: calc(20px * var(--ui-scale));
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: center;
+  column-gap: 8px;
+  margin-top: 3px;
+}
+.when { display: flex; align-items: baseline; gap: 6px; min-width: 0; white-space: nowrap; }
+.when b { color: var(--text-primary); font-size: calc(14px * var(--ui-scale)); font-weight: 700; line-height: calc(26px * var(--ui-scale)); }
+.next[data-state='next'] .when b { font-family: var(--font-ui); font-size: calc(19px * var(--ui-scale)); font-variant-numeric: tabular-nums; }
+.next[data-state='running'] .when b,
+.next[data-state='waiting'] .when b { color: var(--attention); }
+.when small { overflow: hidden; font-size: inherit; text-overflow: ellipsis; }
+.next p { grid-column: 1 / -1; overflow: hidden; margin: 1px 0 0; color: var(--text-secondary); text-overflow: ellipsis; white-space: nowrap; }
+.end { display: grid; align-items: center; justify-items: end; }
+.end > * { grid-area: 1 / 1; }
+.wait,
+.end button {
+  padding: 3px 8px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xs, 2px);
+  background: var(--control-on-tint);
+  color: var(--control-on);
+  font-family: var(--font-code);
+  font-size: calc(11px * var(--ui-scale));
+  font-weight: 700;
+  white-space: nowrap;
+}
+.wait { pointer-events: none; }
+.end button {
+  background: var(--ef-control, var(--bg-subtle));
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.end button:hover { border-color: var(--primary-from); }
+.end button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.end button[data-over='true'],
+:scope:is(:hover, :focus-within) .wait { opacity: 0; }
+:scope:is(:hover, :focus-within) .end button { opacity: 1; }
+.menu { opacity: 0; }
+:scope:is(:hover, :focus-within) .menu,
+.menu:has([aria-expanded='true']) { opacity: 1; }
+.strip > * { display: block; width: 100%; }
+.caption { display: flex; justify-content: space-between; gap: 8px; font-family: var(--font-code); font-size: calc(11px * var(--ui-scale)); white-space: nowrap; }
+.caption [data-tone='bad'],
+.last b[data-bad='true'],
+.last em[data-bad='true'] { color: var(--danger); }
+.last { margin-top: 2px; padding-top: 10px; border-top: 1px dashed var(--border-subtle); }
+.last button {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.last button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.head { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.head i { width: 6px; height: 6px; background: var(--success); transform: rotate(45deg); }
+.head i[data-none='true'] { box-shadow: inset 0 0 0 1.5px var(--border-strong); background: none; }
+.head i[data-bad='true'] { background: var(--danger); }
+.head b { color: var(--text-secondary); font-weight: 700; }
+.head em { margin-left: auto; color: var(--control-on); font-style: normal; font-weight: 700; }
+.said { display: -webkit-box; overflow: hidden; color: var(--text-secondary); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }

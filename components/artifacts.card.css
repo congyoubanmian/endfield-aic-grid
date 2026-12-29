@@ -1,0 +1,286 @@
+/* 终末地工程蓝图档案卡：工业切角面板 + 顶部信号条 + 等宽版本标牌 (v3.0.0) */
+:scope {
+  display: block;
+  min-width: 0;
+  height: 100%;
+  color: var(--text-tertiary);
+  font-size: calc(12px * var(--ui-scale));
+  cursor: pointer;
+}
+:scope[aria-disabled='true'] {
+  cursor: default;
+}
+.page,
+.thread,
+.overview,
+.sidebar,
+.panel {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+.page,
+.overview,
+.sidebar {
+  flex-direction: column;
+  gap: 8px;
+}
+.page,
+.thread {
+  padding: 9px;
+  border: 1px solid var(--border-default);
+  border-top: 3px solid var(--primary-from);
+  border-radius: var(--radius-card, 6px);
+  background: var(--ef-panel, var(--card));
+  box-shadow: var(--ef-control-inset, var(--card-shadow));
+  clip-path: var(--ef-card-cut, none);
+  transition: border-color 0.14s var(--ef-ease);
+}
+:scope:hover > .page,
+:scope:hover > .thread {
+  border-color: var(--border-strong);
+  border-top-color: var(--primary-from);
+}
+:scope[data-open] > .thread,
+:scope[data-chosen] > .page {
+  border-color: var(--primary-from);
+  box-shadow: inset 0 0 0 1px var(--primary-from);
+}
+.thread {
+  align-items: center;
+  gap: 16px;
+}
+.thread[data-did='created'] {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+.page .picture,
+.thread[data-did='created'] .picture {
+  order: 1;
+  width: auto;
+}
+.thread[data-did='created'] .picture {
+  overflow: hidden;
+  max-height: calc(230px * var(--ui-scale));
+}
+.sheet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  overflow: hidden;
+  height: calc(56px * var(--ui-scale));
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm, 4px);
+  background: var(--bg-surface);
+  font-family: var(--font-code);
+}
+.fact + .fact::before {
+  content: '/';
+  margin-right: 6px;
+  color: var(--border-strong);
+}
+.overview {
+  height: 100%;
+  padding: 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card, 6px);
+  background: var(--bg-subtle);
+}
+.overview:hover {
+  border-color: var(--border-default);
+  background: var(--hover);
+}
+.panel {
+  align-items: center;
+  gap: 10px;
+  height: calc(36px * var(--ui-scale));
+  padding: 0 10px;
+  border-radius: var(--radius-sm, 4px);
+}
+.panel:hover {
+  background: var(--hover);
+}
+:scope[data-open] > .panel {
+  background: var(--bg-selected);
+  box-shadow: inset 3px 0 0 var(--primary-from);
+}
+[data-state='deleted'],
+[data-state='erased'],
+:scope[data-off] {
+  opacity: 0.7;
+}
+.picture {
+  display: block;
+  min-width: 0;
+}
+.picture:empty {
+  display: none;
+}
+.page .picture {
+  padding: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm, 4px);
+  background: var(--bg-subtle);
+}
+.thread .picture {
+  flex: none;
+  width: 240px;
+  padding: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm, 4px);
+  background: var(--bg-subtle);
+}
+.sidebar .picture {
+  padding: 7px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm, 4px);
+  background: var(--bg-subtle);
+}
+.text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+.page .text,
+.thread .text {
+  padding: 2px 6px 4px;
+}
+.sidebar .text,
+.panel .text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.page .head,
+.thread .head {
+  min-height: 26px;
+}
+.sidebar .head,
+.panel .head {
+  flex: 1;
+}
+b {
+  flex: 1;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: calc(13px * var(--ui-scale));
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.thread b {
+  font-size: calc(14px * var(--ui-scale));
+}
+.overview b,
+.sidebar b {
+  font-size: calc(12px * var(--ui-scale));
+}
+.new {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  background: var(--primary-from);
+  transform: rotate(45deg);
+  vertical-align: middle;
+}
+.kind {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 1px 6px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xs, 2px);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-code);
+  font-size: calc(10px * var(--ui-scale));
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.end {
+  opacity: 0;
+}
+:scope:is(:hover, :focus-within) .end,
+.end:has([aria-expanded='true']) {
+  opacity: 1;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-family: var(--font-code);
+  font-size: calc(11px * var(--ui-scale));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.meta:empty {
+  display: none;
+}
+.meta > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.meta .time {
+  flex: none;
+}
+.overview .time {
+  margin-left: auto;
+}
+.overview .time::before {
+  content: none;
+}
+.replies {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.writing {
+  color: var(--attention);
+}
+p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 2px 0 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.buttons {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+.buttons button {
+  height: calc(26px * var(--ui-scale));
+  padding: 0 10px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xs, 2px);
+  background: var(--ef-control, var(--bg-subtle));
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.buttons button:hover {
+  border-color: var(--primary-from);
+}
+.buttons button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.panel .buttons {
+  display: none;
+}
+.panel:hover .buttons {
+  display: flex;
+}

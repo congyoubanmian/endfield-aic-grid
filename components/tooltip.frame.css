@@ -1,0 +1,12 @@
+/* 战术工具提示：高对比工程黑底 + 左侧信号细条 (v3.0.0) */
+:scope {
+  border: 1px solid var(--tooltip-border);
+  border-left: 2.5px solid var(--primary-from);
+  border-radius: var(--radius-xs, 2px);
+  background: var(--tooltip-bg);
+  color: var(--tooltip-fg);
+  font-family: var(--font-ui);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}

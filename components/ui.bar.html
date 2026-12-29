@@ -1,0 +1,7 @@
+<span class="meter" k-if="value >= 0">
+  <k-bar class="bar" value="{value}" />
+  <i class="grid" aria-hidden="true"></i>
+</span>
+<span class="busy-track" k-if="!(value >= 0)">
+  <span class="busy"></span>
+</span>

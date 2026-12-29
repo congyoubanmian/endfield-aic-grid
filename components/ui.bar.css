@@ -1,0 +1,47 @@
+/* AIC 晶格能量电表条：微格工业电表刻度 + GPU 扫描脉冲 (v3.0.0) */
+:scope {
+  display: block;
+  min-width: 0;
+}
+.meter,
+.busy-track {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: max(var(--bar-height, 4px), 4px);
+  border-radius: min(2px, var(--radius-xs, 2px));
+  background: var(--bar-track, var(--ef-gauge-track, var(--bg-subtle)));
+}
+.bar {
+  display: block;
+  height: 100%;
+  border-radius: 0;
+  --k-color: var(--bar-fill, var(--primary-from, var(--control-on)));
+  --k-track: transparent;
+}
+.grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 5px,
+    color-mix(in srgb, var(--bg-surface) 62%, transparent) 5px 6px
+  );
+}
+.busy {
+  display: block;
+  width: 38%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--bar-fill, var(--primary-from, var(--control-on))), transparent);
+  will-change: transform;
+  animation: ef-bar-scan 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-play-state: var(--ef-play, running);
+}
+@keyframes ef-bar-scan {
+  0% { transform: translate3d(-100%, 0, 0); }
+  100% { transform: translate3d(280%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .busy { animation: none; transform: translate3d(80%, 0, 0); }
+}

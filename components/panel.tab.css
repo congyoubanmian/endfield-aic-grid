@@ -1,0 +1,75 @@
+/* 侧面板工业分屏标签：选中底部信号条 + 菱形状态灯 + 等宽退出码 (v3.0.0) */
+:scope {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: min(180px * var(--ui-scale), var(--stab-cap, 180px));
+  height: var(--tab-height);
+  padding: 0 9px;
+  border-radius: var(--radius-xs, 2px);
+  background: var(--tab-bg);
+  color: var(--tab-fg);
+  font-size: var(--ui-size);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.12s, color 0.12s;
+}
+:scope:hover {
+  background: var(--tab-hover-bg);
+  color: var(--tab-hover-fg);
+}
+:scope[data-selected],
+:scope[data-dragging] {
+  background: var(--tab-active-bg);
+  box-shadow: inset 0 -2px 0 var(--primary-from);
+  color: var(--tab-active-fg);
+  font-weight: 700;
+}
+:scope[data-selected] {
+  max-width: calc(180px * var(--ui-scale));
+}
+:scope:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+:scope[data-dim] :is(.icon, .name) { opacity: 0.5; }
+.icon { flex: none; color: var(--pane-tab-icon); }
+:scope:is(:hover, [data-selected]) .icon { color: var(--pane-tab-icon-active); }
+.name { overflow: hidden; min-width: 0; text-overflow: ellipsis; }
+:scope[data-preview] .name { font-style: italic; }
+small, .code { color: var(--faint); font-family: var(--font-code); font-size: calc(11px * var(--ui-scale)); }
+.code[data-failed='true'] { color: var(--danger); font-weight: 700; }
+.needs { color: var(--attention); font-weight: 700; }
+.mark {
+  --tone: var(--faint);
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: var(--tone);
+  transform: rotate(45deg);
+}
+.mark[data-tone='fox'] { --tone: var(--status-dot-active); }
+.mark[data-tone='live'] { --tone: var(--status-dot-live); }
+.mark[data-tone='info'] { --tone: var(--info); }
+.mark[data-tone='warning'] { --tone: var(--status-dot-warning); }
+.mark[data-tone='danger'] { --tone: var(--status-dot-error); }
+.close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-right: -5px;
+  border: 0;
+  border-radius: var(--radius-xs, 2px);
+  background: none;
+  color: var(--faint);
+  opacity: 0;
+  cursor: pointer;
+}
+:scope[data-selected] .close { opacity: 0.6; }
+:scope:is(:hover, :focus-within) .close { opacity: 1; }
+.close:hover { background: var(--hover); color: var(--ink); }
+.close:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }

@@ -1,0 +1,89 @@
+/* 蓝图产物控制台顶栏：版本徽标 + 机械工具键 (v3.0.0) */
+:scope {
+  flex: none;
+  min-width: 0;
+  color: var(--text-secondary);
+}
+:scope:has(> .main) {
+  flex: 1;
+}
+.main,
+.panel,
+.lead,
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.main {
+  gap: 12px;
+}
+.panel {
+  height: calc(32px * var(--ui-scale));
+  padding: 0 6px;
+  border-bottom: 1px solid var(--border-default);
+  font-size: calc(12px * var(--ui-scale));
+}
+.lead {
+  flex: 1;
+}
+.tools {
+  flex: none;
+}
+button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: calc(28px * var(--ui-scale));
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs, 2px);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: calc(13px * var(--ui-scale));
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.panel button {
+  height: calc(24px * var(--ui-scale));
+  padding: 0 5px;
+  font-size: calc(12px * var(--ui-scale));
+}
+button:hover,
+button[aria-pressed='true'] {
+  border-color: var(--border-default);
+  background: var(--hover);
+  color: var(--text-primary);
+}
+button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.word {
+  display: none;
+}
+[data-room='wide'] [data-kc-action='present'] .word {
+  display: inline;
+}
+.version {
+  padding: 0 6px;
+  border-color: var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-code);
+  font-size: calc(11px * var(--ui-scale));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.version[data-tone='earlier'] {
+  border-color: color-mix(in srgb, var(--attention) 45%, transparent);
+  color: var(--attention);
+}
+.version[data-tone='new'] {
+  border-color: color-mix(in srgb, var(--primary-from) 55%, transparent);
+  color: var(--primary-from);
+}

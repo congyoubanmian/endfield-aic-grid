@@ -1,0 +1,104 @@
+/* 干员执行回执条：机械微动操作键 + 等宽遥测票据元数据 (v3.0.0) */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-height: calc(28px * var(--ui-scale));
+  margin-left: -4px;
+  color: var(--thread-faint);
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+.row > button,
+.meta {
+  opacity: 0;
+  transition: opacity 0.14s var(--ef-ease);
+}
+.row[data-shown='true'] > button,
+.row[data-shown='true'] > .meta,
+.row:focus-within > button,
+.row:focus-within > .meta {
+  opacity: 1;
+}
+button {
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs, 2px);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+}
+.act {
+  width: calc(26px * var(--ui-scale));
+  height: calc(26px * var(--ui-scale));
+}
+button:hover,
+[data-popup-open] {
+  border-color: var(--border-default);
+  background: var(--thread-hover);
+  color: var(--thread-ink);
+}
+.act[data-copied='true'] {
+  border-color: color-mix(in srgb, var(--success) 48%, transparent);
+  background: var(--success-tint);
+  color: var(--success);
+}
+button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 5px;
+  font-family: var(--font-code);
+  font-size: calc(11px * var(--ui-scale));
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+.tick {
+  width: 4px;
+  height: 4px;
+  background: var(--primary-from);
+  transform: rotate(45deg);
+  opacity: 0.72;
+}
+.sep {
+  color: var(--border-strong);
+}
+.at::first-letter {
+  text-transform: uppercase;
+}
+.cost {
+  width: auto;
+  height: calc(20px * var(--ui-scale));
+  padding: 0 6px;
+  border-color: var(--border-subtle);
+  background: color-mix(in srgb, var(--bg-subtle) 65%, transparent);
+  color: var(--thread-muted);
+  font-family: var(--font-code);
+  font-weight: 600;
+}
+.cost:hover {
+  border-color: var(--primary-from);
+  color: var(--thread-ink);
+}
+.ended {
+  color: var(--thread-muted);
+  font-size: var(--text-small);
+}
+.error {
+  min-width: 0;
+  margin-left: 8px;
+  overflow: hidden;
+  color: var(--danger);
+  text-overflow: ellipsis;
+}

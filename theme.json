@@ -2,9 +2,9 @@
   "kettuTheme": 2,
   "name": "Endfield AIC Grid",
   "author": "Endfield AIC Community",
-  "version": "2.8.3",
+  "version": "3.0.0",
   "license": "MIT",
-  "description": "明日方舟：终末地风格集成工业满配主题（v2.8）。含 24 套工业组件、270 全量官方色板（覆盖 Mermaid 蓝图/Diff/Bot/项目色）、40 枚深色专用倒角图标、四号谷地/武陵/工业三期/帝江号日夜风景、纸墨直角变体与桌面/手机全栈适配。",
+  "description": "明日方舟：终末地风格协议核心电影级旗舰版（v3.0）。含 56 套原生工业组件、8 张 1080p 概念全景原画（四号谷地/武陵/工业三期/帝江号）、48kHz 立体声效、30fps 全息徽章、270 全量色板与 GPU 零卡顿架构，全面适配桌面与移动端。",
   "preview": "assets/preview.png",
   "previews": {
     "light": "assets/preview.png",
@@ -999,7 +999,7 @@
                   "src": "assets/scene/industrial-phone-light.png",
                   "fit": "contain",
                   "position": "bottom",
-                  "opacity": 0.44
+                  "opacity": 0.62
                 },
                 "composer": {
                   "src": "assets/bg/composer-industrial-light.png"
@@ -1012,7 +1012,7 @@
                   "src": "assets/scene/industrial-phone-dark.png",
                   "fit": "contain",
                   "position": "bottom",
-                  "opacity": 0.44
+                  "opacity": 0.56
                 },
                 "composer": {
                   "src": "assets/bg/composer-industrial-dark.png"
@@ -1119,7 +1119,7 @@
                   "src": "assets/scene/valley-phone-light.png",
                   "fit": "contain",
                   "position": "bottom",
-                  "opacity": 0.44
+                  "opacity": 0.62
                 },
                 "composer": {
                   "src": "assets/bg/composer-valley-light.png"
@@ -1151,7 +1151,7 @@
                   "src": "assets/scene/valley-phone-dark.png",
                   "fit": "contain",
                   "position": "bottom",
-                  "opacity": 0.44
+                  "opacity": 0.56
                 },
                 "composer": {
                   "src": "assets/bg/composer-valley-dark.png"
@@ -1210,7 +1210,7 @@
                   "src": "assets/scene/wuling-phone-light.png",
                   "fit": "contain",
                   "position": "bottom",
-                  "opacity": 0.44
+                  "opacity": 0.62
                 },
                 "composer": {
                   "src": "assets/bg/composer-wuling-light.png"
@@ -1242,7 +1242,7 @@
                   "src": "assets/scene/wuling-phone-dark.png",
                   "fit": "contain",
                   "position": "bottom",
-                  "opacity": 0.44
+                  "opacity": 0.56
                 },
                 "composer": {
                   "src": "assets/bg/composer-wuling-dark.png"
@@ -1301,7 +1301,7 @@
                   "src": "assets/scene/industrial-phone-light.png",
                   "fit": "contain",
                   "position": "bottom",
-                  "opacity": 0.44
+                  "opacity": 0.62
                 },
                 "composer": {
                   "src": "assets/bg/composer-industrial-light.png"
@@ -1333,7 +1333,7 @@
                   "src": "assets/scene/industrial-phone-dark.png",
                   "fit": "contain",
                   "position": "bottom",
-                  "opacity": 0.44
+                  "opacity": 0.56
                 },
                 "composer": {
                   "src": "assets/bg/composer-industrial-dark.png"
@@ -1392,7 +1392,7 @@
                   "src": "assets/scene/dijiang-phone-light.png",
                   "fit": "contain",
                   "position": "bottom",
-                  "opacity": 0.44
+                  "opacity": 0.62
                 },
                 "composer": {
                   "src": "assets/bg/composer-dijiang-light.png"
@@ -1424,7 +1424,7 @@
                   "src": "assets/scene/dijiang-phone-dark.png",
                   "fit": "contain",
                   "position": "bottom",
-                  "opacity": 0.44
+                  "opacity": 0.56
                 },
                 "composer": {
                   "src": "assets/bg/composer-dijiang-dark.png"
@@ -1733,7 +1733,7 @@
         "src": "assets/scene/valley-phone-light.png",
         "fit": "contain",
         "position": "bottom",
-        "opacity": 0.44
+        "opacity": 0.62
       },
       "thread": {
         "src": "assets/bg/blueprint-light.png",
@@ -2072,7 +2072,7 @@
         "src": "assets/scene/valley-phone-dark.png",
         "fit": "contain",
         "position": "bottom",
-        "opacity": 0.44
+        "opacity": 0.56
       },
       "thread": {
         "src": "assets/bg/blueprint-dark.png",
@@ -2363,7 +2363,15 @@
   "locales": {
     "zh-CN": {
       "name": "终末地工业 · Endfield AIC Grid",
-      "description": "终末地非官方主题，含武陵三期、总控中枢、纸墨变体与等高线。"
+      "description": "终末地协议核心电影级旗舰版：56 套工业原生组件、8 张 1080p 概念全景原画、48kHz 立体声效、GPU 零卡顿动效与双端适配。"
+    },
+    "zh-TW": {
+      "name": "終末地工業 · Endfield AIC Grid",
+      "description": "《明日方舟：終末地》協議核心電影級旗艦版：56 套工業原生元件、8 張概念全景原畫、48kHz 立體聲效與 GPU 零卡頓動效。"
+    },
+    "ja": {
+      "name": "エンドフィールド工業 · Endfield AIC Grid",
+      "description": "『アークナイツ：エンドフィールド』プロトコルコア完全版。56種の工業UIコンポーネント、8種の概念パノラマ背景、48kHzステレオ音響・GPU最適化。"
     }
   }
 }
