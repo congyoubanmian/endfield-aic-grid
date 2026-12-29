@@ -1,6 +1,6 @@
 # 终末地工业 · Endfield AIC Grid
 
-[English](README.md) · [下载 v4.0.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v4.0.0) · [SCADA 插件](https://github.com/congyoubanmian/endfield-aic-scada) · [干员头像包](https://github.com/congyoubanmian/endfield-aic-avatars) · [遥测卡片](https://github.com/congyoubanmian/endfield-aic-telemetry)
+[English](README.md) · [下载 v4.1.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v4.1.0) · [SCADA 插件](https://github.com/congyoubanmian/endfield-aic-scada) · [干员头像包](https://github.com/congyoubanmian/endfield-aic-avatars) · [遥测卡片](https://github.com/congyoubanmian/endfield-aic-telemetry)
 
 这是一款受《明日方舟：终末地》启发的非官方 Kettu 主题。桌面端执行任务时，输入框上方会出现输电载具、水滴或轨道信号。等待授权时，传送带停下，闸门亮起。
 
@@ -29,6 +29,16 @@
 | **[Endfield AIC Grid SCADA](https://github.com/congyoubanmian/endfield-aic-scada)** | 插件（`v1.0.0`） | 实时 `kW` 电网调度中枢、待批闸门告警、订阅额度与 24h Token 通量 |
 | **[Endfield AIC Operators & Facilities](https://github.com/congyoubanmian/endfield-aic-avatars)** | 头像包（`v1.0.0`） | 16 款塔卫二干员、等轴测硬件与战区 Bot 头像 × 5 态实时切换 |
 | **[Endfield AIC Grid Telemetry](https://github.com/congyoubanmian/endfield-aic-telemetry)** | 回复卡片（`v1.0.0`） | 对话内可交互 AIC 晶格电表遥测面板，支持战区配色、状态筛选与节点下钻 |
+
+## v4.1.0 20fps 流体实景 & 14 套新组件深度精修版
+
+- **8 套活态实景全景帧率翻倍（20fps × 60 帧无缝流体循环）**：四大区域日夜全景全部升级为 3.0 秒 60 帧流畅动画（双波纹武陵息壤水环、帝江号扫描光束、工业三期提纯萤光脉冲、四号谷地航标呼吸与峡谷飘雾），零新增文件（`493 / 500`）、原生 GPU 硬件解码零卡顿。
+- **v4.0.0 新增 14 套原生组件全面深检修复**：
+  - 修复 `ui.button` 中 `[aria-expanded="true"]` / `[aria-pressed="true"]` 误覆盖主按钮与危险按钮背景对比度的问题，并补充主按钮按下态高亮内框。
+  - 修复 `menu.account` 主操作按钮悬停被洗成浅灰底的问题，补充不被切角裁切的内嵌焦点环。
+  - 收紧 `composer.tools` 弹窗打开态选择器，并保持全权限危险标签悬停高对比度。
+  - 优化 `ui.avatar` 的 Bot 头像边框圆角（去掉切角裁剪），确保配套 **终末地 5 态 Bot 头像包** 的旋转外环与右下角状态徽章 100% 完整无裁切。
+  - 为 `ui.input` 补充错误态聚焦红框，为 `ui.input` 与 `settings.item` 补充 `prefers-reduced-motion` 与聚焦导轨保护。
 
 ## v4.0.0 活态塔卫二 · 70/70 全槽位 100% 满贯版
 

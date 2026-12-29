@@ -1,6 +1,6 @@
 # Endfield AIC Grid
 
-[简体中文](README.zh-CN.md) · [Download v4.0.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v4.0.0) · [SCADA Plugin](https://github.com/congyoubanmian/endfield-aic-scada) · [Avatar Pack](https://github.com/congyoubanmian/endfield-aic-avatars) · [Telemetry Card](https://github.com/congyoubanmian/endfield-aic-telemetry)
+[简体中文](README.zh-CN.md) · [Download v4.1.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v4.1.0) · [SCADA Plugin](https://github.com/congyoubanmian/endfield-aic-scada) · [Avatar Pack](https://github.com/congyoubanmian/endfield-aic-avatars) · [Telemetry Card](https://github.com/congyoubanmian/endfield-aic-telemetry)
 
 An unofficial Kettu theme inspired by the power network and landscapes of *Arknights: Endfield*. A task in progress sends a carrier along the composer rail. A pending permission stops the flow and lights the gate.
 
@@ -29,6 +29,16 @@ Pair this theme with the companion plugin and Bot avatar pack for the complete T
 | **[Endfield AIC Grid SCADA](https://github.com/congyoubanmian/endfield-aic-scada)** | Plugin (`v1.0.0`) | Live `kW` power-grid SCADA console, approval gate monitor, subscription quotas & 24h token flux |
 | **[Endfield AIC Operators & Facilities](https://github.com/congyoubanmian/endfield-aic-avatars)** | Avatar Pack (`v1.0.0`) | 16 Talos-II Bot avatars (isometric hardware, operator crests & sectors) × 5 live states |
 | **[Endfield AIC Grid Telemetry](https://github.com/congyoubanmian/endfield-aic-telemetry)** | Reply Card (`v1.0.0`) | Interactive Talos-II segmented power-grid telemetry reply card with filters & drill-down |
+
+## Fluid Panorama & Component Polish v4.1.0
+
+- **2× smoother live Talos-II panoramas (20fps × 60-frame seamless loops)**: Doubles the frame rate of all 8 desktop panoramas (Valley IV, Wuling, Industrial Phase III, Dijiang × day/night) with smoother dual-ripple Xiranite waves, sweeping orbital beams, and drifting canyon mist while keeping 0 extra files (`493 / 500`) and full GPU hardware decoding.
+- **Full audit & polish across v4.0.0's 14 new native components**:
+  - Fixes `ui.button` where `[aria-expanded="true"]` / `[aria-pressed="true"]` could wash out `primary`/`danger` button contrast, and adds dedicated pressed highlights.
+  - Fixes `menu.account` primary action hover/focus contrast and chamfer-safe inset focus ring.
+  - Tightens `composer.tools` popup-open selectors and preserves full-access danger badge contrast on hover.
+  - Refines `ui.avatar` Bot frame to preserve full outer status rings and badges from the companion **Endfield AIC Operators & Facilities** 5-state Bot Avatar Pack without corner clipping.
+  - Adds invalid-state focus rings and `prefers-reduced-motion` guards to `ui.input` and `settings.item`.
 
 ## Live Talos-II & 70/70 Full Coverage Edition v4.0.0
 

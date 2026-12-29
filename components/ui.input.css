@@ -14,6 +14,13 @@
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 22%, transparent);
 }
 :scope[data-invalid] { border-color: var(--danger); }
+:scope[data-invalid]:focus-within {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--danger) 24%, transparent);
+}
 :scope[data-disabled] { opacity: 0.42; }
-.field { flex: 1 1 0; }
+.field { flex: 1 1 0; min-width: 0; }
 .field[data-lines='true'] { padding: 8px 0; }
+@media (prefers-reduced-motion: reduce) {
+  :scope { transition: none; }
+}

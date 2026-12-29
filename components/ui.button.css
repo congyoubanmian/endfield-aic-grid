@@ -45,10 +45,14 @@
 }
 :scope[data-variant='ghost'],
 :scope[data-variant='quiet'] { color: var(--button-ghost-fg); }
+:scope[data-variant='primary']:is([aria-expanded='true'], [aria-pressed='true']) {
+  background: linear-gradient(to bottom, var(--primary-hover-to), var(--primary-hover-from));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--primary-highlight) 85%, transparent);
+}
 :scope[data-variant='ghost']:hover:not(:disabled),
 :scope[data-variant='quiet']:hover:not(:disabled),
-:scope[aria-expanded='true'],
-:scope[aria-pressed='true'] {
+:scope[data-variant='ghost']:is([aria-expanded='true'], [aria-pressed='true']),
+:scope[data-variant='quiet']:is([aria-expanded='true'], [aria-pressed='true']) {
   background-color: var(--button-ghost-hover-bg);
   color: var(--ink);
 }

@@ -35,7 +35,8 @@
 }
 .add:hover,
 .mode:hover,
-[data-popup-open] {
+.add[data-popup-open],
+.mode[data-popup-open] {
   border-color: var(--border-default);
   background: var(--composer-hover-fill);
   color: var(--composer-ink);
@@ -49,8 +50,9 @@
   opacity: 0.42;
   cursor: default;
 }
-.mode[data-full='true'] {
-  border-color: color-mix(in srgb, var(--danger) 42%, transparent);
+.mode[data-full='true'],
+.mode[data-full='true']:hover {
+  border-color: color-mix(in srgb, var(--danger) 48%, transparent);
   background: var(--danger-tint);
   color: var(--danger);
   font-weight: 700;

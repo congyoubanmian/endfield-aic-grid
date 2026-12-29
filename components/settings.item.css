@@ -1,10 +1,15 @@
-/* 设置实体条目（Agent / 主机 / 供应商）：工程列表行 + 高亮提示 (v4.0.0) */
+/* 设置实体条目（Agent / 主机 / 供应商）：工程列表行 + 聚焦导轨 (v4.1.0) */
 .item {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
   min-height: calc(58px * var(--ui-scale));
   padding: 10px 14px 10px 16px;
+  transition: background-color 0.12s;
+}
+.item:focus-within {
+  box-shadow: inset 2.5px 0 0 var(--primary-from);
 }
 .mark, .end, .more { flex: none; }
 .text { display: grid; flex: 1; gap: 2px; min-width: 0; }
@@ -19,4 +24,7 @@
   .item { flex-wrap: wrap; padding: 12px 14px; }
   .text { flex-basis: calc(100% - 52px); }
   .end { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .item { transition: none; }
 }

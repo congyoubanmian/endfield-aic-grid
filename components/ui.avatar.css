@@ -1,4 +1,4 @@
-/* 干员与 Bot 头像框：工业切角方盾 + 清晰边框 (v4.0.0) */
+/* 干员与 Bot 头像框：精密圆角框（保留 5 态 Bot 头像完整外环与状态徽标）(v4.1.0) */
 .picture {
   width: 100%;
   height: 100%;
@@ -7,7 +7,6 @@
   box-shadow: inset 0 0 0 1px var(--border-default);
 }
 .picture[data-kind='bot'] {
-  border-radius: var(--radius-sm, 4px);
+  border-radius: var(--radius-md, 6px);
   box-shadow: inset 0 0 0 1px var(--border-strong);
-  clip-path: var(--ef-btn-cut, none);
 }
