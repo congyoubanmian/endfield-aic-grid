@@ -1,0 +1,60 @@
+/* 输入控制台底行工具轨：机械添加键 + 权限档位指示 + 调度钮与急停键对接 (v4.0.0) */
+:scope {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+}
+.add,
+.mode {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: calc(28px * var(--ui-scale));
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs, 2px);
+  background: none;
+  color: var(--composer-muted);
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+}
+.add {
+  width: calc(28px * var(--ui-scale));
+  border-color: var(--border-subtle);
+  background: color-mix(in srgb, var(--bg-subtle) 65%, transparent);
+}
+.mode {
+  padding: 0 8px;
+}
+.add:hover,
+.mode:hover,
+[data-popup-open] {
+  border-color: var(--border-default);
+  background: var(--composer-hover-fill);
+  color: var(--composer-ink);
+}
+.add:focus-visible,
+.mode:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.add:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.mode[data-full='true'] {
+  border-color: color-mix(in srgb, var(--danger) 42%, transparent);
+  background: var(--danger-tint);
+  color: var(--danger);
+  font-weight: 700;
+}
+.model {
+  flex: 0 1 auto;
+}

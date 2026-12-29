@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 96" fill="none">
-  <line x1="16" y1="78" x2="124" y2="78" stroke="#3a4250" stroke-width="2"/>
-  <path d="M36 78 L42 28 M52 78 L46 28 M32 38 H56" stroke="#9ba3b0" stroke-width="2.2"/>
-  <path d="M88 78 L94 28 M104 78 L98 28 M84 38 H108" stroke="#9ba3b0" stroke-width="2.2"/>
-  <path d="M56 38 Q70 54 84 38" stroke="#f5e600" stroke-width="2" stroke-dasharray="4 3"/>
-  <polygon points="44,18 49,24 44,30 39,24" fill="#f5e600"/>
-  <polygon points="96,18 101,24 96,30 91,24" fill="#38d4e6"/>
-</svg>

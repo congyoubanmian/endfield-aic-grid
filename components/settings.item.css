@@ -1,0 +1,22 @@
+/* 设置实体条目（Agent / 主机 / 供应商）：工程列表行 + 高亮提示 (v4.0.0) */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: calc(58px * var(--ui-scale));
+  padding: 10px 14px 10px 16px;
+}
+.mark, .end, .more { flex: none; }
+.text { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.name {
+  color: var(--strong);
+  font-size: calc(13px * var(--ui-scale));
+  font-weight: 700;
+  line-height: calc(20px * var(--ui-scale));
+}
+.more { color: var(--faint); }
+@container ui-as-main (max-width: 600px) {
+  .item { flex-wrap: wrap; padding: 12px 14px; }
+  .text { flex-basis: calc(100% - 52px); }
+  .end { flex: 1; }
+}

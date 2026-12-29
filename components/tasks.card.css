@@ -1,0 +1,51 @@
+/* 工作流产线工单悬浮卡：菱形工序节点 + 等宽参数清单 (v4.0.0) */
+:scope {
+  display: grid;
+  color: var(--text-secondary);
+  font-size: calc(12px * var(--ui-scale));
+}
+.head, li, dl div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.head b, .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.head b { color: var(--text-primary); font-size: calc(13.5px * var(--ui-scale)); font-weight: 700; }
+.head span, dt { flex: none; color: var(--text-tertiary); font-family: var(--font-code); font-variant-numeric: tabular-nums; }
+ol {
+  display: grid;
+  gap: 5px;
+  margin: 10px 0;
+  padding: 10px 0;
+  border: dashed var(--border-default);
+  border-width: 1px 0;
+  list-style: none;
+}
+li { color: var(--text-tertiary); }
+li[data-state='done'] { color: var(--text-secondary); }
+li[data-current='true'] { color: var(--text-primary); font-weight: 700; }
+li i {
+  flex: none;
+  box-sizing: border-box;
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid var(--border-strong);
+  transform: rotate(45deg);
+}
+li[data-state='done'] i { border-color: var(--success); background: var(--success); }
+li[data-state='running'] i { border-color: var(--primary-from); background: var(--primary-from); }
+li[data-state='needs_you'] i { border-color: var(--warning); background: var(--warning); }
+li[data-state='error'] i { border-color: var(--danger); background: var(--danger); }
+li[data-state='needs_you'] .word { color: var(--warning); font-weight: 600; }
+li[data-state='error'] .word { color: var(--danger); font-weight: 600; }
+dl { display: grid; gap: 5px; margin: 0; }
+dl div { justify-content: space-between; }
+dd { overflow: hidden; margin: 0; text-overflow: ellipsis; white-space: nowrap; }
+dd[data-code='true'] {
+  padding: 0 5px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs, 2px);
+  background: var(--bg-subtle);
+  font-family: var(--font-code);
+}

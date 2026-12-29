@@ -1,6 +1,6 @@
 # 终末地工业 · Endfield AIC Grid
 
-[English](README.md) · [下载 v3.0.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v3.0.0)
+[English](README.md) · [下载 v4.0.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v4.0.0)
 
 这是一款受《明日方舟：终末地》启发的非官方 Kettu 主题。桌面端执行任务时，输入框上方会出现输电载具、水滴或轨道信号。等待授权时，传送带停下，闸门亮起。
 
@@ -18,6 +18,12 @@
 | 武陵城 | 武陵息壤青 | 武陵柔和 | 息壤水流与稳定环 |
 | 武陵工业三期 | 提纯息壤青 | 武陵柔和 | 多口暗管与提纯阵列 |
 | 帝江号 | 帝江轨道蓝 | 帝江精密 | 轨道扫描 |
+
+## v4.0.0 活态塔卫二 · 70/70 全槽位 100% 满贯版
+
+- **70 / 70 官方原生组件槽 100% 满贯覆盖**：补齐最后 14 套组件（`composer.tools`、`tasks.card`、`browser.bar`、`settings.frame/row/item`、`menu.account`、`sidebar.account/pages`、`ui.button/input/avatar`、`window.actions`、`panel.launcher`），全客户端不留一处系统默认控件，严格控制在市场 500 文件上限内（`493 / 500`）。
+- **8 套无缝微动实景全景原画（1600×900 @ 10fps 帧间压缩动态 WebP）**：四大区域日夜全景全部“活起来”——四号谷地铁塔航标呼吸灯与峡谷漂移薄雾、武陵城荡漾扩散的青色息壤水纹波环、工业三期提纯反应槽萤光脉动、帝江号扫描轨道光束与全息环，8 套总计仅 1.49 MB，原生硬件解码零卡顿。
+- **侧栏竖版电影级原画 + 4 套等轴测全息空状态插画**：原地替换侧栏左下角旧 1 KB 简笔 SVG 与 4 组空状态图，升级为定制瑞士工业等轴测硬件插画（协议核心、80m 轨道中继、AIC 遥测示波模块、帝江号前线终端），深浅双色无缝悬浮。
 
 ## v3.0.0 协议核心电影级旗舰版（56 套原生组件 + 8 张概念全景原画 + 48kHz 立体声效 + GPU 零卡顿）
 

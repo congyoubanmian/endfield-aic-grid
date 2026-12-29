@@ -1,0 +1,53 @@
+/* 侧面板模块启动条目：左侧高亮锁条 + 机械键帽快捷键 (v4.0.0) */
+:scope {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: calc(34px * var(--ui-scale));
+  padding: 0 9px;
+  border-radius: var(--radius-xs, 2px);
+  color: var(--muted);
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 0.12s, color 0.12s;
+}
+:scope:hover,
+:scope:focus-visible {
+  background: var(--hover);
+  box-shadow: inset 2.5px 0 0 var(--primary-from);
+  color: var(--ink);
+}
+:scope:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+:scope[aria-disabled='true'] { background: none; box-shadow: none; color: var(--faint); }
+.icon { flex: none; color: var(--icon-default); }
+:scope[aria-disabled='true'] .icon { opacity: 0.45; }
+.name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:scope[aria-disabled='true'] .name { flex: none; }
+.why { flex: 1; min-width: 0; text-align: right; }
+.why, .open { color: var(--faint); font-family: var(--font-code); font-size: calc(11px * var(--ui-scale)); }
+.live {
+  padding: 1px 6px;
+  border: 1px solid color-mix(in srgb, var(--attention) 42%, transparent);
+  border-radius: var(--radius-xs, 2px);
+  background: var(--warning-tint);
+  color: var(--attention);
+  font-family: var(--font-code);
+  font-size: calc(10.5px * var(--ui-scale));
+  font-weight: 700;
+}
+kbd {
+  display: grid;
+  place-items: center;
+  min-width: calc(19px * var(--ui-scale));
+  height: calc(19px * var(--ui-scale));
+  padding: 0 5px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-xs, 2px);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-code);
+  font-size: var(--text-hint);
+  font-weight: 700;
+}

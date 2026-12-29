@@ -1,5 +1,5 @@
-/* 终末地工业 · Endfield AIC Grid v3.0.0
- * 明日方舟：终末地风格协议核心电影级旗舰版（56 套原生组件 + 8 张 1080p 概念全景原画 + 48kHz 立体声效 + GPU 零卡顿架构）
+/* 终末地工业 · Endfield AIC Grid v4.0.0
+ * 明日方舟：终末地协议核心活态满贯版（70/70 全槽位 100% 覆盖 + 8 套微动实景原画 + 侧栏/空状态 3A 原画 + 48kHz 立体声效 + GPU 零卡顿）
  * 字体 Chakra Petch (SIL OFL 1.1) 已在 theme.json 注册，中文字体自动回退系统黑体。
  */
 
@@ -30,10 +30,10 @@
   --ef-tier-thermal: url('assets/scene/tier-thermal.svg');
   --ef-tier-pac: url('assets/scene/tier-pac.svg');
   --ef-tier-xiranite: url('assets/scene/tier-xiranite.svg');
-  --ef-art-grid: url('assets/scene/empty-grid-light.svg');
-  --ef-art-relay: url('assets/scene/empty-relay-light.svg');
-  --ef-art-meter: url('assets/scene/empty-meter-light.svg');
-  --ef-art-terminal: url('assets/scene/empty-terminal-light.svg');
+  --ef-art-grid: url('assets/scene/empty-grid-light.webp');
+  --ef-art-relay: url('assets/scene/empty-relay-light.webp');
+  --ef-art-meter: url('assets/scene/empty-meter-light.webp');
+  --ef-art-terminal: url('assets/scene/empty-terminal-light.webp');
   --ef-alert: url('assets/run/alert.webp');
   /* 电网四档负荷表 */
   --ef-gauge: #1b8a56;
@@ -49,10 +49,10 @@
 :root:root[data-theme='dark'] {
   --ef-cyan: #38d4e6;
   --ef-steel: #9ba3b0;
-  --ef-art-grid: url('assets/scene/empty-grid-dark.svg');
-  --ef-art-relay: url('assets/scene/empty-relay-dark.svg');
-  --ef-art-meter: url('assets/scene/empty-meter-dark.svg');
-  --ef-art-terminal: url('assets/scene/empty-terminal-dark.svg');
+  --ef-art-grid: url('assets/scene/empty-grid-dark.webp');
+  --ef-art-relay: url('assets/scene/empty-relay-dark.webp');
+  --ef-art-meter: url('assets/scene/empty-meter-dark.webp');
+  --ef-art-terminal: url('assets/scene/empty-terminal-dark.webp');
   --ef-gauge: #34d399;
   --ef-gauge-mid: #f5e600;
   --ef-gauge-high: #ff9e2c;
@@ -107,43 +107,43 @@
 /* ===== 2. 塔卫二四大区域电影级全景原画（桌面 1080p 羽化 WebP 接管 + 隐藏手机位图） ===== */
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/valley-']) ~ * .ui-as-app {
   --ef-land: url('assets/scene/valley-light.webp');
-  --ef-side: url('assets/scene/valley-side-light.svg');
+  --ef-side: url('assets/scene/valley-side-light.webp');
   --ef-sky: linear-gradient(to bottom, #f3f3ee 0%, #eaeae2 68%, #dfe1d8 100%);
 }
 :root:root[data-theme='dark'] .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/valley-']) ~ * .ui-as-app {
   --ef-land: url('assets/scene/valley-dark.webp');
-  --ef-side: url('assets/scene/valley-side-dark.svg');
+  --ef-side: url('assets/scene/valley-side-dark.webp');
   --ef-sky: linear-gradient(to bottom, #121417 0%, #151920 68%, #101318 100%);
 }
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/wuling-']) ~ * .ui-as-app {
   --ef-land: url('assets/scene/wuling-light.webp');
-  --ef-side: url('assets/scene/wuling-side-light.svg');
+  --ef-side: url('assets/scene/wuling-side-light.webp');
   --ef-sky: linear-gradient(to bottom, #eef3f2 0%, #e1ecea 68%, #d2e3e1 100%);
 }
 :root:root[data-theme='dark'] .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/wuling-']) ~ * .ui-as-app {
   --ef-land: url('assets/scene/wuling-dark.webp');
-  --ef-side: url('assets/scene/wuling-side-dark.svg');
+  --ef-side: url('assets/scene/wuling-side-dark.webp');
   --ef-sky: linear-gradient(to bottom, #10171a 0%, #122026 68%, #0e181c 100%);
 }
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/dijiang-']) ~ * .ui-as-app {
   --ef-land: url('assets/scene/dijiang-light.webp');
-  --ef-side: url('assets/scene/dijiang-side-light.svg');
+  --ef-side: url('assets/scene/dijiang-side-light.webp');
   --ef-sky: linear-gradient(to bottom, #f0f1f3 0%, #e5e7eb 70%, #d8dce2 100%);
 }
 :root:root[data-theme='dark'] .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/dijiang-']) ~ * .ui-as-app {
   --ef-land: url('assets/scene/dijiang-dark.webp');
-  --ef-side: url('assets/scene/dijiang-side-dark.svg');
+  --ef-side: url('assets/scene/dijiang-side-dark.webp');
   --ef-sky: linear-gradient(to bottom, #101216 0%, #161a22 70%, #11151d 100%);
 }
 
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/industrial-']) ~ * .ui-as-app {
   --ef-land: url('assets/scene/industrial-light.webp');
-  --ef-side: url('assets/scene/wuling-side-light.svg');
+  --ef-side: url('assets/scene/wuling-side-light.webp');
   --ef-sky: linear-gradient(to bottom, #eff5ef 0%, #e2eee7 68%, #d1e4dc 100%);
 }
 :root:root[data-theme='dark'] .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/industrial-']) ~ * .ui-as-app {
   --ef-land: url('assets/scene/industrial-dark.webp');
-  --ef-side: url('assets/scene/wuling-side-dark.svg');
+  --ef-side: url('assets/scene/wuling-side-dark.webp');
   --ef-sky: linear-gradient(to bottom, #101816 0%, #12231f 68%, #0e1c19 100%);
 }
 
@@ -165,11 +165,11 @@
     linear-gradient(
       to bottom,
       var(--bg-sidebar) 0,
-      var(--bg-sidebar) calc(100% - 210px),
-      color-mix(in srgb, var(--bg-sidebar) 78%, transparent) calc(100% - 140px),
-      color-mix(in srgb, var(--bg-sidebar) 36%, transparent) 100%
+      var(--bg-sidebar) calc(100% - 230px),
+      color-mix(in srgb, var(--bg-sidebar) 80%, transparent) calc(100% - 150px),
+      color-mix(in srgb, var(--bg-sidebar) 28%, transparent) 100%
     ),
-    var(--ef-side) no-repeat center bottom / 150px auto,
+    var(--ef-side) no-repeat center bottom / 100% auto,
     var(--bg-sidebar) !important;
 }
 

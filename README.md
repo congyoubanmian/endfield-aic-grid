@@ -1,6 +1,6 @@
 # Endfield AIC Grid
 
-[简体中文](README.zh-CN.md) · [Download v3.0.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v3.0.0)
+[简体中文](README.zh-CN.md) · [Download v4.0.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v4.0.0)
 
 An unofficial Kettu theme inspired by the power network and landscapes of *Arknights: Endfield*. A task in progress sends a carrier along the composer rail. A pending permission stops the flow and lights the gate.
 
@@ -18,6 +18,12 @@ Open **Sector & Presets** and choose **Set · Wuling** to try the look above. Ch
 | Wuling | Xiranite cyan | Soft corners | Water and resonance rings |
 | Wuling Industrial III | Purification teal | Soft corners | Multi-port conduits |
 | Dijiang | Orbital blue | Precision corners | Orbital scan |
+
+## Live Talos-II & 70/70 Full Coverage Edition v4.0.0
+
+- **70 / 70 Kettu native component slots — 100% coverage**: Completes the final 14 native components (`composer.tools`, `tasks.card`, `browser.bar`, `settings.frame`, `settings.row`, `settings.item`, `menu.account`, `sidebar.account`, `sidebar.pages`, `ui.button`, `ui.input`, `ui.avatar`, `window.actions`, `panel.launcher`), leaving zero unstyled system widgets across the entire Kettu desktop app while staying inside the 500-file Marketplace ceiling (`493 / 500`).
+- **8 seamless looping live atmospheric panoramas (1600×900 @ 10fps delta-compressed animated WebP)**: Upgrades all 4 regions × day/night into living Talos-II vistas — pulsing pylon aviation beacons & drifting canyon mist (Valley IV), expanding cyan Xiranite water resonance rings (Wuling), glowing purification vats & mist (Industrial III), and sweeping orbital-blue docking beacons & telemetry arcs (Dijiang) — in just 1.49 MB total with hardware decoding.
+- **AAA sidebar vertical artworks & 4 isometric holographic empty-state emblems**: Replaces the legacy 1 KB wireframe sidebar SVGs and empty-state SVGs with full-detail feathered concept-art verticals and custom Swiss-industrial isometric hardware illustrations (`Protocol Anchor Core`, `80m Orbital Relay`, `AIC Telemetry Module`, `Dijiang Field Terminal`) for both light and dark modes.
 
 ## Protocol Core Cinematic Edition v3.0.0 (56 Native Components + 8 AAA Concept-Art Vistas + Studio Audio + Zero-Jank GPU)
 

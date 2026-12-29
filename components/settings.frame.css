@@ -1,0 +1,42 @@
+/* 设置中心主框架：顶部信号色压条 + 锐利工程机箱边框 (v4.0.0) */
+:scope {
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--primary-from);
+  border-radius: var(--radius-dialog, 8px);
+  background: var(--panel);
+  box-shadow: var(--settings-drop);
+}
+:scope[data-phone-view] {
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.nav, .page { display: flex; min-height: 0; }
+.nav { flex: none; }
+.page { flex: 1; }
+:scope[data-phone-view] .nav { flex-direction: column; }
+:scope[data-phone-view='list'] .nav { flex: 1; }
+:scope[data-phone-view='list'] .page,
+:scope[data-phone-view='page'] .nav { display: none; }
+.close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: calc(28px * var(--ui-scale));
+  height: calc(28px * var(--ui-scale));
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs, 2px);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.close:hover {
+  border-color: var(--border-default);
+  background: var(--hover);
+  color: var(--ink);
+}
+.close:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

@@ -1,0 +1,72 @@
+/* 管理员档案账户菜单：顶部信号条 + 切角身份卡 + 等宽配额数值 (v4.0.0) */
+.card {
+  max-height: calc(100dvh - 115px);
+  padding: 5px;
+  overflow-y: auto;
+  border: 1px solid var(--border-strong);
+  border-top: 2.5px solid var(--primary-from);
+  border-radius: var(--radius-card, 6px);
+  background: var(--popover);
+  box-shadow: var(--menu-ring), var(--elevation-popover);
+  color: var(--text-primary);
+  font-size: var(--ui-size);
+}
+.who, .entry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-xs, 2px);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.who { padding: 7px 8px; }
+.who[data-kc-action]:hover,
+.who:focus-visible,
+.entry:hover,
+.entry:focus-visible {
+  outline: none;
+  background: var(--bg-selected);
+  box-shadow: inset 2px 0 0 var(--primary-from);
+}
+.picture {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm, 4px);
+}
+.text { display: grid; flex: 1; min-width: 0; }
+.name { display: flex; align-items: center; gap: 6px; min-width: 0; }
+b, .line, .label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+b { font-weight: 700; }
+.line { color: var(--text-tertiary); font-family: var(--font-code); font-size: calc(11px * var(--ui-scale)); }
+.go { color: var(--primary-from); opacity: 0; transition: opacity 0.12s; }
+.who[data-kc-action]:hover .go { opacity: 1; }
+.group {
+  margin: 5px -5px 0;
+  padding: 5px 5px 0;
+  border-top: 1px dashed var(--border-subtle);
+}
+.group[data-note] { margin-top: 0; border-top: 0; }
+.entry { height: var(--sidebar-row-height); padding: 0 8px; }
+.icon { flex: none; width: 16px; color: var(--icon-default); }
+.label { flex: 1; font-weight: 500; }
+p { margin: 0; padding: 0 8px 10px; color: var(--text-secondary); font-size: var(--text-small); }
+.value { color: var(--text-secondary); font-family: var(--font-code); font-weight: 600; font-variant-numeric: tabular-nums; }
+.value[data-level='high'] { color: var(--warning); }
+.value[data-level='full'] { color: var(--danger); }
+.faint, small { color: var(--text-disabled); font-family: var(--font-code); font-size: inherit; }
+.entry[data-look] { justify-content: center; background: var(--bg-selected); }
+.entry[data-look] .label { flex: none; }
+.entry[data-look='primary'] {
+  background: var(--primary-from);
+  color: var(--primary-foreground);
+  font-weight: 700;
+  clip-path: var(--ef-btn-cut, none);
+}

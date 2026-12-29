@@ -2,9 +2,9 @@
   "kettuTheme": 2,
   "name": "Endfield AIC Grid",
   "author": "Endfield AIC Community",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "license": "MIT",
-  "description": "明日方舟：终末地风格协议核心电影级旗舰版（v3.0）。含 56 套原生工业组件、8 张 1080p 概念全景原画（四号谷地/武陵/工业三期/帝江号）、48kHz 立体声效、30fps 全息徽章、270 全量色板与 GPU 零卡顿架构，全面适配桌面与移动端。",
+  "description": "明日方舟：终末地活态满贯旗舰版（v4.0）。实现 70/70 全槽位 100% 原生组件覆盖、8 套无缝微动 1080p 概念全景原画、侧栏竖版原画与 4 套等轴测全息空状态插画、48kHz 立体声效与 100% GPU 零卡顿架构。",
   "preview": "assets/preview.png",
   "previews": {
     "light": "assets/preview.png",
@@ -2363,15 +2363,15 @@
   "locales": {
     "zh-CN": {
       "name": "终末地工业 · Endfield AIC Grid",
-      "description": "终末地协议核心电影级旗舰版：56 套工业原生组件、8 张 1080p 概念全景原画、48kHz 立体声效、GPU 零卡顿动效与双端适配。"
+      "description": "终末地活态满贯旗舰版：70/70 全槽位 100% 覆盖、8 套微动实景原画、等轴测空状态插画、48kHz 立体声效与双端适配。"
     },
     "zh-TW": {
       "name": "終末地工業 · Endfield AIC Grid",
-      "description": "《明日方舟：終末地》協議核心電影級旗艦版：56 套工業原生元件、8 張概念全景原畫、48kHz 立體聲效與 GPU 零卡頓動效。"
+      "description": "《明日方舟：終末地》活態滿貫旗艦版：70/70 全槽位 100% 覆蓋、8 套微動實景原畫、48kHz 立體聲效與 GPU 零卡頓架構。"
     },
     "ja": {
       "name": "エンドフィールド工業 · Endfield AIC Grid",
-      "description": "『アークナイツ：エンドフィールド』プロトコルコア完全版。56種の工業UIコンポーネント、8種の概念パノラマ背景、48kHzステレオ音響・GPU最適化。"
+      "description": "『アークナイツ：エンドフィールド』完全制覇版。全70種UIコンポーネント100%対応、8種の微動パノラマ背景、48kHz音響・GPU最適化。"
     }
   }
 }

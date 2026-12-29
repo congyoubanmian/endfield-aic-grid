@@ -1,0 +1,103 @@
+/* 全局终末地工业按键：45° 切角主操作键 + 菱形加载核心 + 内嵌焦点环 (v4.0.0) */
+.content { display: contents; }
+:scope {
+  border: 0;
+  border-radius: var(--radius-sm, 4px);
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  transition: background-color 0.12s var(--ef-ease), color 0.12s, transform 0.12s var(--ef-ease);
+}
+:scope:active:not(:disabled) { transform: scale(0.97); }
+:scope:disabled { opacity: 0.4; }
+:scope:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+:scope[data-variant='primary'] {
+  background: linear-gradient(to bottom, var(--primary-to), var(--primary-from));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--primary-highlight) 68%, transparent);
+  color: var(--primary-foreground);
+  font-weight: 700;
+  clip-path: var(--ef-btn-cut, none);
+}
+:scope[data-variant='primary']:hover:not(:disabled) {
+  background: linear-gradient(to bottom, var(--primary-hover-to), var(--primary-hover-from));
+}
+:scope[data-variant='primary']:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--focus), inset 0 0 0 3.5px var(--bg-surface);
+}
+:scope[data-variant='outline'] {
+  background: var(--button-outline-bg);
+  box-shadow: inset 0 0 0 1px var(--border-default);
+  color: var(--button-outline-fg);
+}
+:scope[data-variant='secondary'] {
+  background: var(--ef-control, var(--button-secondary-bg));
+  box-shadow: inset 0 0 0 1px var(--border-default), var(--ef-control-inset, none);
+  color: var(--button-secondary-fg);
+}
+:scope[data-variant='outline']:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+:scope[data-variant='secondary']:hover:not(:disabled) {
+  background: var(--button-secondary-hover-bg);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+:scope[data-variant='ghost'],
+:scope[data-variant='quiet'] { color: var(--button-ghost-fg); }
+:scope[data-variant='ghost']:hover:not(:disabled),
+:scope[data-variant='quiet']:hover:not(:disabled),
+:scope[aria-expanded='true'],
+:scope[aria-pressed='true'] {
+  background-color: var(--button-ghost-hover-bg);
+  color: var(--ink);
+}
+:scope[data-variant='danger'],
+:scope[data-variant='danger-tint'] {
+  background: var(--button-danger-bg);
+  color: var(--button-danger-fg);
+  font-weight: 700;
+  clip-path: var(--ef-btn-cut, none);
+}
+:scope[data-variant='danger']:hover:not(:disabled),
+:scope[data-variant='danger-tint']:hover:not(:disabled) {
+  background: var(--button-danger-hover-bg);
+}
+:scope[data-variant='danger']:focus-visible,
+:scope[data-variant='danger-tint']:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--focus);
+}
+:scope[data-variant='danger-outline'] {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--danger-border, var(--danger));
+  color: var(--danger);
+}
+:scope[data-variant='danger-outline']:hover:not(:disabled) {
+  background: var(--danger-tint);
+}
+:scope[data-danger], :scope[data-danger]:hover { color: var(--danger); }
+:scope[data-variant='link'] {
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+.busy {
+  flex: none;
+  box-sizing: border-box;
+  width: calc(11px * var(--ui-scale));
+  height: calc(11px * var(--ui-scale));
+  border: 1.5px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-top-color: currentColor;
+  border-right-color: currentColor;
+  will-change: transform;
+  animation: ef-btn-spin 1s linear infinite;
+  animation-play-state: var(--ef-play, running);
+}
+@keyframes ef-btn-spin {
+  0% { transform: rotate(45deg); }
+  100% { transform: rotate(405deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :scope { transition: none; }
+  .busy { animation: none; transform: rotate(45deg); will-change: auto; }
+}

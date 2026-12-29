@@ -1,0 +1,19 @@
+/* 终端数据录入框：凹槽工程边框 + 聚焦高对比轮廓 (v4.0.0) */
+:scope {
+  box-sizing: border-box;
+  padding: 0 11px;
+  border: 1px solid var(--border-default, var(--input));
+  border-radius: var(--radius-sm, 4px);
+  background: var(--bg-surface, var(--card));
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--text-primary) 7%, transparent);
+  transition: border-color 0.14s var(--ef-ease), box-shadow 0.14s var(--ef-ease);
+}
+:scope:hover { border-color: var(--border-strong); }
+:scope:focus-within {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 22%, transparent);
+}
+:scope[data-invalid] { border-color: var(--danger); }
+:scope[data-disabled] { opacity: 0.42; }
+.field { flex: 1 1 0; }
+.field[data-lines='true'] { padding: 8px 0; }
