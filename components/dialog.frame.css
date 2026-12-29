@@ -1,7 +1,5 @@
 /* 管理员权限终端弹窗框：顶部按语义亮起工程黄 / 安全绿 / 断闸红信号边条 */
 :scope {
-  position: relative;
-  overflow: hidden;
   border: 1px solid var(--border-strong);
   border-top: 3px solid var(--primary-from);
   border-radius: var(--radius-dialog, 8px);

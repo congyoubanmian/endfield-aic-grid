@@ -56,4 +56,13 @@
     </k-each>
     <span k-if="resets" title="{resets.until | join(' · ')}">{resets.label}</span>
   </div>
+  <div class="foot" k-if="error">
+    <span class="error">{error}</span>
+    <k-part name="help" />
+  </div>
+  <div class="buttons" k-if="place == 'usage' && buttons.length > 0">
+    <k-each of="buttons" as="button">
+      <button k-action="{button.id}">{button.label}</button>
+    </k-each>
+  </div>
 </div>

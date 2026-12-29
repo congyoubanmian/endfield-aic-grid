@@ -3,6 +3,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
   gap: 10px;
+  min-width: 0;
   color: var(--text-secondary);
   font-size: var(--text-small);
 }

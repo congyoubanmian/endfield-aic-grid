@@ -77,3 +77,32 @@ b[data-level='full'] { color: var(--danger); }
 }
 .foot b { margin-left: 5px; color: var(--text-primary); }
 .foot b[data-empty='true'] { color: var(--text-disabled); }
+.error { color: var(--danger); }
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: auto;
+}
+.buttons button {
+  height: calc(26px * var(--ui-scale));
+  padding: 0 10px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xs);
+  background: var(--ef-control, var(--bg-subtle));
+  box-shadow: var(--ef-control-inset, none);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: calc(11.5px * var(--ui-scale));
+  font-weight: 700;
+  cursor: pointer;
+}
+.buttons button:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+.buttons button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

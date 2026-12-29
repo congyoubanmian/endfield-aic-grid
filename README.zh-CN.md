@@ -1,6 +1,6 @@
 # 终末地工业 · Endfield AIC Grid
 
-[English](README.md) · [下载 v2.8.1](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.8.1)
+[English](README.md) · [下载 v2.8.2](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.8.2)
 
 这是一款受《明日方舟：终末地》启发的非官方 Kettu 主题。桌面端执行任务时，输入框上方会出现输电载具、水滴或轨道信号。等待授权时，传送带停下，闸门亮起。
 
@@ -18,6 +18,13 @@
 | 武陵城 | 武陵息壤青 | 武陵柔和 | 息壤水流与稳定环 |
 | 武陵工业三期 | 提纯息壤青 | 武陵柔和 | 多口暗管与提纯阵列 |
 | 帝江号 | 帝江轨道蓝 | 帝江精密 | 轨道扫描 |
+
+## v2.8.2 弹窗定位、拓扑节点与组件契约巡检修复
+
+- 修复 `dialog.frame` 根节点误设 `position: relative; overflow: hidden;` 导致「连接拓扑 → 展开」等全屏/居中弹窗错位与滚动截断的问题。
+- 移除运行期输入框 `.ui-ccc` 上的 `container-type: inline-size`（传送带载波改为 `left` 百分比行程），避免触发 `contain: layout` 导致运行期间内部 `position: fixed` 浮层定位异常。
+- 重构 `.topo-node` 样式为无损的 `--topo-ring` 语义环，移除会破坏胶囊形状与原生悬停/聚焦/选中光环的 `!important` 边框、切角和内阴影。
+- 补全 `usage.limits` 缺失的错误提示、帮助插槽与操作按钮（打开/重试/重置等），补全 `composer.foot` 的 `plugins` 插件插槽，为 45° 切角按钮增加不被裁剪的内嵌 `:focus-visible` 焦点环与急停断路器内框，去掉审批卡多余的 `overflow: hidden`，并为 `usage.totals` 补充 `min-width: 0`。
 
 ## v2.8.1 浅色按钮与全风格对比度巡检修复
 

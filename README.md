@@ -1,6 +1,6 @@
 # Endfield AIC Grid
 
-[简体中文](README.zh-CN.md) · [Download v2.8.1](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.8.1)
+[简体中文](README.zh-CN.md) · [Download v2.8.2](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v2.8.2)
 
 An unofficial Kettu theme inspired by the power network and landscapes of *Arknights: Endfield*. A task in progress sends a carrier along the composer rail. A pending permission stops the flow and lights the gate.
 
@@ -18,6 +18,13 @@ Open **Sector & Presets** and choose **Set · Wuling** to try the look above. Ch
 | Wuling | Xiranite cyan | Soft corners | Water and resonance rings |
 | Wuling Industrial III | Purification teal | Soft corners | Multi-port conduits |
 | Dijiang | Orbital blue | Precision corners | Orbital scan |
+
+## Layout, dialog & component contract fixes in v2.8.2
+
+- Fixes `dialog.frame` root positioning (`position: relative; overflow: hidden;`) that broke Kettu's fixed centered dialogs such as the expanded Connection Topology sheet.
+- Removes `container-type: inline-size` from `.ui-ccc` (switching carrier belt animations to percentage `left` offsets) so `position: fixed` popups are never trapped inside the composer while an agent is running.
+- Cleans up `.topo-node` styling to use `--topo-ring` instead of destructive `!important` borders, clip-paths, and inset shadows, restoring native pill geometry, hover, focus, and selected rings.
+- Completes missing native component slots (`error`/`help`/`buttons` in `usage.limits`, `plugins` in `composer.foot`), adds inset `:focus-visible` rings for chamfered buttons and crisp inset breaker styling, removes unnecessary `overflow: hidden` on approval cards, and adds `min-width: 0` to `usage.totals`.
 
 ## Light-mode polish & full contrast sweep in v2.8.1
 
