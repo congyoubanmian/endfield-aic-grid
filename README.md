@@ -1,6 +1,6 @@
 # Endfield AIC Grid
 
-[简体中文](README.zh-CN.md) · [Download v4.2.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v4.2.0) · [SCADA Plugin](https://github.com/congyoubanmian/endfield-aic-scada) · [Avatar Pack](https://github.com/congyoubanmian/endfield-aic-avatars) · [Telemetry Card](https://github.com/congyoubanmian/endfield-aic-telemetry)
+[简体中文](README.zh-CN.md) · [Download v4.2.1](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v4.2.1) · [SCADA Plugin](https://github.com/congyoubanmian/endfield-aic-scada) · [Avatar Pack](https://github.com/congyoubanmian/endfield-aic-avatars) · [Telemetry Card](https://github.com/congyoubanmian/endfield-aic-telemetry)
 
 An unofficial Kettu theme inspired by the power network and landscapes of *Arknights: Endfield*. A task in progress sends a carrier along the composer rail. A pending permission stops the flow and lights the gate.
 
@@ -25,10 +25,15 @@ Pair this theme with the companion plugin and Bot avatar pack for the complete T
 
 | Extension | Kind | Highlights |
 | --- | --- | --- |
-| **[Endfield AIC Grid](https://github.com/congyoubanmian/endfield-aic-grid)** | Theme (`v4.2.0`) | 73/73 Kettu 0.2.0 native component slots, 8 20fps animated Talos-II panoramas + immersive thread horizon, 48kHz stereo audio *(this repo)* |
+| **[Endfield AIC Grid](https://github.com/congyoubanmian/endfield-aic-grid)** | Theme (`v4.2.1`) | 73/73 Kettu 0.2.0 native component slots, 8 20fps animated Talos-II panoramas + immersive thread horizon, fast 5.1 MB bundle *(this repo)* |
 | **[Endfield AIC Grid SCADA](https://github.com/congyoubanmian/endfield-aic-scada)** | Plugin (`v1.1.0`) | Live `kW` power-grid SCADA console, configurable limits, 24h token tide, stale-turn & budget alerts |
 | **[Endfield AIC Operators & Facilities](https://github.com/congyoubanmian/endfield-aic-avatars)** | Avatar Pack (`v2.0.0`) | 20 Talos-II Bot avatars with 60fps native Rigs × 5 live states |
 | **[Endfield AIC Grid Telemetry](https://github.com/congyoubanmian/endfield-aic-telemetry)** | Reply Card (`v1.1.0`) | Interactive Talos-II segmented power-grid telemetry reply card with capacity guardrail, sorting & drill-down |
+
+## Fast-Install & Asset Optimization v4.2.1
+
+- **2.8× smaller package (`14.4 MB → 5.1 MB`) with zero quality loss**: Converts all 8 mobile sector backgrounds (`1080×880` RGBA) to crisp WebP (`q=88`) and optimizes both theme covers, making Kettu Marketplace downloads and updates dramatically faster.
+- **37 files of future headroom (`499 → 463 / 500`) while keeping 73/73 full coverage**: Removes duplicate `layout-{left,right}` UI icons, migrates 16 toolbar action icons (`arrow-*`, `copy`, `plus`, `more-*`, `refresh`, `pin*`, `play`, `pause`, `attachment`, `help`, `info`) into the dynamic `currentColor` ink-mask system (auto-tinting on hover/active/light/dark), and consolidates redundant folder/file aliases while keeping 100% of all extension mappings intact.
 
 ## Kettu 0.2.0 Full 73/73 Coverage Edition v4.2.0
 

@@ -1,4 +1,4 @@
-/* 终末地工业 · Endfield AIC Grid v4.2.0
+/* 终末地工业 · Endfield AIC Grid v4.2.1
  * 明日方舟：终末地协议核心活态满贯版（Kettu 0.2.0 73/73 全槽位 100% 覆盖 + 8 套 20fps 微动实景原画 + 对话区沉浸透景 + 侧栏/空状态 3A 原画 + 48kHz 立体声效 + GPU 零卡顿）
  * 字体 Chakra Petch (SIL OFL 1.1) 已在 theme.json 注册，中文字体自动回退系统黑体。
  */
@@ -1272,10 +1272,10 @@ svg[data-kettu-theme-icon="layout-2-column"] { --ef-ink: url("assets/icons/ink/l
 :is(svg[data-kettu-theme-icon="layout-2-column"]) > image { opacity:0; }
 svg[data-kettu-theme-icon="layout-bottom"] { --ef-ink: url("assets/icons/ink/layout-bottom.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
 :is(svg[data-kettu-theme-icon="layout-bottom"]) > image { opacity:0; }
-svg[data-kettu-theme-icon="layout-left"] { --ef-ink: url("assets/icons/ink/layout-left.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
-:is(svg[data-kettu-theme-icon="layout-left"]) > image { opacity:0; }
-svg[data-kettu-theme-icon="layout-right"] { --ef-ink: url("assets/icons/ink/layout-right.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
-:is(svg[data-kettu-theme-icon="layout-right"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="layout-left"], svg[data-kettu-theme-icon="sidebar-left"] { --ef-ink: url("assets/icons/ink/layout-left.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="layout-left"], svg[data-kettu-theme-icon="sidebar-left"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="layout-right"], svg[data-kettu-theme-icon="sidebar-right"] { --ef-ink: url("assets/icons/ink/layout-right.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="layout-right"], svg[data-kettu-theme-icon="sidebar-right"]) > image { opacity:0; }
 svg[data-kettu-theme-icon="chart-line-data"], svg[data-kettu-theme-icon="analytics"] { --ef-ink: url("assets/icons/ink/line-chart.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
 :is(svg[data-kettu-theme-icon="chart-line-data"], svg[data-kettu-theme-icon="analytics"]) > image { opacity:0; }
 svg[data-kettu-theme-icon="lock-password"] { --ef-ink: url("assets/icons/ink/lock-password.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
@@ -1374,6 +1374,38 @@ svg[data-kettu-theme-icon="workflow-square"] { --ef-ink: url("assets/icons/ink/w
 :is(svg[data-kettu-theme-icon="workflow-square"]) > image { opacity:0; }
 svg[data-kettu-theme-icon="wrench"] { --ef-ink: url("assets/icons/ink/wrench.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
 :is(svg[data-kettu-theme-icon="wrench"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="arrow-down"] { --ef-ink: url("assets/icons/ink/arrow-down.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="arrow-down"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="arrow-left"] { --ef-ink: url("assets/icons/ink/arrow-left.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="arrow-left"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="arrow-right"] { --ef-ink: url("assets/icons/ink/arrow-right.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="arrow-right"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="arrow-up"] { --ef-ink: url("assets/icons/ink/arrow-up.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="arrow-up"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="attachment"] { --ef-ink: url("assets/icons/ink/attachment.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="attachment"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="copy"] { --ef-ink: url("assets/icons/ink/copy.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="copy"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="help-circle"] { --ef-ink: url("assets/icons/ink/help.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="help-circle"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="information-circle"] { --ef-ink: url("assets/icons/ink/info.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="information-circle"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="more-horizontal"] { --ef-ink: url("assets/icons/ink/more-horizontal.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="more-horizontal"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="more-vertical"] { --ef-ink: url("assets/icons/ink/more-vertical.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="more-vertical"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="pause"] { --ef-ink: url("assets/icons/ink/pause.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="pause"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="pin"] { --ef-ink: url("assets/icons/ink/pin.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="pin"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="pin-off"] { --ef-ink: url("assets/icons/ink/pin-off.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="pin-off"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="play"] { --ef-ink: url("assets/icons/ink/play.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="play"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="plus-sign"] { --ef-ink: url("assets/icons/ink/plus.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="plus-sign"]) > image { opacity:0; }
+svg[data-kettu-theme-icon="refresh"] { --ef-ink: url("assets/icons/ink/refresh.svg"); mask:var(--ef-ink) center / contain no-repeat; background:currentColor; }
+:is(svg[data-kettu-theme-icon="refresh"]) > image { opacity:0; }
 /*
 Copyright 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/Chakra-Petch.git)
 

@@ -1,6 +1,6 @@
 # 终末地工业 · Endfield AIC Grid
 
-[English](README.md) · [下载 v4.2.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v4.2.0) · [SCADA 插件](https://github.com/congyoubanmian/endfield-aic-scada) · [干员头像包](https://github.com/congyoubanmian/endfield-aic-avatars) · [遥测卡片](https://github.com/congyoubanmian/endfield-aic-telemetry)
+[English](README.md) · [下载 v4.2.1](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v4.2.1) · [SCADA 插件](https://github.com/congyoubanmian/endfield-aic-scada) · [干员头像包](https://github.com/congyoubanmian/endfield-aic-avatars) · [遥测卡片](https://github.com/congyoubanmian/endfield-aic-telemetry)
 
 这是一款受《明日方舟：终末地》启发的非官方 Kettu 主题。桌面端执行任务时，输入框上方会出现输电载具、水滴或轨道信号。等待授权时，传送带停下，闸门亮起。
 
@@ -25,10 +25,15 @@
 
 | 扩展 | 类型 | 核心亮点 |
 | --- | --- | --- |
-| **[Endfield AIC Grid](https://github.com/congyoubanmian/endfield-aic-grid)** | 主题（`v4.2.0`） | 适配 Kettu 0.2.0 的 73/73 全槽位原生组件、8 套 20fps 微动实景全景 + 对话区沉浸透景、48kHz 立体声效（本仓库） |
+| **[Endfield AIC Grid](https://github.com/congyoubanmian/endfield-aic-grid)** | 主题（`v4.2.1`） | 适配 Kettu 0.2.0 的 73/73 全槽位原生组件、8 套 20fps 微动实景全景 + 5.1 MB 轻量化极速包（本仓库） |
 | **[Endfield AIC Grid SCADA](https://github.com/congyoubanmian/endfield-aic-scada)** | 插件（`v1.1.0`） | 实时 `kW` 电网调度中枢、可配功率与预算阈值、24h Token 潮汐与滞留巡检 |
 | **[Endfield AIC Operators & Facilities](https://github.com/congyoubanmian/endfield-aic-avatars)** | 头像包（`v2.0.0`） | 20 款塔卫二 Bot 头像 × 60fps 原生 Rig 动态骨骼 × 5 态实时切换 |
 | **[Endfield AIC Grid Telemetry](https://github.com/congyoubanmian/endfield-aic-telemetry)** | 回复卡片（`v1.1.0`） | 对话内可交互 AIC 晶格电表遥测面板，支持容量护栏、排序筛选与节点下钻 |
+
+## v4.2.1 极致瘦身提速版（体积直降 65% · 腾出 37 文件余量）
+
+- **安装包瘦身近 3 倍（`14.4 MB → 5.1 MB`），画质零妥协**：8 张手机区域实景（`1080×880` RGBA）无损感转为高画质 WebP（`q=88`），双封面精细压缩，Kettu 市场下载与双端同步速度翻倍，彻底告别大包下载超时。
+- **保留 73/73 满贯，文件数从 `499 → 463 / 500`**：清理 `layout-left/right` 重复图，将 16 个工具栏操作图标（箭头、复制、加号、更多、刷新、置顶、播放/暂停、附件、帮助/信息）并入单文件 `currentColor` 动态着色体系（悬停/选中/明暗自动适配），并合并 6 组近义目录与 6 个冷门别名（全部 234 条扩展名与目录映射 100% 保留）。
 
 ## v4.2.0 Kettu 0.2.0 73/73 全槽位满贯版
 

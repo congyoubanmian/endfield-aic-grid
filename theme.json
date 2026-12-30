@@ -2,9 +2,9 @@
   "kettuTheme": 2,
   "name": "Endfield AIC Grid",
   "author": "Endfield AIC Community",
-  "version": "4.2.0",
+  "version": "4.2.1",
   "license": "MIT",
-  "description": "明日方舟：终末地活态满贯旗舰版（v4.2 · 适配 Kettu 0.2.0）。实现 73/73 全槽位 100% 原生组件覆盖（含侧栏 Bot/会话/任务行）、8 套 20fps 无缝微动 1080p 概念全景原画（含对话区沉浸透景）、侧栏竖版原画与 4 套等轴测全息空状态插画、48kHz 立体声效与 100% GPU 零卡顿架构。",
+  "description": "明日方舟：终末地活态满贯旗舰版（v4.2 · 适配 Kettu 0.2.0）。73/73 全槽位 100% 原生组件覆盖（含侧栏 Bot/会话/任务行）、8 套 20fps 无缝微动 1080p 概念全景原画（含对话区沉浸透景）、轻量化极速安装包、48kHz 立体声效与 100% GPU 零卡顿架构。",
   "preview": "assets/preview.png",
   "previews": {
     "light": "assets/preview.png",
@@ -152,8 +152,8 @@
       "dashboard-speed": "assets/icons/ui/gauge.svg",
       "dashboard-square": "assets/icons/ink/dashboard-square.svg",
       "grid-view": "assets/icons/ink/grid-view.svg",
-      "layout-left": "assets/icons/ui/layout-left.svg",
-      "layout-right": "assets/icons/ui/layout-right.svg",
+      "layout-left": "assets/icons/ink/layout-left.svg",
+      "layout-right": "assets/icons/ink/layout-right.svg",
       "layout-bottom": "assets/icons/ink/layout-bottom.svg",
       "layout-2-column": "assets/icons/ink/layout-2-column.svg",
       "computer": "assets/icons/ui/computer.svg",
@@ -255,31 +255,31 @@
       "user-check": "assets/icons/ink/user-check.svg",
       "cancel": "assets/icons/ui/state-fail.svg",
       "tick": "assets/icons/ui/state-ok.svg",
-      "plus-sign": "assets/icons/ui/plus.svg",
+      "plus-sign": "assets/icons/ink/plus.svg",
       "delete": "assets/icons/ui/trash.svg",
       "sent": "assets/icons/ui/send.svg",
-      "arrow-up": "assets/icons/ui/arrow-up.svg",
-      "arrow-down": "assets/icons/ui/arrow-down.svg",
-      "arrow-left": "assets/icons/ui/arrow-left.svg",
-      "arrow-right": "assets/icons/ui/arrow-right.svg",
+      "arrow-up": "assets/icons/ink/arrow-up.svg",
+      "arrow-down": "assets/icons/ink/arrow-down.svg",
+      "arrow-left": "assets/icons/ink/arrow-left.svg",
+      "arrow-right": "assets/icons/ink/arrow-right.svg",
       "search": "assets/icons/ui/search-globe.svg",
       "folder": "assets/icons/folders/default.svg",
       "folder-open": "assets/icons/folders/default-open.svg",
       "file": "assets/icons/files/default.svg",
-      "copy": "assets/icons/ui/copy.svg",
-      "more-horizontal": "assets/icons/ui/more-horizontal.svg",
-      "more-vertical": "assets/icons/ui/more-vertical.svg",
-      "help-circle": "assets/icons/ui/help.svg",
-      "information-circle": "assets/icons/ui/info.svg",
-      "refresh": "assets/icons/ui/refresh.svg",
+      "copy": "assets/icons/ink/copy.svg",
+      "more-horizontal": "assets/icons/ink/more-horizontal.svg",
+      "more-vertical": "assets/icons/ink/more-vertical.svg",
+      "help-circle": "assets/icons/ink/help.svg",
+      "information-circle": "assets/icons/ink/info.svg",
+      "refresh": "assets/icons/ink/refresh.svg",
       "stop": "assets/icons/ui/state-stopped.svg",
-      "play": "assets/icons/ui/play.svg",
-      "pause": "assets/icons/ui/pause.svg",
-      "attachment": "assets/icons/ui/attachment.svg",
-      "sidebar-left": "assets/icons/ui/layout-left.svg",
-      "sidebar-right": "assets/icons/ui/layout-right.svg",
-      "pin": "assets/icons/ui/pin.svg",
-      "pin-off": "assets/icons/ui/pin-off.svg"
+      "play": "assets/icons/ink/play.svg",
+      "pause": "assets/icons/ink/pause.svg",
+      "attachment": "assets/icons/ink/attachment.svg",
+      "sidebar-left": "assets/icons/ink/layout-left.svg",
+      "sidebar-right": "assets/icons/ink/layout-right.svg",
+      "pin": "assets/icons/ink/pin.svg",
+      "pin-off": "assets/icons/ink/pin-off.svg"
     },
     "files": {
       "file": "assets/icons/files/default.svg",
@@ -304,7 +304,7 @@
       "d.ts": "assets/icons/files/ts.svg",
       "tsx": "assets/icons/files/tsx.svg",
       "tsconfig.json": "assets/icons/files/ts.svg",
-      "vite.config.ts": "assets/icons/files/vite.config.ts.svg",
+      "vite.config.ts": "assets/icons/files/ts.svg",
       "js": "assets/icons/files/js.svg",
       "jsx": "assets/icons/files/tsx.svg",
       "mjs": "assets/icons/files/js.svg",
@@ -312,8 +312,8 @@
       "eslint.config.js": "assets/icons/files/js.svg",
       "eslint.config.mjs": "assets/icons/files/js.svg",
       "vue": "assets/icons/files/vue.svg",
-      "svelte": "assets/icons/files/svelte.svg",
-      "astro": "assets/icons/files/astro.svg",
+      "svelte": "assets/icons/files/html.svg",
+      "astro": "assets/icons/files/html.svg",
       "py": "assets/icons/files/py.svg",
       "pyi": "assets/icons/files/py.svg",
       "ipynb": "assets/icons/files/py.svg",
@@ -369,14 +369,14 @@
       "md": "assets/icons/files/md.svg",
       "mdx": "assets/icons/files/md.svg",
       "markdown": "assets/icons/files/md.svg",
-      "readme.md": "assets/icons/files/readme.md.svg",
-      "readme": "assets/icons/files/readme.md.svg",
+      "readme.md": "assets/icons/files/md.svg",
+      "readme": "assets/icons/files/md.svg",
       "license": "assets/icons/files/license.svg",
       "license.md": "assets/icons/files/license.svg",
       "changelog.md": "assets/icons/files/md.svg",
-      "agents.md": "assets/icons/files/agents.md.svg",
-      "claude.md": "assets/icons/files/agents.md.svg",
-      "gemini.md": "assets/icons/files/agents.md.svg",
+      "agents.md": "assets/icons/files/md.svg",
+      "claude.md": "assets/icons/files/md.svg",
+      "gemini.md": "assets/icons/files/md.svg",
       "css": "assets/icons/files/css.svg",
       "less": "assets/icons/files/css.svg",
       "scss": "assets/icons/files/css.svg",
@@ -435,10 +435,10 @@
       "docker": "assets/icons/files/dockerfile.svg",
       "git": "assets/icons/files/git.svg",
       ".gitmodules": "assets/icons/files/git.svg",
-      "vite.config.js": "assets/icons/files/vite.config.ts.svg",
-      "gradle": "assets/icons/files/gradle.svg",
-      "build.gradle": "assets/icons/files/gradle.svg",
-      "build.gradle.kts": "assets/icons/files/gradle.svg",
+      "vite.config.js": "assets/icons/files/ts.svg",
+      "gradle": "assets/icons/files/java.svg",
+      "build.gradle": "assets/icons/files/java.svg",
+      "build.gradle.kts": "assets/icons/files/java.svg",
       "dart": "assets/icons/files/dart.svg",
       "lua": "assets/icons/files/lua.svg",
       "zig": "assets/icons/files/zig.svg"
@@ -456,14 +456,14 @@
       "packages-open": "assets/icons/folders/lib-open.svg",
       "components": "assets/icons/folders/components.svg",
       "components-open": "assets/icons/folders/components-open.svg",
-      "pages": "assets/icons/folders/pages.svg",
-      "pages-open": "assets/icons/folders/pages-open.svg",
-      "views": "assets/icons/folders/pages.svg",
-      "views-open": "assets/icons/folders/pages-open.svg",
+      "pages": "assets/icons/folders/app.svg",
+      "pages-open": "assets/icons/folders/app-open.svg",
+      "views": "assets/icons/folders/app.svg",
+      "views-open": "assets/icons/folders/app-open.svg",
       "features": "assets/icons/folders/components.svg",
       "features-open": "assets/icons/folders/components-open.svg",
-      "hooks": "assets/icons/folders/hooks.svg",
-      "hooks-open": "assets/icons/folders/hooks-open.svg",
+      "hooks": "assets/icons/folders/lib.svg",
+      "hooks-open": "assets/icons/folders/lib-open.svg",
       "docs": "assets/icons/folders/docs.svg",
       "docs-open": "assets/icons/folders/docs-open.svg",
       "doc": "assets/icons/folders/docs.svg",
@@ -482,30 +482,30 @@
       "e2e-open": "assets/icons/folders/test-open.svg",
       "assets": "assets/icons/folders/assets.svg",
       "assets-open": "assets/icons/folders/assets-open.svg",
-      "public": "assets/icons/folders/public.svg",
-      "public-open": "assets/icons/folders/public-open.svg",
-      "static": "assets/icons/folders/public.svg",
-      "static-open": "assets/icons/folders/public-open.svg",
-      "images": "assets/icons/folders/img.svg",
-      "images-open": "assets/icons/folders/img-open.svg",
-      "img": "assets/icons/folders/img.svg",
-      "img-open": "assets/icons/folders/img-open.svg",
-      "media": "assets/icons/folders/img.svg",
-      "media-open": "assets/icons/folders/img-open.svg",
-      "icons": "assets/icons/folders/icons.svg",
-      "icons-open": "assets/icons/folders/icons-open.svg",
+      "public": "assets/icons/folders/assets.svg",
+      "public-open": "assets/icons/folders/assets-open.svg",
+      "static": "assets/icons/folders/assets.svg",
+      "static-open": "assets/icons/folders/assets-open.svg",
+      "images": "assets/icons/folders/assets.svg",
+      "images-open": "assets/icons/folders/assets-open.svg",
+      "img": "assets/icons/folders/assets.svg",
+      "img-open": "assets/icons/folders/assets-open.svg",
+      "media": "assets/icons/folders/assets.svg",
+      "media-open": "assets/icons/folders/assets-open.svg",
+      "icons": "assets/icons/folders/assets.svg",
+      "icons-open": "assets/icons/folders/assets-open.svg",
       "node_modules": "assets/icons/folders/node_modules.svg",
       "node_modules-open": "assets/icons/folders/node_modules-open.svg",
       "vendor": "assets/icons/folders/node_modules.svg",
       "vendor-open": "assets/icons/folders/node_modules-open.svg",
       "dist": "assets/icons/folders/dist.svg",
       "dist-open": "assets/icons/folders/dist-open.svg",
-      "build": "assets/icons/folders/build.svg",
-      "build-open": "assets/icons/folders/build-open.svg",
+      "build": "assets/icons/folders/dist.svg",
+      "build-open": "assets/icons/folders/dist-open.svg",
       "out": "assets/icons/folders/dist.svg",
       "out-open": "assets/icons/folders/dist-open.svg",
-      "target": "assets/icons/folders/build.svg",
-      "target-open": "assets/icons/folders/build-open.svg",
+      "target": "assets/icons/folders/dist.svg",
+      "target-open": "assets/icons/folders/dist-open.svg",
       ".next": "assets/icons/folders/dist.svg",
       ".next-open": "assets/icons/folders/dist-open.svg",
       ".git": "assets/icons/folders/git.svg",
@@ -967,7 +967,7 @@
             "light": {
               "backgrounds": {
                 "window": {
-                  "src": "assets/scene/wuling-phone-light.png"
+                  "src": "assets/scene/wuling-phone-light.webp"
                 },
                 "composer": {
                   "src": "assets/bg/composer-wuling-light.png"
@@ -977,7 +977,7 @@
             "dark": {
               "backgrounds": {
                 "window": {
-                  "src": "assets/scene/wuling-phone-dark.png"
+                  "src": "assets/scene/wuling-phone-dark.webp"
                 },
                 "composer": {
                   "src": "assets/bg/composer-wuling-dark.png"
@@ -996,7 +996,7 @@
             "light": {
               "backgrounds": {
                 "window": {
-                  "src": "assets/scene/industrial-phone-light.png",
+                  "src": "assets/scene/industrial-phone-light.webp",
                   "fit": "contain",
                   "position": "bottom",
                   "opacity": 0.62
@@ -1009,7 +1009,7 @@
             "dark": {
               "backgrounds": {
                 "window": {
-                  "src": "assets/scene/industrial-phone-dark.png",
+                  "src": "assets/scene/industrial-phone-dark.webp",
                   "fit": "contain",
                   "position": "bottom",
                   "opacity": 0.56
@@ -1031,7 +1031,7 @@
             "light": {
               "backgrounds": {
                 "window": {
-                  "src": "assets/scene/dijiang-phone-light.png"
+                  "src": "assets/scene/dijiang-phone-light.webp"
                 },
                 "composer": {
                   "src": "assets/bg/composer-dijiang-light.png"
@@ -1041,7 +1041,7 @@
             "dark": {
               "backgrounds": {
                 "window": {
-                  "src": "assets/scene/dijiang-phone-dark.png"
+                  "src": "assets/scene/dijiang-phone-dark.webp"
                 },
                 "composer": {
                   "src": "assets/bg/composer-dijiang-dark.png"
@@ -1116,7 +1116,7 @@
               },
               "backgrounds": {
                 "window": {
-                  "src": "assets/scene/valley-phone-light.png",
+                  "src": "assets/scene/valley-phone-light.webp",
                   "fit": "contain",
                   "position": "bottom",
                   "opacity": 0.62
@@ -1148,7 +1148,7 @@
               },
               "backgrounds": {
                 "window": {
-                  "src": "assets/scene/valley-phone-dark.png",
+                  "src": "assets/scene/valley-phone-dark.webp",
                   "fit": "contain",
                   "position": "bottom",
                   "opacity": 0.56
@@ -1207,7 +1207,7 @@
               },
               "backgrounds": {
                 "window": {
-                  "src": "assets/scene/wuling-phone-light.png",
+                  "src": "assets/scene/wuling-phone-light.webp",
                   "fit": "contain",
                   "position": "bottom",
                   "opacity": 0.62
@@ -1239,7 +1239,7 @@
               },
               "backgrounds": {
                 "window": {
-                  "src": "assets/scene/wuling-phone-dark.png",
+                  "src": "assets/scene/wuling-phone-dark.webp",
                   "fit": "contain",
                   "position": "bottom",
                   "opacity": 0.56
@@ -1298,7 +1298,7 @@
               },
               "backgrounds": {
                 "window": {
-                  "src": "assets/scene/industrial-phone-light.png",
+                  "src": "assets/scene/industrial-phone-light.webp",
                   "fit": "contain",
                   "position": "bottom",
                   "opacity": 0.62
@@ -1330,7 +1330,7 @@
               },
               "backgrounds": {
                 "window": {
-                  "src": "assets/scene/industrial-phone-dark.png",
+                  "src": "assets/scene/industrial-phone-dark.webp",
                   "fit": "contain",
                   "position": "bottom",
                   "opacity": 0.56
@@ -1389,7 +1389,7 @@
               },
               "backgrounds": {
                 "window": {
-                  "src": "assets/scene/dijiang-phone-light.png",
+                  "src": "assets/scene/dijiang-phone-light.webp",
                   "fit": "contain",
                   "position": "bottom",
                   "opacity": 0.62
@@ -1421,7 +1421,7 @@
               },
               "backgrounds": {
                 "window": {
-                  "src": "assets/scene/dijiang-phone-dark.png",
+                  "src": "assets/scene/dijiang-phone-dark.webp",
                   "fit": "contain",
                   "position": "bottom",
                   "opacity": 0.56
@@ -1730,7 +1730,7 @@
     "code": "assets/code/endfield-light.json",
     "backgrounds": {
       "window": {
-        "src": "assets/scene/valley-phone-light.png",
+        "src": "assets/scene/valley-phone-light.webp",
         "fit": "contain",
         "position": "bottom",
         "opacity": 0.62
@@ -2025,29 +2025,13 @@
     "code": "assets/code/endfield-dark.json",
     "icons": {
       "ui": {
-        "plus-sign": "assets/icons/ui/dark/plus.svg",
         "delete": "assets/icons/ui/dark/trash.svg",
         "sent": "assets/icons/ui/dark/send.svg",
-        "arrow-up": "assets/icons/ui/dark/arrow-up.svg",
-        "arrow-down": "assets/icons/ui/dark/arrow-down.svg",
-        "arrow-left": "assets/icons/ui/dark/arrow-left.svg",
-        "arrow-right": "assets/icons/ui/dark/arrow-right.svg",
         "search": "assets/icons/ui/dark/search.svg",
         "folder": "assets/icons/ui/dark/folder.svg",
         "folder-open": "assets/icons/ui/dark/folder-open.svg",
         "file": "assets/icons/ui/dark/file.svg",
-        "copy": "assets/icons/ui/dark/copy.svg",
-        "more-horizontal": "assets/icons/ui/dark/more-horizontal.svg",
-        "more-vertical": "assets/icons/ui/dark/more-vertical.svg",
-        "help-circle": "assets/icons/ui/dark/help.svg",
-        "information-circle": "assets/icons/ui/dark/info.svg",
-        "refresh": "assets/icons/ui/dark/refresh.svg",
         "stop": "assets/icons/ui/dark/stop.svg",
-        "play": "assets/icons/ui/dark/play.svg",
-        "pause": "assets/icons/ui/dark/pause.svg",
-        "attachment": "assets/icons/ui/dark/attachment.svg",
-        "pin": "assets/icons/ui/dark/pin.svg",
-        "pin-off": "assets/icons/ui/dark/pin-off.svg",
         "flash": "assets/icons/ui/dark/bolt.svg",
         "zap": "assets/icons/ui/dark/bolt.svg",
         "ai-brain": "assets/icons/ui/dark/brain.svg",
@@ -2069,7 +2053,7 @@
     },
     "backgrounds": {
       "window": {
-        "src": "assets/scene/valley-phone-dark.png",
+        "src": "assets/scene/valley-phone-dark.webp",
         "fit": "contain",
         "position": "bottom",
         "opacity": 0.56
