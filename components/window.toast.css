@@ -28,6 +28,9 @@
 .title { font-size: calc(13px * var(--ui-scale)); font-weight: 700; font-feature-settings: 'tnum' 1, 'zero' 1; letter-spacing: 0.025em; line-height: calc(18px * var(--ui-scale)); overflow-wrap: anywhere; }
 .more { margin-top: 2px; color: var(--toast-muted); font-size: var(--text-caption); line-height: 1.45; overflow-wrap: anywhere; }
 .do {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   flex: none;
   height: calc(26px * var(--ui-scale));
   padding: 0 12px;
@@ -41,6 +44,7 @@
   font-weight: 700;
   clip-path: var(--ef-btn-cut, none);
 }
+.do .mark:empty { display: none; }
 .do:hover { filter: brightness(1.06); }
 .close { display: grid; flex: none; place-items: center; width: calc(24px * var(--ui-scale)); height: calc(24px * var(--ui-scale)); border: 0; border-radius: var(--radius-sm); background: none; color: var(--toast-muted); }
 .close:hover { background: rgba(255, 255, 255, 0.1); color: var(--toast-foreground); }

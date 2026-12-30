@@ -1,5 +1,6 @@
-/* 帝江号干员档案铭牌：取景角标头像框 + 菱形在线遥测状态徽标 (v3.0.0) */
+/* 帝江号干员档案铭牌：取景角标头像框 + 菱形在线遥测状态徽标 + 快捷配置键 (v4.2.0) */
 :scope {
+  position: relative;
   display: flex;
   flex: none;
   flex-direction: column;
@@ -9,6 +10,38 @@
   color: var(--text-tertiary);
   font-size: var(--ui-size);
   text-align: center;
+}
+.cfg {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: calc(26px * var(--ui-scale));
+  height: calc(26px * var(--ui-scale));
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs, 2px);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.12s, background-color 0.12s, color 0.12s;
+}
+.cfg i {
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  -webkit-mask: url('assets/icons/ink/settings.svg') center / contain no-repeat;
+  mask: url('assets/icons/ink/settings.svg') center / contain no-repeat;
+}
+.cfg:hover {
+  border-color: var(--primary-from);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+.cfg:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 .avatar-frame {
   position: relative;

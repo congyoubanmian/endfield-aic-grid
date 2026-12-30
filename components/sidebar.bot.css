@@ -1,0 +1,174 @@
+/* 侧栏帝江号干员 Bot 行：保留 60fps 头像外环无裁切 + 信号选中条 + 待处理告警钮 (v4.2.0) */
+:scope {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 6px;
+  border-radius: var(--sidebar-item-radius);
+  color: var(--sidebar-item-fg);
+  font-size: var(--text-ui);
+  text-align: left;
+  transition: background-color 0.12s, color 0.12s, box-shadow 0.12s;
+}
+:scope:hover,
+:scope[data-popup-open] {
+  background: var(--sidebar-item-hover-bg);
+  color: var(--sidebar-item-hover-fg);
+}
+:scope[data-current] {
+  background: var(--sidebar-item-active-bg);
+  box-shadow: inset 3px 0 0 var(--primary-from);
+  color: var(--sidebar-item-active-fg);
+}
+:scope[data-away] {
+  color: var(--faint);
+}
+:scope:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.avatar,
+.agent,
+.lock {
+  flex: none;
+}
+.lock {
+  color: var(--text-tertiary);
+}
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.first {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  height: calc(19px * var(--ui-scale));
+}
+.name {
+  overflow: hidden;
+  min-width: 0;
+  color: var(--ink);
+  font-size: calc(13.5px * var(--ui-scale));
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.line {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: calc(12px * var(--ui-scale));
+  line-height: calc(17px * var(--ui-scale));
+}
+.fold {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  padding: 0 5px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs, 2px);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-code);
+  font-size: calc(10px * var(--ui-scale));
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  cursor: pointer;
+}
+.end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  align-self: flex-start;
+  height: calc(20px * var(--ui-scale));
+  gap: 6px;
+  color: var(--faint);
+  font-size: var(--text-hint);
+  font-variant-numeric: tabular-nums;
+}
+.end em {
+  overflow: hidden;
+  max-width: calc(74px * var(--ui-scale));
+  padding: 0 5px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs, 2px);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-code);
+  font-size: calc(10px * var(--ui-scale));
+  font-style: normal;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.time {
+  font-family: var(--font-code);
+  font-variant-numeric: tabular-nums;
+}
+.needs {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 4px;
+  border: 1px solid color-mix(in srgb, var(--attention) 55%, transparent);
+  border-radius: var(--radius-xs, 2px);
+  background: color-mix(in srgb, var(--attention) 14%, transparent);
+  cursor: pointer;
+}
+.needs:hover {
+  border-color: var(--attention);
+  background: color-mix(in srgb, var(--attention) 22%, transparent);
+}
+.tools {
+  position: absolute;
+  right: 4px;
+  top: 5px;
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+}
+.tools button {
+  display: grid;
+  place-items: center;
+  width: calc(24px * var(--ui-scale));
+  height: calc(24px * var(--ui-scale));
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs, 2px);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.tools button:hover,
+.fold:hover {
+  border-color: var(--border-default);
+  background: var(--bg-surface);
+  color: var(--ink);
+}
+.tools button:focus-visible,
+.fold:focus-visible,
+.needs:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+:scope:is(:hover, :focus-visible, :has([data-popup-open])) .end {
+  visibility: hidden;
+}
+:scope:is(:hover, :focus-visible, :has([data-popup-open])) .tools {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  :scope,
+  .tools {
+    transition: none;
+  }
+}

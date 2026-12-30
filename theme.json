@@ -2,9 +2,9 @@
   "kettuTheme": 2,
   "name": "Endfield AIC Grid",
   "author": "Endfield AIC Community",
-  "version": "4.1.1",
+  "version": "4.2.0",
   "license": "MIT",
-  "description": "明日方舟：终末地活态满贯旗舰版（v4.1）。实现 70/70 全槽位 100% 原生组件覆盖、8 套 20fps 无缝微动 1080p 概念全景原画（含对话区沉浸透景）、侧栏竖版原画与 4 套等轴测全息空状态插画、48kHz 立体声效与 100% GPU 零卡顿架构。",
+  "description": "明日方舟：终末地活态满贯旗舰版（v4.2 · 适配 Kettu 0.2.0）。实现 73/73 全槽位 100% 原生组件覆盖（含侧栏 Bot/会话/任务行）、8 套 20fps 无缝微动 1080p 概念全景原画（含对话区沉浸透景）、侧栏竖版原画与 4 套等轴测全息空状态插画、48kHz 立体声效与 100% GPU 零卡顿架构。",
   "preview": "assets/preview.png",
   "previews": {
     "light": "assets/preview.png",

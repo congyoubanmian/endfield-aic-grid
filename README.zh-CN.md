@@ -1,6 +1,6 @@
 # 终末地工业 · Endfield AIC Grid
 
-[English](README.md) · [下载 v4.1.1](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v4.1.1) · [SCADA 插件](https://github.com/congyoubanmian/endfield-aic-scada) · [干员头像包](https://github.com/congyoubanmian/endfield-aic-avatars) · [遥测卡片](https://github.com/congyoubanmian/endfield-aic-telemetry)
+[English](README.md) · [下载 v4.2.0](https://github.com/congyoubanmian/endfield-aic-grid/releases/tag/v4.2.0) · [SCADA 插件](https://github.com/congyoubanmian/endfield-aic-scada) · [干员头像包](https://github.com/congyoubanmian/endfield-aic-avatars) · [遥测卡片](https://github.com/congyoubanmian/endfield-aic-telemetry)
 
 这是一款受《明日方舟：终末地》启发的非官方 Kettu 主题。桌面端执行任务时，输入框上方会出现输电载具、水滴或轨道信号。等待授权时，传送带停下，闸门亮起。
 
@@ -25,10 +25,18 @@
 
 | 扩展 | 类型 | 核心亮点 |
 | --- | --- | --- |
-| **[Endfield AIC Grid](https://github.com/congyoubanmian/endfield-aic-grid)** | 主题（`v4.1.1`） | 70/70 全槽位原生组件、8 套 20fps 微动实景全景 + 对话区沉浸透景、48kHz 立体声效（本仓库） |
+| **[Endfield AIC Grid](https://github.com/congyoubanmian/endfield-aic-grid)** | 主题（`v4.2.0`） | 适配 Kettu 0.2.0 的 73/73 全槽位原生组件、8 套 20fps 微动实景全景 + 对话区沉浸透景、48kHz 立体声效（本仓库） |
 | **[Endfield AIC Grid SCADA](https://github.com/congyoubanmian/endfield-aic-scada)** | 插件（`v1.1.0`） | 实时 `kW` 电网调度中枢、可配功率与预算阈值、24h Token 潮汐与滞留巡检 |
 | **[Endfield AIC Operators & Facilities](https://github.com/congyoubanmian/endfield-aic-avatars)** | 头像包（`v2.0.0`） | 20 款塔卫二 Bot 头像 × 60fps 原生 Rig 动态骨骼 × 5 态实时切换 |
 | **[Endfield AIC Grid Telemetry](https://github.com/congyoubanmian/endfield-aic-telemetry)** | 回复卡片（`v1.1.0`） | 对话内可交互 AIC 晶格电表遥测面板，支持容量护栏、排序筛选与节点下钻 |
+
+## v4.2.0 Kettu 0.2.0 73/73 全槽位满贯版
+
+- **补齐 Kettu 0.2.0 新增的 3 个侧栏原生组件槽，重回 73/73（100%）全覆盖（`499 / 500` 文件）**：
+  - `sidebar.bot`：侧栏帝江号干员 Bot 行，完整保留 60fps 头像包外环与徽章无裁切，配左侧信号选中条、等宽主机/多会话折叠胶囊与待处理告警按钮。
+  - `sidebar.session`：侧栏调度会话行，支持左侧信号选中条、分屏青色轨标、等宽时间与目录/草稿/主机标牌。
+  - `sidebar.task`：侧栏工业产线任务行，配进度环、等宽工序计数标牌（`at/total`）与工业快捷操作键。
+- **0.2.0 现有组件增强**：`bots.profile` 干员档案右上角新增快捷设置键（`k-action="settings"`），`window.toast` 补齐动作按钮图标插槽（`<k-part name="{button.id}" />`）。
 
 ## v4.1.1 全屏实景修复 & 对话区沉浸透景版
 

@@ -1,0 +1,176 @@
+/* 侧栏工业产线任务行：进度环 + 等宽工序计数标牌 + 信号选中条 (v4.2.0) */
+:scope {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: var(--sidebar-row-height);
+  padding: 0 6px 0 var(--indent, 6px);
+  border-radius: var(--sidebar-item-radius);
+  color: var(--sidebar-item-fg);
+  font-size: var(--text-ui);
+  text-align: left;
+  transition: background-color 0.12s, color 0.12s, box-shadow 0.12s;
+}
+:scope:hover,
+:scope[data-popup-open] {
+  background: var(--sidebar-item-hover-bg);
+  color: var(--sidebar-item-hover-fg);
+}
+:scope[data-current] {
+  background: var(--sidebar-item-active-bg);
+  box-shadow: inset 3px 0 0 var(--primary-from);
+  color: var(--sidebar-item-active-fg);
+  font-weight: 600;
+}
+:scope[data-selected] {
+  background: var(--row-picked);
+}
+:scope[data-away] {
+  color: var(--faint);
+}
+:scope:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.steps,
+.badge {
+  flex: none;
+}
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.first {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.title {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+small {
+  overflow: hidden;
+  padding-bottom: 4px;
+  color: var(--faint);
+  font-size: var(--text-hint);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fold {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  padding: 0 5px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs, 2px);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-code);
+  font-size: calc(10px * var(--ui-scale));
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lead {
+  position: absolute;
+  left: calc(var(--indent, 24px) - 18px);
+  padding: 1px;
+  border: 0;
+  background: none;
+  color: var(--faint);
+}
+.count {
+  flex: none;
+  margin-left: auto;
+  padding: 0 5px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs, 2px);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-code);
+  font-size: calc(10px * var(--ui-scale));
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  color: var(--faint);
+  font-size: var(--text-hint);
+}
+em {
+  overflow: hidden;
+  max-width: calc(74px * var(--ui-scale));
+  padding: 0 5px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs, 2px);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-code);
+  font-size: calc(10px * var(--ui-scale));
+  font-style: normal;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+em.draft {
+  border-color: color-mix(in srgb, var(--primary-from) 55%, var(--border-default));
+  background: color-mix(in srgb, var(--primary-from) 14%, var(--bg-surface));
+  color: var(--text-primary);
+}
+.tools {
+  position: absolute;
+  right: 4px;
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+}
+.tools button {
+  display: grid;
+  place-items: center;
+  width: calc(24px * var(--ui-scale));
+  height: calc(24px * var(--ui-scale));
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs, 2px);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.tools button:hover,
+.fold:hover {
+  border-color: var(--border-default);
+  background: var(--bg-surface);
+  color: var(--ink);
+}
+.tools button:focus-visible,
+.fold:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+:scope:is(:hover, :focus-visible, :has([data-popup-open])):not([data-selecting]) .end {
+  visibility: hidden;
+}
+:scope:is(:hover, :focus-visible, :has([data-popup-open])) .tools {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  :scope,
+  .tools {
+    transition: none;
+  }
+}
